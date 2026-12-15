@@ -11,10 +11,10 @@ Goal: a finished repo + 4–6 page report ready to send to PIs. No fixed deadlin
 Update checkboxes as work is done. One phase at a time.
 
 ## Phase 0 — Setup (½ day)
-- [ ] Create `.venv`, install `requirements.txt`
-- [ ] `git init`, first commit, push to GitHub (DungLe-304)
-- [ ] Download data with `scripts/download_data.sh`
-- [ ] Verify file counts: 20,336 (A) and 20,000 (B)
+- [x] Create `.venv`, install `requirements.txt` (+ `requirements-lock.txt`, see [[decisions/0003-dependency-lockfile]])
+- [ ] `git init`, first commit, push to GitHub (DungLe-304) — init + commits done; push pending Tony's go-ahead
+- [x] Download data with `scripts/download_data.sh` (S3 mirror, see [[decisions/0002-data-download-s3-mirror]])
+- [x] Verify file counts: 20,336 (A) and 20,000 (B) — verified 2026-12-15, 0 MD5 mismatches
 
 ## Phase 1 — Loading & EDA / dataset shift (Week 1)
 - [ ] `src/config.py` (paths, SEED, variable groups from the real header)

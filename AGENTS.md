@@ -24,8 +24,9 @@ Tony may prompt in Vietnamese; understand it, answer in English.
 ## Commands
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-bash scripts/download_data.sh      # needs wget (brew install wget)
+brew install libomp                # macOS only: OpenMP runtime for xgboost/lightgbm
+pip install -r requirements-lock.txt   # exact pinned env; requirements.txt lists direct deps
+bash scripts/download_data.sh      # needs curl + python3; ~13 min, verifies MD5s
 python -m src.load                 # raw .psv -> data/processed/hourly.parquet (to be built in Phase 1)
 pytest -q                          # run before declaring any phase done
 jupyter lab                        # notebooks/ for EDA and figures only

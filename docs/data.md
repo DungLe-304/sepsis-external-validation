@@ -35,11 +35,12 @@ updated: 2026-12-15
 
 ## Download
 ```bash
-bash scripts/download_data.sh
-# equivalent to:
-# wget -r -N -c -np -nH --cut-dirs=3 -P data/raw https://physionet.org/files/challenge-2019/1.0.0/training/
+bash scripts/download_data.sh   # ~13 min; parallel curl from PhysioNet's S3 mirror + MD5 check
+# slow fallback (8+ hours, no checksum check):
+# wget -r -N -c -np -nH --cut-dirs=3 -R "index.html*" -P data/raw https://physionet.org/files/challenge-2019/1.0.0/training/
 ```
-Expected result: `data/raw/training/training_setA/*.psv` and `data/raw/training/training_setB/*.psv` (exact paths depend on wget options — `src/load.py` should search recursively).
+Result: `data/raw/training/training_setA/*.psv`, `data/raw/training/training_setB/*.psv` and `data/raw/manifest.tsv` (path, MD5). Why the mirror: [[decisions/0002-data-download-s3-mirror]].
+Verified 2026-12-15: 20,336 A files, 20,000 B files, 0 MD5 mismatches; all 40,336 files share one identical 41-column header.
 
 Official scoring code (utility score): https://github.com/physionetchallenges/evaluation-2019 — use it to validate our own implementation in `src/evaluate.py`.
 

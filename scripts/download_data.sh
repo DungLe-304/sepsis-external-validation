@@ -1,17 +1,87 @@
 #!/usr/bin/env bash
 # Download PhysioNet/CinC Challenge 2019 training data (sets A and B) into data/raw/.
+#
+# Source: PhysioNet's official open-data mirror on AWS S3 (bucket "physionet-open"),
+# which holds the same files as https://physionet.org/files/challenge-2019/1.0.0/.
+# We use the mirror because a recursive wget from physionet.org fetches the 40,336
+# files one connection at a time (~1.3 files/s, i.e. 8+ hours); the mirror allows
+# parallel downloads (a few minutes).
+#
+# Output layout: data/raw/training/training_setA/*.psv and .../training_setB/*.psv
+# Integrity: every file is checked against its S3 ETag (= MD5 for these single-part
+# objects); the script exits non-zero on any mismatch or wrong file count.
+# Re-running is safe: files that already exist are skipped, then everything is re-verified.
+#
+# Requires: curl, python3. Optional env var: JOBS (parallel downloads, default 16).
 set -euo pipefail
 
 DEST="data/raw"
-URL="https://physionet.org/files/challenge-2019/1.0.0/training/"
+BUCKET_URL="https://physionet-open.s3.amazonaws.com"
+PREFIX="challenge-2019/1.0.0/training/"
+JOBS="${JOBS:-16}"
+MANIFEST="$DEST/manifest.tsv"   # columns: relative_path <TAB> md5
 
 mkdir -p "$DEST"
-if ! command -v wget >/dev/null 2>&1; then
-  echo "wget not found. On macOS: brew install wget" >&2
-  exit 1
-fi
+for cmd in curl python3; do
+  command -v "$cmd" >/dev/null 2>&1 || { echo "$cmd not found" >&2; exit 1; }
+done
 
-wget -r -N -c -np -nH --cut-dirs=3 -R "index.html*" -P "$DEST" "$URL"
+# 1) List all objects under the prefix (S3 ListObjectsV2, 1000 keys per page).
+echo "Listing files on the PhysioNet S3 mirror..."
+: > "$MANIFEST.tmp"
+token=""
+while :; do
+  if [[ -z "$token" ]]; then
+    page=$(curl -sf --retry 3 -G "$BUCKET_URL/" --data-urlencode "list-type=2" --data-urlencode "prefix=$PREFIX")
+  else
+    page=$(curl -sf --retry 3 -G "$BUCKET_URL/" --data-urlencode "list-type=2" --data-urlencode "prefix=$PREFIX" \
+             --data-urlencode "continuation-token=$token")
+  fi
+  # Each <Contents> block holds <Key> then <ETag>; keep only .psv files.
+  printf '%s' "$page" | python3 -c '
+import re, sys
+xml = sys.stdin.read()
+for key, etag in re.findall(r"<Key>([^<]+)</Key>.*?<ETag>&quot;([0-9a-f]+)&quot;</ETag>", xml):
+    if key.endswith(".psv"):
+        print(key[len("challenge-2019/1.0.0/"):] + "\t" + etag)
+' >> "$MANIFEST.tmp"
+  token=$(printf '%s' "$page" | python3 -c '
+import re, sys
+m = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", sys.stdin.read())
+print(m.group(1) if m else "")
+')
+  [[ -z "$token" ]] && break
+done
+sort "$MANIFEST.tmp" > "$MANIFEST" && rm "$MANIFEST.tmp"
+echo "Manifest: $(wc -l < "$MANIFEST" | tr -d ' ') files listed."
 
-echo "Hospital A files: $(find "$DEST" -path '*training_setA*' -name '*.psv' | wc -l)  (expected 20336)"
-echo "Hospital B files: $(find "$DEST" -path '*training_setB*' -name '*.psv' | wc -l)  (expected 20000)"
+# 2) Download missing files in parallel.
+echo "Downloading with $JOBS parallel connections..."
+cut -f1 "$MANIFEST" | while read -r rel; do
+  [[ -s "$DEST/$rel" ]] || echo "$rel"
+done | xargs -P "$JOBS" -I{} curl -sf --retry 5 --retry-delay 2 --create-dirs \
+          -o "$DEST/{}" "$BUCKET_URL/challenge-2019/1.0.0/{}"
+
+# 3) Verify MD5 of every file and the expected counts.
+python3 - "$DEST" "$MANIFEST" <<'PY'
+import hashlib, pathlib, sys
+dest, manifest = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+bad, counts = [], {"training_setA": 0, "training_setB": 0}
+for line in manifest.read_text().splitlines():
+    rel, md5 = line.split("\t")
+    path = dest / rel
+    if not path.is_file() or hashlib.md5(path.read_bytes()).hexdigest() != md5:
+        bad.append(rel)
+    for s in counts:
+        if f"/{s}/" in rel:
+            counts[s] += 1
+print(f"Hospital A files: {counts['training_setA']}  (expected 20336)")
+print(f"Hospital B files: {counts['training_setB']}  (expected 20000)")
+print(f"MD5 mismatches or missing: {len(bad)}")
+if bad or counts != {"training_setA": 20336, "training_setB": 20000}:
+    for rel in bad:  # delete corrupt/partial files so a re-run fetches them again
+        (dest / rel).unlink(missing_ok=True)
+    print("FAILED (bad files deleted; re-run the script): " + ", ".join(bad[:10]), file=sys.stderr)
+    sys.exit(1)
+print("All files present and verified.")
+PY
