@@ -108,15 +108,15 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS �
   - `HOURS_SINCE_CAP = 48` and `COUNT_WINDOW = 24` in `src/config.py`.
   - Test helper `assert_no_future_leak(fn, patient_df, t)` in `tests/test_no_leakage.py`.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - **Leakage harness:** `assert_no_future_leak` (a) runs `fn` on the full patient and on the rows with ICULOS ≤ t, then asserts the rows with ICULOS ≤ t are equal, counting NaN as equal; (b) replaces every measured value with ICULOS > t by random numbers or NaN, then asserts the same. `test_last_values_no_leak` and `test_measurement_features_no_leak` apply it to 20 synthetic patients (seeded random NaN patterns, record starts 1 to 10) at every t.
   - `test_ffill_does_not_cross_patients`: patient 1's last HR is 100, patient 2's first HR is NaN, so patient 2's `HR__last` is NaN.
   - `test_hours_since_uses_iculos_and_caps_at_48`: HR is observed at ICULOS 5 only, record runs 5..60. `HR__hours_since` at ICULOS 5 is 0, at ICULOS 30 is 25, at ICULOS 60 is 48 (capped).
   - `test_hours_since_nan_before_first_observation`.
   - `test_count24h_counts_last_24_rows`: HR observed every row for 30 rows gives a count of 24 at row 30, and 5 at row 5.
-- [ ] **Step 2:** Run `.venv/bin/python -m pytest tests/test_features.py tests/test_no_leakage.py -q`. Expected: fails with ImportError.
-- [ ] **Step 3:** Implement with `groupby("patient_id").ffill()` and `groupby(...).rolling(24, min_periods=1).count()`. For `hours_since`, forward-fill ICULOS where the value is observed, then take `ICULOS − ffilled_ICULOS`.
-- [ ] **Step 4:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
+- [x] **Step 2:** Run `.venv/bin/python -m pytest tests/test_features.py tests/test_no_leakage.py -q`. Expected: fails with ImportError.
+- [x] **Step 3:** Implement with `groupby("patient_id").ffill()` and `groupby(...).rolling(24, min_periods=1).count()`. *Done with a per-patient cumulative count minus the same count shifted 24 rows (equivalent, vectorised). An extra test, `test_count24h_does_not_cross_patients`, was added after a mutation check showed an ungrouped shift was not caught.* For `hours_since`, forward-fill ICULOS where the value is observed, then take `ICULOS − ffilled_ICULOS`.
+- [x] **Step 4:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
 
 ### Task 3: Rolling vital-sign statistics
 

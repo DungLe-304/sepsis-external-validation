@@ -55,3 +55,7 @@ PLAUSIBLE_RANGES: dict[str, tuple[float | None, float | None]] = {
     "Resp": (None, 80.0),          # breaths/min
 }
 AGE_CAP = 89  # A is de-identified at 89; cap B the same way
+
+# --- Features (Phase 2 plan, decision 0006) ----------------------------------
+HOURS_SINCE_CAP = 48  # hours; caps <var>__hours_since so it cannot act as a record-length clock
+COUNT_WINDOW = 24     # rows (= hours, ICULOS has no gaps) for <var>__count24h
