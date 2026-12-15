@@ -10,6 +10,7 @@ import pytest
 
 from src.eda import (
     hospital_overview,
+    label_rate_by_iculos,
     record_length_summary,
     missingness_by_hospital,
     patient_table,
@@ -131,3 +132,33 @@ def test_record_length_summary_splits_by_hospital_and_sepsis_status(toy):
     assert s.loc[("A", True), "end_minus_onset_median"] == -6
     assert math.isnan(s.loc[("A", False), "end_minus_onset_median"])
     assert s.loc[("A", False), "pct_le_60h"] == pytest.approx(100.0)
+
+
+# ---- label_rate_by_iculos (Phase 2 Task 7, decision 0006) -----------------------
+def test_label_rate_by_iculos(toy):
+    # Bins are (lo, hi], as in decision 0006: "0-12" = ICULOS 1..12.
+    # A: ICULOS 1, 2, 3 | 5, 6 (6 positive) | none. B: ICULOS 1, 2 (both positive).
+    out = label_rate_by_iculos(toy, edges=(0, 3, 6, 400))
+    assert list(out.columns) == ["hospital", "iculos_bin", "rows", "positive_rows", "positive_pct"]
+    assert out["hospital"].tolist() == ["A", "A", "A", "B", "B", "B"]
+    assert out["iculos_bin"].tolist() == ["0-3", "3-6", "6-400"] * 2
+    assert out["rows"].tolist() == [3, 2, 0, 2, 0, 0]
+    assert out["positive_rows"].tolist() == [0, 1, 0, 2, 0, 0]
+    pct = out["positive_pct"]
+    assert pct.iloc[[0, 1, 3]].tolist() == [0.0, 50.0, 100.0]
+    assert pct.iloc[[2, 4, 5]].isna().all()  # empty bins: no rate
+
+
+def test_label_rate_by_iculos_default_bins(toy):
+    out = label_rate_by_iculos(toy)
+    assert out["iculos_bin"].unique().tolist() == [
+        "0-12", "12-24", "24-36", "36-48", "48-60", "60-72", "72-120", "120-400"
+    ]
+    assert out["rows"].sum() == len(toy)
+
+
+def test_label_rate_by_iculos_rejects_iculos_outside_edges(toy):
+    with pytest.raises(ValueError):
+        label_rate_by_iculos(toy, edges=(0, 3))   # ICULOS 5, 6 > 3
+    with pytest.raises(ValueError):
+        label_rate_by_iculos(toy, edges=(1, 400))  # ICULOS 1 is not > 1

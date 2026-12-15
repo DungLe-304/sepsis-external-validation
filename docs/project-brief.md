@@ -52,13 +52,13 @@ PhysioNet/CinC Challenge 2019 public training data: Hospital A (training_setA, 2
 
 ### 6.3 Models (simple → complex)
 1. **Clinical rule baseline:** qSOFA-like / SIRS-like score computable from available variables (no ML).
-2. **Logistic regression** (with imputation + scaling + missingness indicators).
+2. **Logistic regression** (with imputation + scaling + missingness indicators, all fitted inside the training pipeline — [[decisions/0012-missingness-encoding]]).
 3. **Gradient boosting** (XGBoost or LightGBM) — main model.
 4. *(Optional)* GRU/LSTM over the hourly sequence.
 
 ### 6.4 Features (past-only)
 - Last observed value (forward-fill within patient) for each variable.
-- Missingness indicators and "hours since last measurement" per variable.
+- Missingness encoded per variable by "hours since last measurement" (NaN until first observed) and the 24 h measurement count; binary indicator columns are not stored but added by the logistic-regression pipeline — [[decisions/0012-missingness-encoding]].
 - Rolling statistics over the last 6 and 12 hours (mean, min, max, std, slope) for vital signs.
 - Count of measurements in the last 24 h (measurement intensity).
 - HospAdmTime, Age (capped at 89), Gender, ICU unit flags (MICU / SICU / unknown).

@@ -29,12 +29,13 @@ Update checkboxes as work is done. One phase at a time.
 - **Done when:** a clear figure shows that A and B differ, and the parquet loads in < 10 s.
 
 ## Phase 2 — Features & splits (Week 2)
-- [ ] `src/features.py`: forward-fill, missingness indicators, hours-since-last-measurement, rolling 6/12 h stats, measurement counts, shock index, SIRS count
+- [x] `src/features.py`: forward-fill, hours-since-last-measurement and 24 h measurement counts (these encode missingness; no separate binary indicators), rolling 6/12 h stats, shock index, SIRS count, partial qSOFA — 191 features; ICULOS excluded by default — [[decisions/0006-exclude-iculos-time-features]], [[decisions/0009-icu-unit-encoding]]
 - [x] `src/clean.py`: fixed cleaning rules — [[decisions/0007-cleaning-rules]], [[decisions/0008-calcium-unit-mix]]
-- [ ] `src/splits.py`: per-hospital 80/20 patient split (stratified by septic_patient) + StratifiedGroupKFold (5) on the 80% — [[decisions/0010-patient-splits]]
-- [ ] `tests/test_no_leakage.py`: features at hour t unchanged when future rows are deleted/perturbed
-- [ ] `tests/test_splits.py`: no patient in both train and test
-- **Done when:** tests pass; feature matrix for both hospitals saved as parquet.
+- [x] `src/splits.py`: per-hospital 80/20 patient split (stratified by septic_patient) + StratifiedGroupKFold (5) on the 80% — [[decisions/0010-patient-splits]]
+- [x] `tests/test_no_leakage.py`: features at hour t unchanged when future rows are deleted/perturbed (20 synthetic patients at every hour; 30 real patients)
+- [x] `tests/test_splits.py`: no patient in both train and test
+- [x] Shortcut diagnostic: `results/tables/label_rate_by_iculos.csv` (notebook section 7)
+- **Done when:** tests pass; feature matrix for both hospitals saved as parquet. ✅ 2026-12-15 (`features.parquet`, `splits.parquet`)
 
 ## Phase 3 — Models & internal/external evaluation (Week 3)
 - [ ] `src/evaluate.py`: AUROC, AUPRC, utility (validated against official code), calibration, alert burden, bootstrap CIs

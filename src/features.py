@@ -302,7 +302,7 @@ def main(
     the build time, shape, file size and NaN fraction per feature group."""
     t0 = time.perf_counter()
     df = pd.read_parquet(hourly_path)
-    _, report = clean(df)
+    report = clean(df)[1]  # keep only the report; the cleaned copy is freed at once
     tables_dir.mkdir(parents=True, exist_ok=True)
     report.to_csv(tables_dir / "cleaning_report.csv", index=False)
 

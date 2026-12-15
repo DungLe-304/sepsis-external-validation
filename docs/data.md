@@ -74,5 +74,38 @@ Built by `python -m src.load` (≈ 2.5 min); re-read ≈ 1 s; 1,552,210 rows; 17
 - Age, Gender, HospAdmTime are constant per patient; Unit1/Unit2 are either fully present or fully missing per patient (missing for 9,522 A / 6,095 B patients).
 - Records often start after ICU admission (first ICULOS > 1): 7,497 patients in A (37%) vs 1,296 in B (6%).
 
+## Feature table contract (`data/processed/features.parquet`)
+Built by `python -m src.features` from the **raw** `hourly.parquet` (cleaning is applied inside; [[decisions/0007-cleaning-rules]], [[decisions/0008-calcium-unit-mix]]). 1,552,210 rows × 199 columns, sorted by patient and hour; built in 47 s, 196 MB on disk, peak memory footprint ≈ 5.0 GB (2026-12-15).
+
+- **Identifier/label columns (8):** `patient_id, hospital, hour, ICULOS, SepsisLabel, septic_patient, onset_iculos, positive_at_entry`, with the dtypes of `hourly.parquet`. Never features, except `ICULOS` (group `time`).
+- **Features (191, float32):** names are `<source>__<stat>` (double underscore, because sources such as `Bilirubin_direct` contain one). Every feature at hour *t* uses only that patient's rows with ICULOS ≤ *t* (`tests/test_no_leakage.py`, synthetic and 30 real patients).
+
+| group | columns | count |
+|---|---|---|
+| `last` | `<var>__last`: last observed value, forward-filled within patient (34 vitals and labs) | 34 |
+| `measurement` | `<var>__hours_since` (ICULOS − ICULOS of last observation, capped at 48, NaN before the first one); `<var>__count24h` (observations in the last 24 rows); `unit__unknown` — [[decisions/0009-icu-unit-encoding]] | 69 |
+| `rolling` | 8 vitals × 6 h and 12 h × `mean, min, max, std, slope` over observed values, e.g. `HR__slope6h`; std (ddof = 1) and slope need ≥ 2 observations | 80 |
+| `static` | `Age` (capped at 89), `Gender`, `HospAdmTime`, `unit__micu`, `unit__sicu` | 5 |
+| `score` | `score__shock_index` (HR/SBP, NaN if SBP ≤ 0 or missing), `score__sirs` (0–4), `score__qsofa_partial` (0–2, no mentation) | 3 |
+| `time` | `ICULOS` — **excluded by default** ([[decisions/0006-exclude-iculos-time-features]]) | 1 |
+
+- There are no separate binary missingness indicators: missingness is encoded by `__hours_since` (NaN until first observed) and `__count24h`. NaNs are left for the Phase 3 model pipelines, which fit any imputation on training folds only — [[decisions/0012-missingness-encoding]].
+- **Caveat for the Phase 4 missingness ablation:** dropping the `measurement` group does not remove the missingness signal, because the NaNs in `__last` and rolling columns still carry it for models that handle NaN natively (XGBoost, LightGBM). See [[decisions/0012-missingness-encoding]] and [[decisions/0009-icu-unit-encoding]].
+- Select model columns with `src.features.select_features(columns, drop_groups=("time",), variables=None)`; `feature_group(col)` gives a column's group and raises for non-feature columns.
+- Sensitivity analysis with uncorrected Calcium: `build_features(df, skip=("Calcium",))` ([[decisions/0008-calcium-unit-mix]]).
+
+## Splits contract (`data/processed/splits.parquet`)
+Built by `python -m src.splits` — [[decisions/0010-patient-splits]]. One row per patient (40,336).
+
+| column | type | note |
+|---|---|---|
+| patient_id | str | join key to `hourly.parquet` / `features.parquet` |
+| hospital | str | `A` or `B`; each hospital is split on its own |
+| septic_patient | bool | stratification variable |
+| split | str | `train` (80%) or `test` (20%), stratified by `septic_patient`, seed 2027 |
+| fold | int8 | 0–4 for `train` (StratifiedGroupKFold, groups = patient, seed 2027); −1 for `test` |
+
+Test sets: A 4,068 patients (8.80% septic), B 4,000 (5.70%); folds: A 3,253–3,254, B 3,200 patients. Counts per hospital × split × fold: `results/tables/split_summary.csv`.
+
 ## Related notes
 [[project-brief]] · [[evaluation]] · [[roadmap]]

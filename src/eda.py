@@ -128,3 +128,33 @@ def smd_table(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
             "smd": smd(a, b),
         })
     return pd.DataFrame(rows).set_index("variable")
+
+
+SHORTCUT_EDGES = (0, 12, 24, 36, 48, 60, 72, 120, 400)
+
+
+def label_rate_by_iculos(df: pd.DataFrame, edges: tuple[int, ...] = SHORTCUT_EDGES) -> pd.DataFrame:
+    """Share of positive rows (SepsisLabel = 1) per hospital and ICULOS bin.
+
+    Shows the record-length shortcut (decision 0006): non-septic records stop near
+    60 h, so late hours are mostly from septic patients. Bins are (lo, hi], as in
+    decision 0006 (ICULOS starts at 1, so "0-12" = the first 12 hours), and labelled
+    "lo-hi"; every hospital x bin is listed, and empty bins have ``positive_pct`` NaN.
+
+    Raises:
+        ValueError: if any ICULOS lies outside ``(edges[0], edges[-1]]``.
+    """
+    iculos = df["ICULOS"]
+    if (iculos <= edges[0]).any() or (iculos > edges[-1]).any():
+        raise ValueError(f"ICULOS outside ({edges[0]}, {edges[-1]}]: widen the edges")
+    labels = [f"{lo}-{hi}" for lo, hi in zip(edges[:-1], edges[1:])]
+    binned = pd.cut(iculos, bins=list(edges), right=True, labels=labels)
+    grouped = df.assign(
+        hospital=df["hospital"].astype(str), iculos_bin=binned
+    ).groupby(["hospital", "iculos_bin"], observed=False)["SepsisLabel"]
+    out = grouped.agg(rows="size", positive_rows="sum").reset_index()
+    out["iculos_bin"] = out["iculos_bin"].astype(str)
+    out["rows"] = out["rows"].astype(int)
+    out["positive_rows"] = out["positive_rows"].astype(int)
+    out["positive_pct"] = 100 * out["positive_rows"] / out["rows"].where(out["rows"] > 0)
+    return out

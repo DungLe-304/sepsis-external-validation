@@ -210,13 +210,13 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
 - Modify: `docs/data.md` (feature and split contracts), `docs/roadmap.md`, `docs/devlog/<date>.md`
 
 **Interfaces:**
-- Produces: `label_rate_by_iculos(df, edges=(0, 12, 24, 36, 48, 60, 72, 120, 400)) -> DataFrame`, with columns `hospital, iculos_bin, rows, positive_rows, positive_pct`. It writes `results/tables/label_rate_by_iculos.csv`.
+- Produces: `label_rate_by_iculos(df, edges=(0, 12, 24, 36, 48, 60, 72, 120, 400)) -> DataFrame`, with columns `hospital, iculos_bin, rows, positive_rows, positive_pct`. The notebook writes `results/tables/label_rate_by_iculos.csv`, like the Phase 1 EDA tables (*changed after the Phase 2 code review; the function only returns the table*).
 
-- [ ] **Step 1: Write the failing test** `test_label_rate_by_iculos`, on the toy frame from `test_eda.py`, with hand-computed rates.
-- [ ] **Step 2:** Run it. Expected: fails with ImportError.
-- [ ] **Step 3:** Implement it, add the notebook section, and re-execute the notebook (`jupyter nbconvert --execute --inplace`). Expected: no error outputs.
-- [ ] **Step 4:** Update `docs/data.md` with the feature naming and groups and the `splits.parquet` contract, and tick Phase 2 in the roadmap.
-- [ ] **Step 5:** Run `.venv/bin/python -m pytest -q`, then run `/code-review` on the Phase 2 diff (per CLAUDE.md). Fix any confirmed findings and re-run the tests.
-- [ ] **Step 6:** Commit locally as `Phase 2 Task 7: <summary>` (Tony pushes manually).
+- [x] **Step 1: Write the failing test** `test_label_rate_by_iculos`, on the toy frame from `test_eda.py`, with hand-computed rates.
+- [x] **Step 2:** Run it. Expected: fails with ImportError.
+- [x] **Step 3:** Implement it, add the notebook section, and re-execute the notebook (`jupyter nbconvert --execute --inplace`). Expected: no error outputs.
+- [x] **Step 4:** Update `docs/data.md` with the feature naming and groups and the `splits.parquet` contract, and tick Phase 2 in the roadmap.
+- [x] **Step 5:** Run `.venv/bin/python -m pytest -q`, then run `/code-review` on the Phase 2 diff (per CLAUDE.md). Fix any confirmed findings and re-run the tests. *Done: 4 nits, all fixed (see devlog session 3); decision 0012 added. Bins switched to (lo, hi] to match decision 0006.*
+- [x] **Step 6:** Commit locally as `Phase 2 Task 7: <summary>` (Tony pushes manually).
 
 **Phase 2 is done when:** all tests pass (including the leakage harness on real patients), `features.parquet` and `splits.parquet` exist, and decisions 0006â€“0010 are linked from the devlog.
