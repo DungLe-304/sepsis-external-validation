@@ -28,7 +28,7 @@ tags: [plan, phase2, features, splits]
 - **Types:** feature columns are float32. Identifier and label columns keep the dtypes from `hourly.parquet`.
 - **Whole-stay columns** (`septic_patient`, `onset_iculos`, `positive_at_entry`) are never features.
 - **Feature names:** `<source>__<stat>`, with a double underscore because source names such as `Bilirubin_direct` contain one.
-- **Commits:** only when Tony asks.
+- **Commits:** after each task, once `pytest -q` passes, commit locally as `Phase 2 Task M: <summary>`; never commit `data/`; never push ([[decisions/0011-commit-after-each-plan-task]]).
 - **Language:** English in code, comments and docs.
 
 ## Decisions (approved 2026-12-15)
@@ -217,6 +217,6 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
 - [ ] **Step 3:** Implement it, add the notebook section, and re-execute the notebook (`jupyter nbconvert --execute --inplace`). Expected: no error outputs.
 - [ ] **Step 4:** Update `docs/data.md` with the feature naming and groups and the `splits.parquet` contract, and tick Phase 2 in the roadmap.
 - [ ] **Step 5:** Run `.venv/bin/python -m pytest -q`, then run `/code-review` on the Phase 2 diff (per CLAUDE.md). Fix any confirmed findings and re-run the tests.
-- [ ] **Step 6:** Suggest a commit message to Tony.
+- [ ] **Step 6:** Commit locally as `Phase 2 Task 7: <summary>` (Tony pushes manually).
 
 **Phase 2 is done when:** all tests pass (including the leakage harness on real patients), `features.parquet` and `splits.parquet` exist, and decisions 0006â€“0010 are linked from the devlog.

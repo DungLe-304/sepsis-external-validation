@@ -91,7 +91,13 @@ docs/                Obsidian vault: brief, roadmap, data, evaluation, reference
 2. Overwrite `docs/handoff.md` (keep its frontmatter and section structure).
 3. Write `docs/devlog/YYYY-MM-DD.md` from `docs/devlog/_template.md` (append a new section if the file already exists).
 4. Tick finished items in `docs/roadmap.md`.
-5. Suggest a concise English git commit message. Do not commit unless asked.
+5. Commit any finished plan task (see **Commits** below). Suggest a concise English message for other changes, such as the wrap-up docs, and commit those only if Tony asks.
+
+**Commits** (see `docs/decisions/0011-commit-after-each-plan-task.md`)
+- After each plan task is finished and `pytest -q` passes, commit it locally with a concise English message: `Phase N Task M: <summary>`.
+- Never commit failing code. If `pytest -q` fails, fix it or report it; do not commit.
+- Never commit `data/`. Stage files by name (no `git add -A` / `git add .`) and check `git status` before committing.
+- Never push. Tony pushes manually.
 
 **Always**
 - Never put session state in AGENTS.md.

@@ -35,7 +35,7 @@ Plan [[roadmap]] Phase 2 (features & splits) and wait for Tony's confirmation be
 - Sensitivity cut-off for early septic patients (positive at entry vs onset ICULOS ≤ 12) — confirm before Phase 3 ([[decisions/0005-patients-positive-at-entry]]).
 - External test set definition (whole other hospital vs held-out 20%) — Phase 3.
 - Main model: XGBoost or LightGBM — Phase 3.
-- Push to GitHub (DungLe-304) — waiting for Tony's go-ahead.
+- Push to GitHub (DungLe-304) — Tony pushes manually ([[decisions/0011-commit-after-each-plan-task]]).
 
 ## Next steps
 1. Read [[devlog/2026-12-15]] findings and `notebooks/01_eda.ipynb`.

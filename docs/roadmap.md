@@ -12,7 +12,7 @@ Update checkboxes as work is done. One phase at a time.
 
 ## Phase 0 — Setup (½ day)
 - [x] Create `.venv`, install `requirements.txt` (+ `requirements-lock.txt`, see [[decisions/0003-dependency-lockfile]])
-- [ ] `git init`, first commit, push to GitHub (DungLe-304) — init + commits done; push pending Tony's go-ahead
+- [ ] `git init`, first commit, push to GitHub (DungLe-304) — init + commits done; push done manually by Tony
 - [x] Download data with `scripts/download_data.sh` (S3 mirror, see [[decisions/0002-data-download-s3-mirror]])
 - [x] Verify file counts: 20,336 (A) and 20,000 (B) — verified 2026-12-15, 0 MD5 mismatches
 
