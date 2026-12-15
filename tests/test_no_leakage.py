@@ -20,7 +20,7 @@ import pandas as pd
 import pytest
 
 from src import config
-from src.features import last_values, measurement_features
+from src.features import last_values, measurement_features, rolling_vitals
 
 FeatureFn = Callable[[pd.DataFrame], pd.DataFrame]
 
@@ -74,7 +74,9 @@ def assert_no_future_leak(
     pd.testing.assert_frame_equal(fn(perturbed)[past], expected, obj=f"perturbed after t={t}")
 
 
-@pytest.mark.parametrize("fn", [last_values, measurement_features], ids=lambda f: f.__name__)
+@pytest.mark.parametrize(
+    "fn", [last_values, measurement_features, rolling_vitals], ids=lambda f: f.__name__
+)
 def test_no_future_leak(fn: FeatureFn) -> None:
     rng = np.random.default_rng(config.SEED + 1)
     for patient in synthetic_patients():

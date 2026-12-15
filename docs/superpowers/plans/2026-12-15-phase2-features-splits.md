@@ -126,16 +126,16 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
 **Interfaces:**
 - Produces: `rolling_vitals(df, windows=(6, 12)) -> DataFrame`, with 80 columns named like `HR__mean6h` and `HR__slope12h`, float32.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `test_rolling_vitals_no_leak` (harness from Task 2).
   - `test_rolling_mean_min_max_over_observed_values`: HR [80, NaN, 100] gives mean6h 90, min6h 80, max6h 100 at row 3.
   - `test_slope_matches_hand_value`: HR [80, 90, 100] at ICULOS 1..3 gives slope6h 10.0. With [80, NaN, 100], the slope is still 10.0 (observed points only).
   - `test_std_and_slope_nan_with_one_observation`.
   - `test_window_drops_old_values`: HR = 200 at row 1, then 80 for rows 2..8, gives max6h 80 at row 8.
   - `test_unmeasured_variable_gives_all_nan_without_warning`: EtCO2 is all NaN, so all its rolling columns are NaN. Run with `pytest.warns` disallowed, i.e. `warnings.simplefilter("error")`.
-- [ ] **Step 2:** Run the tests. Expected: fail.
-- [ ] **Step 3:** Implement with grouped `rolling(w, min_periods=1)` for mean, min and max, `min_periods=2` for std, and the rolling-sum slope formula from the feature-set section. Compute in float64 and cast to float32 at the end.
-- [ ] **Step 4:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
+- [x] **Step 2:** Run the tests. Expected: fail.
+- [x] **Step 3:** Implement with grouped `rolling(w, min_periods=1)` for mean, min and max, `min_periods=2` for std, and the rolling-sum slope formula from the feature-set section. Compute in float64 and cast to float32 at the end. *Done; std also requires 2 observations via the same count mask. Extra tests pin sample std (ddof=1), the column order and patient boundaries. Real data: 80 columns in 42.5 s, no warnings, no inf.*
+- [x] **Step 4:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
 
 ### Task 4: Static features, scores, assembly and feature selection
 

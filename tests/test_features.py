@@ -1,11 +1,14 @@
-"""Unit tests for src/features.py (Phase 2 plan, Task 2)."""
+"""Unit tests for src/features.py (Phase 2 plan, Tasks 2–3)."""
 from __future__ import annotations
+
+import warnings
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from src import config
-from src.features import last_values, measurement_features
+from src.features import last_values, measurement_features, rolling_vitals
 
 
 def patient(pid: str, iculos: range, **values: list[float]) -> pd.DataFrame:
@@ -110,3 +113,78 @@ def test_count24h_ignores_missing_values():
     hr = [70.0, np.nan, 70.0, np.nan]
     out = measurement_features(patient("p1", range(1, 5), HR=hr))["HR__count24h"]
     assert out.tolist() == [1.0, 1.0, 2.0, 2.0]
+
+
+# --- rolling_vitals (Task 3) --------------------------------------------------
+STATS = ("mean", "min", "max", "std", "slope")
+
+
+def at_row(df: pd.DataFrame, row: int, col: str) -> float:
+    """Value of ``col`` at 1-based ``row`` of rolling_vitals(df)."""
+    return float(rolling_vitals(df)[col].iloc[row - 1])
+
+
+def test_rolling_columns_order_and_dtype():
+    out = rolling_vitals(patient("p1", range(1, 4), HR=[80.0, 90.0, 100.0]))
+    assert list(out.columns) == [
+        f"{v}__{s}{w}h" for v in config.VITALS for w in (6, 12) for s in STATS
+    ]
+    assert len(out.columns) == 80
+    assert (out.dtypes == np.float32).all()
+
+
+def test_rolling_mean_min_max_over_observed_values():
+    df = patient("p1", range(1, 4), HR=[80.0, np.nan, 100.0])
+    assert at_row(df, 3, "HR__mean6h") == 90.0
+    assert at_row(df, 3, "HR__min6h") == 80.0
+    assert at_row(df, 3, "HR__max6h") == 100.0
+
+
+def test_slope_matches_hand_value():
+    assert at_row(patient("p1", range(1, 4), HR=[80.0, 90.0, 100.0]), 3, "HR__slope6h") == 10.0
+    # Observed points only: (1, 80) and (3, 100).
+    assert at_row(patient("p1", range(1, 4), HR=[80.0, np.nan, 100.0]), 3, "HR__slope6h") == 10.0
+    # Least squares, not last minus first: points (1, 80), (2, 90), (3, 110) give 15.
+    assert at_row(patient("p1", range(1, 4), HR=[80.0, 90.0, 110.0]), 3, "HR__slope6h") == pytest.approx(15.0)
+    # Record starting late: the slope is the same against ICULOS 5..7.
+    assert at_row(patient("p1", range(5, 8), HR=[80.0, 90.0, 100.0]), 3, "HR__slope6h") == 10.0
+
+
+def test_std_is_sample_std():
+    df = patient("p1", range(1, 4), HR=[80.0, 90.0, 100.0])
+    assert at_row(df, 3, "HR__std6h") == pytest.approx(10.0)
+
+
+def test_std_and_slope_nan_with_one_observation():
+    df = patient("p1", range(1, 5), HR=[np.nan, 80.0, np.nan, np.nan])
+    out = rolling_vitals(df)
+    assert out[["HR__std6h", "HR__slope6h", "HR__std12h", "HR__slope12h"]].isna().all().all()
+    assert out["HR__mean6h"].iloc[1:].tolist() == [80.0, 80.0, 80.0]
+    one_row = rolling_vitals(patient("p1", range(1, 2), HR=[80.0]))
+    assert np.isnan(one_row["HR__std6h"].iloc[0]) and np.isnan(one_row["HR__slope6h"].iloc[0])
+    assert one_row["HR__mean6h"].iloc[0] == 80.0
+
+
+def test_window_drops_old_values():
+    df = patient("p1", range(1, 9), HR=[200.0] + [80.0] * 7)
+    assert at_row(df, 6, "HR__max6h") == 200.0  # rows 1..6
+    assert at_row(df, 8, "HR__max6h") == 80.0   # rows 3..8
+    assert at_row(df, 8, "HR__max12h") == 200.0
+
+
+def test_rolling_does_not_cross_patients():
+    p1 = patient("p1", range(1, 31), HR=[70.0 + i for i in range(30)])
+    p2 = patient("p2", range(1, 6), HR=[np.nan, np.nan, 100.0, np.nan, np.nan])
+    out = rolling_vitals(pd.concat([p1, p2], ignore_index=True))
+    p2_out = out.iloc[30:]
+    assert p2_out.filter(like="HR__").iloc[:2].isna().all().all()
+    assert p2_out["HR__mean12h"].iloc[2:].tolist() == [100.0, 100.0, 100.0]
+    assert p2_out[["HR__std12h", "HR__slope12h"]].isna().all().all()
+
+
+def test_unmeasured_variable_gives_all_nan_without_warning():
+    df = patient("p1", range(1, 15), HR=[80.0] * 14)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        out = rolling_vitals(df)
+    assert out.filter(like="EtCO2__").isna().all().all()
