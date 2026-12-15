@@ -20,7 +20,7 @@ import pandas as pd
 import pytest
 
 from src import config
-from src.features import last_values, measurement_features, rolling_vitals
+from src.features import build_features, last_values, measurement_features, rolling_vitals
 
 FeatureFn = Callable[[pd.DataFrame], pd.DataFrame]
 
@@ -42,6 +42,18 @@ def synthetic_patient(rng: np.random.Generator, pid: int, start: int, length: in
         values = rng.normal(50.0, 10.0, length).astype(np.float32)
         values[rng.random(length) >= p_obs] = np.nan
         data[var] = values
+    unit = [(1.0, 0.0), (0.0, 1.0), (np.nan, np.nan)][int(rng.integers(0, 3))]
+    data.update({
+        "Age": np.float32(rng.integers(18, 100)),
+        "Gender": np.float32(rng.integers(0, 2)),
+        "Unit1": np.float32(unit[0]),
+        "Unit2": np.float32(unit[1]),
+        "HospAdmTime": np.float32(-rng.integers(0, 100)),
+        config.LABEL_COL: np.zeros(length, dtype=np.int8),
+        "septic_patient": False,
+        "onset_iculos": np.float32(np.nan),
+        "positive_at_entry": False,
+    })
     return pd.DataFrame(data)
 
 
@@ -75,7 +87,9 @@ def assert_no_future_leak(
 
 
 @pytest.mark.parametrize(
-    "fn", [last_values, measurement_features, rolling_vitals], ids=lambda f: f.__name__
+    "fn",
+    [last_values, measurement_features, rolling_vitals, build_features],
+    ids=lambda f: f.__name__,
 )
 def test_no_future_leak(fn: FeatureFn) -> None:
     rng = np.random.default_rng(config.SEED + 1)

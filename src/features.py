@@ -8,12 +8,33 @@ cumulative sums and trailing windows, always grouped by patient. This is checked
 """
 from __future__ import annotations
 
+import re
+from collections.abc import Iterable
+
 import numpy as np
 import pandas as pd
 
 from src import config
+from src.clean import clean
 
 PATIENT = "patient_id"
+
+# Identifier and label columns carried through to features.parquet. They are never
+# features, except ICULOS, which is also the (excluded-by-default) "time" feature.
+ID_COLUMNS = [
+    PATIENT, "hospital", "hour", config.TIME_COL, config.LABEL_COL,
+    "septic_patient", "onset_iculos", "positive_at_entry",
+]
+STATIC_FEATURES = ["Age", "Gender", "HospAdmTime", "unit__micu", "unit__sicu"]
+UNIT_UNKNOWN = "unit__unknown"  # measurement group (decision 0009)
+# Source variables of each score, used by select_features(variables=...).
+SCORE_SOURCES = {
+    "score__shock_index": ("HR", "SBP"),
+    "score__sirs": ("Temp", "HR", "Resp", "PaCO2", "WBC"),
+    "score__qsofa_partial": ("Resp", "SBP"),
+}
+FEATURE_GROUPS = ("last", "measurement", "rolling", "static", "score", "time")
+_ROLLING_STAT = re.compile(r"(mean|min|max|std|slope)\d+h")
 
 
 def last_values(df: pd.DataFrame) -> pd.DataFrame:
@@ -118,3 +139,138 @@ def rolling_vitals(df: pd.DataFrame, windows: tuple[int, ...] = (6, 12)) -> pd.D
 
     order = [f"{v}__{s}{w}h" for v in config.VITALS for w in windows for s in ROLLING_STATS]
     return pd.DataFrame(columns, index=df.index)[order].astype(np.float32)
+
+
+def static_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Patient-level features: Age (already capped by ``clean``), Gender, HospAdmTime and
+    the ICU-unit flags ``unit__micu``, ``unit__sicu``, ``unit__unknown`` (decision 0009).
+
+    In the data, (Unit1, Unit2) is (1, 0), (0, 1) or missing as a block.
+    """
+    return pd.DataFrame({
+        "Age": df["Age"],
+        "Gender": df["Gender"],
+        "HospAdmTime": df["HospAdmTime"],
+        "unit__micu": df["Unit1"].eq(1),
+        "unit__sicu": df["Unit2"].eq(1),
+        UNIT_UNKNOWN: df["Unit1"].isna() & df["Unit2"].isna(),
+    }, index=df.index).astype(np.float32)
+
+
+def clinical_scores(last: pd.DataFrame) -> pd.DataFrame:
+    """Bedside scores from the ``<var>__last`` columns of :func:`last_values`.
+
+    - ``score__shock_index`` = HR / SBP; NaN if SBP is missing or not positive.
+    - ``score__sirs`` (0–4): Temp > 38 or < 36; HR > 90; Resp > 20 or PaCO2 < 32;
+      WBC > 12 or < 4. A missing component counts as not met.
+    - ``score__qsofa_partial`` (0–2): Resp >= 22; SBP <= 100. Mentation is not recorded.
+    """
+    def v(name: str) -> pd.Series:
+        return last[f"{name}__last"]
+
+    temp, hr, resp, sbp = v("Temp"), v("HR"), v("Resp"), v("SBP")
+    paco2, wbc = v("PaCO2"), v("WBC")
+    def met(cond: pd.Series) -> pd.Series:
+        return cond.astype(np.float32)  # NaN comparisons are False, i.e. not met
+
+    sirs = (
+        met((temp > 38) | (temp < 36))
+        + met(hr > 90)
+        + met((resp > 20) | (paco2 < 32))
+        + met((wbc > 12) | (wbc < 4))
+    )
+    qsofa = met(resp >= 22) + met(sbp <= 100)
+    shock = hr / sbp.where(sbp > 0)
+    return pd.DataFrame({
+        "score__shock_index": shock,
+        "score__sirs": sirs,
+        "score__qsofa_partial": qsofa,
+    }, index=last.index).astype(np.float32)
+
+
+def build_features(df: pd.DataFrame, skip: tuple[str, ...] = ()) -> pd.DataFrame:
+    """Full hourly feature table from the **raw** hourly frame.
+
+    Cleans with :func:`src.clean.clean` (``skip`` is passed on, e.g. ``("Calcium",)``
+    for the unit-mix sensitivity analysis, decision 0008), sorts by patient and hour,
+    and returns ``ID_COLUMNS`` followed by the 191 float32 feature columns.
+    """
+    cleaned, _ = clean(df, skip=skip)
+    cleaned = cleaned.sort_values([PATIENT, "hour"], kind="stable")
+    last = last_values(cleaned)
+    return pd.concat([
+        cleaned[ID_COLUMNS],
+        last,
+        measurement_features(cleaned),
+        rolling_vitals(cleaned),
+        static_features(cleaned),
+        clinical_scores(last),
+    ], axis=1)
+
+
+def feature_group(col: str) -> str:
+    """Feature group of a column: one of ``FEATURE_GROUPS``.
+
+    Raises ValueError for anything that is not a feature (identifiers, labels,
+    whole-stay columns, unknown names), so nothing unexpected can slip into a model.
+    """
+    if col == config.TIME_COL:
+        return "time"
+    if col == UNIT_UNKNOWN:
+        return "measurement"
+    if col in STATIC_FEATURES:
+        return "static"
+    if col in SCORE_SOURCES:
+        return "score"
+    source, _, stat = col.rpartition("__")
+    if source in config.MEASURED:
+        if stat == "last":
+            return "last"
+        if stat in ("hours_since", "count24h"):
+            return "measurement"
+    if source in config.VITALS and _ROLLING_STAT.fullmatch(stat):
+        return "rolling"
+    raise ValueError(f"not a feature column: {col!r}")
+
+
+def feature_sources(col: str) -> tuple[str, ...]:
+    """Raw variables a feature is computed from (e.g. ``("HR", "SBP")`` for the shock index)."""
+    group = feature_group(col)
+    if col in SCORE_SOURCES:
+        return SCORE_SOURCES[col]
+    if col in (UNIT_UNKNOWN, "unit__micu", "unit__sicu"):
+        return ("Unit1", "Unit2")
+    if group in ("static", "time"):
+        return (col,)
+    return (col.rpartition("__")[0],)
+
+
+def select_features(
+    columns: Iterable[str],
+    drop_groups: tuple[str, ...] = ("time",),
+    variables: list[str] | None = None,
+) -> list[str]:
+    """Model feature columns, in order.
+
+    Identifier and label columns are skipped; any other non-feature column raises.
+    ``drop_groups`` removes whole groups (default: ICULOS, decision 0006).
+    ``variables`` keeps only features whose sources are all in it; ``static`` and
+    ``time`` features are not restricted by it (``time`` is controlled by
+    ``drop_groups``). Phase 4 uses ``variables=config.VITALS`` for the vitals-only model.
+    """
+    unknown = set(drop_groups) - set(FEATURE_GROUPS)
+    if unknown:
+        raise ValueError(f"unknown feature groups: {sorted(unknown)}")
+    allowed = None if variables is None else set(variables)
+    selected = []
+    for col in columns:
+        if col in ID_COLUMNS and col != config.TIME_COL:
+            continue
+        group = feature_group(col)
+        if group in drop_groups:
+            continue
+        if (allowed is not None and group not in ("static", "time")
+                and not set(feature_sources(col)) <= allowed):
+            continue
+        selected.append(col)
+    return selected

@@ -150,7 +150,7 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
   - `feature_group(col: str) -> str`, returning one of `last, measurement, rolling, static, score, time`
   - `select_features(columns, drop_groups=("time",), variables: list[str] | None = None) -> list[str]`. `variables` restricts to features derived from those source variables plus `static`; Phase 4 uses it for the vitals-only ablation.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `test_build_features_no_leak` (harness, on the full builder).
   - `test_unit_flags`: (Unit1, Unit2) = (1, 0) gives micu 1; (0, 1) gives sicu 1; (NaN, NaN) gives unknown 1.
   - `test_unit_unknown_is_in_measurement_group`: `feature_group("unit__unknown") == "measurement"` and `feature_group("unit__micu") == "static"`.
@@ -160,9 +160,9 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
   - `test_default_selection_excludes_iculos_and_whole_stay_columns`: the result of `select_features(df.columns)` does not contain `ICULOS`, `septic_patient`, `onset_iculos` or `positive_at_entry`, and has length 191.
   - `test_select_vitals_only`: every selected column's source is in `config.VITALS`, or the column is static.
   - `test_drop_measurement_group`: no column ends in `__hours_since` or `__count24h`.
-- [ ] **Step 2:** Run the tests. Expected: fail.
-- [ ] **Step 3:** Implement. `build_features` calls `clean` itself, so callers pass the raw hourly frame.
-- [ ] **Step 4:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
+- [x] **Step 2:** Run the tests. Expected: fail.
+- [x] **Step 3:** Implement. `build_features` calls `clean` itself, so callers pass the raw hourly frame. *Done. `build_features(df, skip=())` passes `skip` to `clean` (Calcium sensitivity analysis, 0008) and sorts by patient and hour. Extra tests: SIRS/qSOFA thresholds, sorting, Calcium skip, unknown columns raise in `feature_group`/`select_features`. `select_features(variables=...)` does not restrict `static` or `time`. Added helper `feature_sources(col)`. 2,000-patient real sample: 191 features, no inf.*
+- [x] **Step 4:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
 
 ### Task 5: Build script and leakage check on real data
 
@@ -176,7 +176,7 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
 - [ ] **Step 1: Write the failing test** `test_real_data_no_leak_sample`, skipped if `hourly.parquet` is missing. It takes 30 random patients (seed 2027; at least 10 septic and 5 from each hospital) and runs the harness at 3 random cut points per patient.
 - [ ] **Step 2: Prove the test can fail.** It passes at first, because `build_features` exists from Task 4. Temporarily switch `last_values` from `ffill` to `bfill` and run the test: it must FAIL. Then revert and confirm it passes again.
 - [ ] **Step 3:** Implement `main()`. Build per hospital to limit memory, concatenate, write the parquet, and print the build time, the shape, and the NaN fraction per feature group.
-- [ ] **Step 4:** Run `.venv/bin/python -m src.features`. Expected: 1,552,210 rows; 191 features + 1 time + 8 identifier/label columns; it finishes without running out of memory on 16 GB. Record the real build time and file size in the devlog.
+- [ ] **Step 4:** Run `.venv/bin/python -m src.features`. Expected: 1,552,210 rows; 199 columns = 8 identifier/label columns (including ICULOS, the excluded `time` feature) + 191 features; it finishes without running out of memory on 16 GB. Record the real build time and file size in the devlog.
 - [ ] **Step 5:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
 
 ### Task 6: Patient-level splits

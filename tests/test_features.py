@@ -1,4 +1,4 @@
-"""Unit tests for src/features.py (Phase 2 plan, Tasks 2–3)."""
+"""Unit tests for src/features.py (Phase 2 plan, Tasks 2–4)."""
 from __future__ import annotations
 
 import warnings
@@ -8,7 +8,18 @@ import pandas as pd
 import pytest
 
 from src import config
-from src.features import last_values, measurement_features, rolling_vitals
+from src.features import (
+    ID_COLUMNS,
+    build_features,
+    clinical_scores,
+    feature_group,
+    feature_sources,
+    last_values,
+    measurement_features,
+    rolling_vitals,
+    select_features,
+    static_features,
+)
 
 
 def patient(pid: str, iculos: range, **values: list[float]) -> pd.DataFrame:
@@ -188,3 +199,151 @@ def test_unmeasured_variable_gives_all_nan_without_warning():
         warnings.simplefilter("error")
         out = rolling_vitals(df)
     assert out.filter(like="EtCO2__").isna().all().all()
+
+
+# --- static features, scores, assembly and selection (Task 4) ------------------
+def raw(pid: str, iculos: range, unit=(1.0, 0.0), **values: list[float]) -> pd.DataFrame:
+    """A raw hourly patient as in hourly.parquet: measurements, statics and labels."""
+    df = patient(pid, iculos, **values)
+    df["Age"] = np.float32(60)
+    df["Gender"] = np.float32(1)
+    df["Unit1"], df["Unit2"] = np.float32(unit[0]), np.float32(unit[1])
+    df["HospAdmTime"] = np.float32(-10)
+    df[config.LABEL_COL] = np.int8(0)
+    df["septic_patient"] = False
+    df["onset_iculos"] = np.float32(np.nan)
+    df["positive_at_entry"] = False
+    return df
+
+
+def last_frame(**values: float) -> pd.DataFrame:
+    """One row of ``<var>__last`` columns; variables not given are NaN."""
+    row = {f"{v}__last": np.float32(values.get(v, np.nan)) for v in config.MEASURED}
+    return pd.DataFrame([row])
+
+
+def test_unit_flags():
+    rows = pd.concat([
+        raw("p1", range(1, 2), unit=(1.0, 0.0)),
+        raw("p2", range(1, 2), unit=(0.0, 1.0)),
+        raw("p3", range(1, 2), unit=(np.nan, np.nan)),
+    ], ignore_index=True)
+    out = static_features(rows)
+    assert list(out.columns) == [
+        "Age", "Gender", "HospAdmTime", "unit__micu", "unit__sicu", "unit__unknown"
+    ]
+    assert out[["unit__micu", "unit__sicu", "unit__unknown"]].values.tolist() == [
+        [1, 0, 0], [0, 1, 0], [0, 0, 1]
+    ]
+    assert (out.dtypes == np.float32).all()
+
+
+def test_unit_unknown_is_in_measurement_group():
+    assert feature_group("unit__unknown") == "measurement"
+    assert feature_group("unit__micu") == "static"
+    assert feature_group("unit__sicu") == "static"
+
+
+def test_feature_group_of_each_family():
+    expected = {
+        "HR__last": "last", "Bilirubin_direct__last": "last",
+        "HR__hours_since": "measurement", "WBC__count24h": "measurement",
+        "HR__slope12h": "rolling", "SBP__mean6h": "rolling",
+        "Age": "static", "Gender": "static", "HospAdmTime": "static",
+        "score__sirs": "score", "ICULOS": "time",
+    }
+    assert {c: feature_group(c) for c in expected} == expected
+    with pytest.raises(ValueError):
+        feature_group("septic_patient")
+
+
+def test_sirs_counts_met_criteria():
+    assert clinical_scores(last_frame(Temp=38.5, HR=95, Resp=18))["score__sirs"].iloc[0] == 2
+    # Thresholds are strict: exactly 38 / 90 / 20 / 12 do not count.
+    assert clinical_scores(last_frame(Temp=38, HR=90, Resp=20, WBC=12))["score__sirs"].iloc[0] == 0
+    # PaCO2 < 32 meets the respiratory criterion; WBC < 4 meets the WBC criterion.
+    assert clinical_scores(last_frame(PaCO2=31, WBC=3.5))["score__sirs"].iloc[0] == 2
+    assert clinical_scores(last_frame(Temp=35.5, HR=120, Resp=25, WBC=15))["score__sirs"].iloc[0] == 4
+
+
+def test_qsofa_partial():
+    assert clinical_scores(last_frame(Resp=22, SBP=100))["score__qsofa_partial"].iloc[0] == 2
+    assert clinical_scores(last_frame(Resp=21, SBP=101))["score__qsofa_partial"].iloc[0] == 0
+    assert clinical_scores(last_frame())["score__qsofa_partial"].iloc[0] == 0
+
+
+def test_shock_index_nan_when_sbp_zero_or_missing():
+    scores = clinical_scores(pd.concat([
+        last_frame(HR=100, SBP=125), last_frame(HR=100, SBP=0), last_frame(HR=100)
+    ], ignore_index=True))
+    si = scores["score__shock_index"]
+    assert si.iloc[0] == pytest.approx(0.8)
+    assert si.iloc[1:].isna().all()
+    assert (scores.dtypes == np.float32).all()
+
+
+def test_build_features_columns_and_dtypes():
+    df = raw("p1", range(1, 4), HR=[80.0, 90.0, 100.0])
+    out = build_features(df)
+    assert list(out.columns[: len(ID_COLUMNS)]) == ID_COLUMNS
+    assert len(out.columns) == len(ID_COLUMNS) + 191
+    assert out[config.TIME_COL].dtype == np.int16
+    assert out[config.LABEL_COL].dtype == np.int8
+    assert (out.drop(columns=ID_COLUMNS).dtypes == np.float32).all()
+
+
+def test_build_features_cleans_and_can_skip_calcium():
+    df = raw("p1", range(1, 3), Calcium=[1.17, np.nan], Temp=[50.0, 37.0])
+    out = build_features(df)
+    assert out["Calcium__last"].isna().all()
+    assert np.isnan(out["Temp__last"].iloc[0]) and out["Temp__last"].iloc[1] == 37.0
+    kept = build_features(df, skip=("Calcium",))
+    assert kept["Calcium__last"].tolist() == pytest.approx([1.17, 1.17])
+
+
+def test_build_features_sorts_by_patient_and_hour():
+    df = pd.concat([
+        raw("p2", range(1, 3), HR=[50.0, np.nan]),
+        raw("p1", range(1, 4), HR=[80.0, np.nan, 100.0]),
+    ], ignore_index=True)
+    shuffled = df.sample(frac=1.0, random_state=config.SEED)
+    out = build_features(shuffled)
+    assert out["patient_id"].tolist() == ["p1"] * 3 + ["p2"] * 2
+    assert out["hour"].tolist() == [0, 1, 2, 0, 1]
+    assert out["HR__last"].tolist() == [80.0, 80.0, 100.0, 50.0, 50.0]
+
+
+def test_default_selection_excludes_iculos_and_whole_stay_columns():
+    cols = build_features(raw("p1", range(1, 3))).columns
+    selected = select_features(cols)
+    for col in ["ICULOS", "septic_patient", "onset_iculos", "positive_at_entry",
+                "SepsisLabel", "patient_id", "hospital", "hour"]:
+        assert col not in selected
+    assert len(selected) == 191
+    assert "ICULOS" in select_features(cols, drop_groups=())
+    assert len(select_features(cols, drop_groups=())) == 192
+
+
+def test_select_features_rejects_unknown_columns():
+    with pytest.raises(ValueError):
+        select_features(["HR__last", "some_new_column"])
+
+
+def test_select_vitals_only():
+    cols = build_features(raw("p1", range(1, 3))).columns
+    selected = select_features(cols, variables=config.VITALS)
+    assert selected
+    for col in selected:
+        assert feature_group(col) == "static" or set(feature_sources(col)) <= set(config.VITALS)
+    assert "score__shock_index" in selected and "score__qsofa_partial" in selected
+    assert "score__sirs" not in selected  # SIRS uses WBC and PaCO2 (labs)
+    assert "unit__unknown" not in selected  # measurement group, not derived from vitals
+
+
+def test_drop_measurement_group():
+    cols = build_features(raw("p1", range(1, 3))).columns
+    selected = select_features(cols, drop_groups=("time", "measurement"))
+    assert not [c for c in selected if c.endswith(("__hours_since", "__count24h"))]
+    assert "unit__unknown" not in selected
+    assert "unit__micu" in selected
+    assert len(selected) == 191 - 69
