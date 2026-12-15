@@ -5,11 +5,16 @@ returns a float32 frame row-aligned with its index. A feature at hour t uses onl
 patient's rows with ICULOS <= t (AGENTS.md hard constraint 1): only forward fills,
 cumulative sums and trailing windows, always grouped by patient. This is checked by
 ``tests/test_no_leakage.py``.
+
+Run ``python -m src.features`` to write ``data/processed/features.parquet`` and
+``results/tables/cleaning_report.csv``.
 """
 from __future__ import annotations
 
 import re
+import time
 from collections.abc import Iterable
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -274,3 +279,49 @@ def select_features(
             continue
         selected.append(col)
     return selected
+
+
+def build_all(df: pd.DataFrame, skip: tuple[str, ...] = ()) -> pd.DataFrame:
+    """:func:`build_features` run one hospital at a time to limit peak memory.
+
+    Rows come out sorted by patient and hour, as from a single ``build_features`` call.
+    """
+    parts = [
+        build_features(df[df["hospital"] == hospital], skip=skip)
+        for hospital in sorted(df["hospital"].astype(str).unique())
+    ]
+    return pd.concat(parts).sort_values([PATIENT, "hour"], kind="stable")
+
+
+def main(
+    hourly_path: Path = config.HOURLY_PARQUET,
+    features_path: Path = config.FEATURES_PARQUET,
+    tables_dir: Path = config.TABLES_DIR,
+) -> None:
+    """Build features.parquet from hourly.parquet, write the cleaning report, and print
+    the build time, shape, file size and NaN fraction per feature group."""
+    t0 = time.perf_counter()
+    df = pd.read_parquet(hourly_path)
+    _, report = clean(df)
+    tables_dir.mkdir(parents=True, exist_ok=True)
+    report.to_csv(tables_dir / "cleaning_report.csv", index=False)
+
+    features = build_all(df)
+    del df
+    features_path.parent.mkdir(parents=True, exist_ok=True)
+    features.to_parquet(features_path, index=False)
+    elapsed = time.perf_counter() - t0
+
+    cols = select_features(features.columns, drop_groups=())
+    groups = pd.Series({c: feature_group(c) for c in cols})
+    nan_frac = features[cols].isna().mean().groupby(groups).mean()
+    print(f"Wrote {features_path} in {elapsed:.0f} s "
+          f"({features_path.stat().st_size / 1e6:.0f} MB on disk)")
+    print(f"Shape: {features.shape[0]:,} rows x {features.shape[1]} columns "
+          f"({len(ID_COLUMNS)} identifier/label + {len(cols) - 1} features; ICULOS doubles as 'time')")
+    print("Mean NaN fraction per feature group:")
+    print(nan_frac.round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()

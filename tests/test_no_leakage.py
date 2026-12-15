@@ -96,3 +96,33 @@ def test_no_future_leak(fn: FeatureFn) -> None:
     for patient in synthetic_patients():
         for t in patient[config.TIME_COL]:
             assert_no_future_leak(fn, patient, int(t), rng)
+
+
+# --- Real data (Phase 2 plan, Task 5) --------------------------------------------
+@pytest.fixture(scope="module")
+def real_sample() -> tuple[pd.DataFrame, list[str]]:
+    """30 real patients: per hospital 5 septic + 10 non-septic (seed 2027)."""
+    if not config.HOURLY_PARQUET.exists():
+        pytest.skip("data/processed/hourly.parquet not built (python -m src.load)")
+    df = pd.read_parquet(config.HOURLY_PARQUET)
+    patients = df.groupby("patient_id", observed=True)[["hospital", "septic_patient"]].first()
+    rng = np.random.default_rng(config.SEED)
+    chosen: list[str] = []
+    for hospital in ("A", "B"):
+        for septic, k in ((True, 5), (False, 10)):
+            pool = patients.index[(patients["hospital"] == hospital)
+                                  & (patients["septic_patient"] == septic)]
+            chosen += [str(pid) for pid in rng.choice(pool, k, replace=False)]
+    return df[df["patient_id"].isin(chosen)], chosen
+
+
+def test_real_data_no_leak_sample(real_sample) -> None:
+    df, chosen = real_sample
+    assert len(set(chosen)) == 30
+    rng = np.random.default_rng(config.SEED)
+    for pid in chosen:
+        patient = df[df["patient_id"] == pid]
+        cuts = rng.choice(patient[config.TIME_COL].to_numpy(), size=min(3, len(patient)),
+                          replace=False)
+        for t in cuts:
+            assert_no_future_leak(build_features, patient, int(t), rng)

@@ -173,11 +173,11 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS â
 **Interfaces:**
 - Produces: `data/processed/features.parquet`, `results/tables/cleaning_report.csv`.
 
-- [ ] **Step 1: Write the failing test** `test_real_data_no_leak_sample`, skipped if `hourly.parquet` is missing. It takes 30 random patients (seed 2027; at least 10 septic and 5 from each hospital) and runs the harness at 3 random cut points per patient.
-- [ ] **Step 2: Prove the test can fail.** It passes at first, because `build_features` exists from Task 4. Temporarily switch `last_values` from `ffill` to `bfill` and run the test: it must FAIL. Then revert and confirm it passes again.
-- [ ] **Step 3:** Implement `main()`. Build per hospital to limit memory, concatenate, write the parquet, and print the build time, the shape, and the NaN fraction per feature group.
-- [ ] **Step 4:** Run `.venv/bin/python -m src.features`. Expected: 1,552,210 rows; 199 columns = 8 identifier/label columns (including ICULOS, the excluded `time` feature) + 191 features; it finishes without running out of memory on 16 GB. Record the real build time and file size in the devlog.
-- [ ] **Step 5:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
+- [x] **Step 1: Write the failing test** `test_real_data_no_leak_sample`, skipped if `hourly.parquet` is missing. It takes 30 random patients (seed 2027; at least 10 septic and 5 from each hospital) and runs the harness at 3 random cut points per patient.
+- [x] **Step 2: Prove the test can fail.** It passes at first, because `build_features` exists from Task 4. Temporarily switch `last_values` from `ffill` to `bfill` and run the test: it must FAIL. Then revert and confirm it passes again.
+- [x] **Step 3:** Implement `main()`. Build per hospital to limit memory, concatenate, write the parquet, and print the build time, the shape, and the NaN fraction per feature group.
+- [x] **Step 4:** Run `.venv/bin/python -m src.features`. Expected: 1,552,210 rows; 199 columns = 8 identifier/label columns (including ICULOS, the excluded `time` feature) + 191 features; it finishes without running out of memory on 16 GB. Record the real build time and file size in the devlog. *Done: 48 s, 196 MB, peak footprint 5.3 GB. `main()` uses a tested `build_all(df)` (per-hospital build) and also writes the cleaning report; `FEATURES_PARQUET` added to config.*
+- [x] **Step 5:** Run `.venv/bin/python -m pytest -q`. Expected: all pass.
 
 ### Task 6: Patient-level splits
 

@@ -1,4 +1,4 @@
-"""Unit tests for src/features.py (Phase 2 plan, Tasks 2–4)."""
+"""Unit tests for src/features.py (Phase 2 plan, Tasks 2–5)."""
 from __future__ import annotations
 
 import warnings
@@ -10,11 +10,13 @@ import pytest
 from src import config
 from src.features import (
     ID_COLUMNS,
+    build_all,
     build_features,
     clinical_scores,
     feature_group,
     feature_sources,
     last_values,
+    main,
     measurement_features,
     rolling_vitals,
     select_features,
@@ -347,3 +349,33 @@ def test_drop_measurement_group():
     assert "unit__unknown" not in selected
     assert "unit__micu" in selected
     assert len(selected) == 191 - 69
+
+
+# --- build script (Task 5) ------------------------------------------------------
+def two_hospitals() -> pd.DataFrame:
+    """Hospital B rows first, so the per-hospital build has to restore the order."""
+    a = raw("p000001", range(1, 5), HR=[80.0, np.nan, 90.0, np.nan], Calcium=[1.1, 8.5, np.nan, np.nan])
+    b = raw("p100001", range(3, 6), HR=[np.nan, 70.0, 75.0])
+    b["hospital"] = "B"
+    return pd.concat([b, a], ignore_index=True)
+
+
+def test_build_all_matches_single_build():
+    df = two_hospitals()
+    pd.testing.assert_frame_equal(
+        build_all(df).reset_index(drop=True), build_features(df).reset_index(drop=True)
+    )
+
+
+def test_main_writes_features_and_cleaning_report(tmp_path):
+    hourly = tmp_path / "hourly.parquet"
+    two_hospitals().to_parquet(hourly, index=False)
+    features_path = tmp_path / "features.parquet"
+    main(hourly_path=hourly, features_path=features_path, tables_dir=tmp_path / "tables")
+
+    out = pd.read_parquet(features_path)
+    assert out.shape == (7, len(ID_COLUMNS) + 191)
+    assert (out.drop(columns=ID_COLUMNS).dtypes == np.float32).all()
+    report = pd.read_csv(tmp_path / "tables" / "cleaning_report.csv")
+    calcium_a = report[(report["variable"] == "Calcium") & (report["hospital"] == "A")]
+    assert calcium_a["n_set_nan"].tolist() == [1]
