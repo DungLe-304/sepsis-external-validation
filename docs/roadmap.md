@@ -1,0 +1,64 @@
+---
+title: Roadmap
+type: plan
+tags: [plan, phases]
+updated: 2026-12-15
+---
+
+# Roadmap (≈ 5 weeks, winter break 2026–27)
+
+Goal: a finished repo + 4–6 page report ready to send to PIs. No fixed deadline; the week labels are a pacing guide only.
+Update checkboxes as work is done. One phase at a time.
+
+## Phase 0 — Setup (½ day)
+- [ ] Create `.venv`, install `requirements.txt`
+- [ ] `git init`, first commit, push to GitHub (DungLe-304)
+- [ ] Download data with `scripts/download_data.sh`
+- [ ] Verify file counts: 20,336 (A) and 20,000 (B)
+
+## Phase 1 — Loading & EDA / dataset shift (Week 1)
+- [ ] `src/config.py` (paths, SEED, variable groups from the real header)
+- [ ] `src/load.py`: all `.psv` → `data/processed/hourly.parquet` with patient_id, hospital, hour, septic_patient, onset_hour
+- [ ] `notebooks/01_eda.ipynb`:
+  - [ ] Patients, rows, length-of-stay distribution per hospital
+  - [ ] Sepsis prevalence (patient-level and row-level) per hospital; onset-hour distribution
+  - [ ] Missingness rate per variable × hospital (heatmap)
+  - [ ] Distributions of key vitals/labs A vs B; standardized mean differences
+  - [ ] Patients positive at/near admission
+- [ ] Record 5–10 bullet findings in the devlog; log design choices in `decisions/`
+- **Done when:** a clear figure shows that A and B differ, and the parquet loads in < 10 s.
+
+## Phase 2 — Features & splits (Week 2)
+- [ ] `src/features.py`: forward-fill, missingness indicators, hours-since-last-measurement, rolling 6/12 h stats, measurement counts, shock index, SIRS count
+- [ ] `src/splits.py`: per-hospital 80/20 patient split (stratified by septic_patient) + GroupKFold on the 80%
+- [ ] `tests/test_no_leakage.py`: features at hour t unchanged when future rows are deleted/perturbed
+- [ ] `tests/test_splits.py`: no patient in both train and test
+- **Done when:** tests pass; feature matrix for both hospitals saved as parquet.
+
+## Phase 3 — Models & internal/external evaluation (Week 3)
+- [ ] `src/evaluate.py`: AUROC, AUPRC, utility (validated against official code), calibration, alert burden, bootstrap CIs
+- [ ] `tests/test_utility.py`
+- [ ] Clinical baseline, logistic regression, XGBoost/LightGBM
+- [ ] Threshold chosen on training-hospital validation folds, frozen
+- [ ] Full validation matrix for all models → `results/tables/`
+- **Done when:** the 2×2 matrix table with CIs exists for every model.
+
+## Phase 4 — Explanation & mitigation (Week 4)
+- [ ] SHAP for models trained on A and on B; compare rankings
+- [ ] Ablation: no missingness/measurement-frequency features
+- [ ] Ablation: vital signs only
+- [ ] Recalibration on a small target-hospital sample (e.g. 5%, 10%, 20% of patients; held-out rest)
+- [ ] Pooled A+B training
+- [ ] *(Optional)* GRU/LSTM with PyTorch on the M4 GPU (`mps`)
+- **Done when:** a results table answers RQ2 and RQ3.
+
+## Phase 5 — Write-up & polish (Week 5)
+- [ ] `notebooks/02_results_figures.ipynb` produces all final figures
+- [ ] `reports/report.md` → PDF (4–6 pages): Intro, Data, Methods, Results, Discussion, Limitations, References
+- [ ] README as a research summary with key figure and headline numbers (with CIs)
+- [ ] Reproducibility check: fresh clone → instructions → same numbers
+- [ ] Ask one person (professor/TA/friend) to read the report
+- **Done when:** report PDF + clean repo link ready to attach to PI emails.
+
+## Related notes
+[[project-brief]] · [[handoff]] · [[data]] · [[evaluation]]
