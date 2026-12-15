@@ -30,7 +30,8 @@ Update checkboxes as work is done. One phase at a time.
 
 ## Phase 2 — Features & splits (Week 2)
 - [ ] `src/features.py`: forward-fill, missingness indicators, hours-since-last-measurement, rolling 6/12 h stats, measurement counts, shock index, SIRS count
-- [ ] `src/splits.py`: per-hospital 80/20 patient split (stratified by septic_patient) + GroupKFold on the 80%
+- [x] `src/clean.py`: fixed cleaning rules — [[decisions/0007-cleaning-rules]], [[decisions/0008-calcium-unit-mix]]
+- [ ] `src/splits.py`: per-hospital 80/20 patient split (stratified by septic_patient) + StratifiedGroupKFold (5) on the 80% — [[decisions/0010-patient-splits]]
 - [ ] `tests/test_no_leakage.py`: features at hour t unchanged when future rows are deleted/perturbed
 - [ ] `tests/test_splits.py`: no patient in both train and test
 - **Done when:** tests pass; feature matrix for both hospitals saved as parquet.
@@ -45,7 +46,10 @@ Update checkboxes as work is done. One phase at a time.
 
 ## Phase 4 — Explanation & mitigation (Week 4)
 - [ ] SHAP for models trained on A and on B; compare rankings
-- [ ] Ablation: no missingness/measurement-frequency features
+- [ ] Ablation: no missingness/measurement-frequency features (incl. `unit__unknown`, see open point in [[decisions/0009-icu-unit-encoding]])
+- [ ] Ablation: default features + ICULOS — [[decisions/0006-exclude-iculos-time-features]]
+- [ ] Sensitivity: A→B with uncorrected Calcium (unit mix) — [[decisions/0008-calcium-unit-mix]]
+- [ ] Sensitivity: excluding positive-at-entry patients — [[decisions/0005-patients-positive-at-entry]]
 - [ ] Ablation: vital signs only
 - [ ] Recalibration on a small target-hospital sample (e.g. 5%, 10%, 20% of patients; held-out rest)
 - [ ] Pooled A+B training

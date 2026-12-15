@@ -39,5 +39,5 @@ Plan [[roadmap]] Phase 2 (features & splits) and wait for Tony's confirmation be
 
 ## Next steps
 1. Read [[devlog/2026-12-15]] findings and `notebooks/01_eda.ipynb`.
-2. Write the Phase 2 plan (`src/features.py`, `src/splits.py`, `tests/test_no_leakage.py`, `tests/test_splits.py`), including the ICULOS-shortcut and clipping proposals; wait for Tony's confirmation.
+2. Phase 2 plan approved: `docs/superpowers/plans/2026-12-15-phase2-features-splits.md` (decisions 0006–0010; executed in-session). **Task 1 (cleaning) is done.** Next: Task 2 (last values + measurement features + leakage harness), but only when Tony says to start it.
 3. Setup on a new machine: `brew install libomp` (macOS), `pip install -r requirements-lock.txt`, `bash scripts/download_data.sh`, `python -m src.load`.

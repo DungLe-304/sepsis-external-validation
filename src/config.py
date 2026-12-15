@@ -41,3 +41,17 @@ MEASURED = VITALS + LABS  # time-varying measurements
 
 # SepsisLabel = 1 from (onset - 6 h) onwards, so onset = first positive ICULOS + 6.
 LABEL_SHIFT_HOURS = 6
+
+# --- Cleaning (decisions 0007, 0008) -----------------------------------------
+# Fixed, domain-based valid ranges (inclusive). Values outside become NaN; nothing is
+# clipped. None = no bound. Not fitted to data, so applying them to the external
+# hospital does not violate "no preprocessing fitted on the external hospital".
+PLAUSIBLE_RANGES: dict[str, tuple[float | None, float | None]] = {
+    "Temp": (25.0, 45.0),          # deg C; removes 50 and 20.9
+    "FiO2": (0.20, 1.00),          # fraction; 0.02-0.06 look like L/min, 4000 / -50 are errors
+    "BaseExcess": (-40.0, 40.0),   # mmol/L
+    "HCO3": (2.0, None),           # mmol/L; 0 is impossible
+    "Calcium": (4.0, 20.0),        # mg/dL total calcium; < 4 = ionized Ca in mmol/L (0008)
+    "Resp": (None, 80.0),          # breaths/min
+}
+AGE_CAP = 89  # A is de-identified at 89; cap B the same way

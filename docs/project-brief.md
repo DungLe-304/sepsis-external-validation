@@ -47,7 +47,7 @@ PhysioNet/CinC Challenge 2019 public training data: Hospital A (training_setA, 2
 | **A** | Internal (A→A, patient-level held-out split) | **External (A→B)** |
 | **B** | **External (B→A)** | Internal (B→B, patient-level held-out split) |
 
-- Within each hospital: hold out a patient-level test split (e.g. 20%, stratified by whether the patient ever develops sepsis). Tune hyperparameters with GroupKFold on the remaining 80% only.
+- Within each hospital: hold out a patient-level test split (e.g. 20%, stratified by whether the patient ever develops sepsis). Tune hyperparameters with StratifiedGroupKFold (5 folds) on the remaining 80% only — [[decisions/0010-patient-splits]].
 - External evaluation uses the entire other hospital (or the same held-out 20% of it, for direct comparability with internal — decide and log as a note in `decisions/`).
 
 ### 6.3 Models (simple → complex)
@@ -60,8 +60,9 @@ PhysioNet/CinC Challenge 2019 public training data: Hospital A (training_setA, 2
 - Last observed value (forward-fill within patient) for each variable.
 - Missingness indicators and "hours since last measurement" per variable.
 - Rolling statistics over the last 6 and 12 hours (mean, min, max, std, slope) for vital signs.
-- Count of measurements so far (measurement intensity).
-- ICULOS, HospAdmTime, Age, Gender, Unit indicators.
+- Count of measurements in the last 24 h (measurement intensity).
+- HospAdmTime, Age (capped at 89), Gender, ICU unit flags (MICU / SICU / unknown).
+- **ICULOS is excluded from the default feature set** (record-length shortcut) and tested as a Phase 4 ablation — [[decisions/0006-exclude-iculos-time-features]].
 - Simple clinical scores (e.g., SIRS criteria count, shock index = HR/SBP).
 
 ### 6.5 Evaluation

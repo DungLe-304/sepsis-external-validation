@@ -1,0 +1,15 @@
+variable,hospital,n_set_nan,n_capped
+Temp,A,4,0
+Temp,B,2,0
+FiO2,A,268,0
+FiO2,B,73,0
+BaseExcess,A,3,0
+BaseExcess,B,0,0
+HCO3,A,2,0
+HCO3,B,0,0
+Calcium,A,9,0
+Calcium,B,9988,0
+Resp,A,0,0
+Resp,B,50,0
+Age,A,0,0
+Age,B,0,14978
