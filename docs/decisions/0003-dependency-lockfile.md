@@ -21,11 +21,12 @@ Hard constraint 7 in [[AGENTS]] requires pinned dependencies, but `requirements.
 Option 2. Reproduce results with `pip install -r requirements-lock.txt`; edit `requirements.txt` when adding a dependency, then regenerate the lock with `pip freeze > requirements-lock.txt`.
 
 ## Reasoning
-Transitive packages (e.g. numba via shap) can change numerical results; only a full freeze pins them. Python used: 3.13.7 on macOS arm64 (M4).
+Transitive packages (e.g. formulaic and patsy via statsmodels, threadpoolctl via scikit-learn) can change behaviour or numerical results; only a full freeze pins them. Python used: 3.13.7 on macOS arm64 (M4).
 
 ## Consequences
 - macOS also needs `brew install libomp` for XGBoost/LightGBM (system library, not pip).
-- The lock is platform-specific in principle; all listed packages ship wheels for macOS arm64 and Linux x86_64.
+- **Minimum Python is 3.12**: the pinned numpy, scipy, scikit-learn, shap, xgboost and contourpy all declare `Requires-Python >= 3.12`. [[AGENTS]] updated from 3.11+ to 3.12+.
+- **No pre-releases in the lock.** formulaic declares `wrapt>=1.17.0rc1`, which made pip accept a dev build (`wrapt 2.6.0.dev1`); pinned to the stable `wrapt==2.5.2` instead (found in the Phase 1 code review). After regenerating the lock, check: `grep -E "dev|rc[0-9]" requirements-lock.txt` should print nothing.
 
 ## Links
 [[roadmap]] · [[devlog/2026-12-15]]

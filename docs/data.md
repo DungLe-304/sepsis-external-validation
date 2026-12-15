@@ -56,12 +56,23 @@ Official scoring code (utility score): https://github.com/physionetchallenges/ev
 ## Processed data contract (`data/processed/hourly.parquet`)
 | column | type | note |
 |---|---|---|
-| patient_id | str | file stem, e.g. `p000001` |
+| patient_id | category | file stem, e.g. `p000001` |
 | hospital | category | `A` or `B` |
-| hour | int | 0-based row index within patient (ICULOS also kept) |
-| <41 original columns> | float | as in source |
+| hour | int16 | 0-based row index within patient; **not** ICULOS − 1 (records can start late) |
+| <34 measurements + 5 static> | float32 | as in source |
+| ICULOS | int16 | hours since ICU admission; the time index *t* for leakage rules |
+| SepsisLabel | int8 | as in source |
 | septic_patient | bool | patient ever has SepsisLabel = 1 |
-| onset_hour | float | first positive hour + 6, NaN for non-septic |
+| onset_iculos | float32 | ICULOS of first positive row + 6; NaN for non-septic — [[decisions/0004-onset-on-iculos-scale]] |
+| positive_at_entry | bool | SepsisLabel = 1 in the first recorded row — [[decisions/0005-patients-positive-at-entry]] |
+
+`septic_patient`, `onset_iculos` and `positive_at_entry` use the whole stay: they are for EDA, stratification and evaluation only, **never model features**.
+Built by `python -m src.load` (≈ 2.5 min); re-read ≈ 1 s; 1,552,210 rows; 17 MB on disk.
+
+### Record structure (verified on all files, 2026-12-15)
+- ICULOS increases by exactly 1 per row (no gaps); SepsisLabel never goes 1 → 0.
+- Age, Gender, HospAdmTime are constant per patient; Unit1/Unit2 are either fully present or fully missing per patient (missing for 9,522 A / 6,095 B patients).
+- Records often start after ICU admission (first ICULOS > 1): 7,497 patients in A (37%) vs 1,296 in B (6%).
 
 ## Related notes
 [[project-brief]] · [[evaluation]] · [[roadmap]]

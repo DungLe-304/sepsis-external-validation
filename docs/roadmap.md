@@ -17,15 +17,15 @@ Update checkboxes as work is done. One phase at a time.
 - [x] Verify file counts: 20,336 (A) and 20,000 (B) — verified 2026-12-15, 0 MD5 mismatches
 
 ## Phase 1 — Loading & EDA / dataset shift (Week 1)
-- [ ] `src/config.py` (paths, SEED, variable groups from the real header)
-- [ ] `src/load.py`: all `.psv` → `data/processed/hourly.parquet` with patient_id, hospital, hour, septic_patient, onset_hour
-- [ ] `notebooks/01_eda.ipynb`:
-  - [ ] Patients, rows, length-of-stay distribution per hospital
-  - [ ] Sepsis prevalence (patient-level and row-level) per hospital; onset-hour distribution
-  - [ ] Missingness rate per variable × hospital (heatmap)
-  - [ ] Distributions of key vitals/labs A vs B; standardized mean differences
-  - [ ] Patients positive at/near admission
-- [ ] Record 5–10 bullet findings in the devlog; log design choices in `decisions/`
+- [x] `src/config.py` (paths, SEED, variable groups from the real header)
+- [x] `src/load.py`: all `.psv` → `data/processed/hourly.parquet` with patient_id, hospital, hour, septic_patient, onset_iculos, positive_at_entry
+- [x] `notebooks/01_eda.ipynb`:
+  - [x] Patients, rows, length-of-stay distribution per hospital
+  - [x] Sepsis prevalence (patient-level and row-level) per hospital; onset-hour distribution
+  - [x] Missingness rate per variable × hospital (dumbbell plot, `eda_missingness.png`)
+  - [x] Distributions of key vitals/labs A vs B; standardized mean differences
+  - [x] Patients positive at/near admission
+- [x] Record 5–10 bullet findings in the devlog; log design choices in `decisions/`
 - **Done when:** a clear figure shows that A and B differ, and the parquet loads in < 10 s.
 
 ## Phase 2 — Features & splits (Week 2)

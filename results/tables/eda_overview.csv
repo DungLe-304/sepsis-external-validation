@@ -1,0 +1,3 @@
+hospital,patients,rows,hours_median,hours_q1,hours_q3,septic_patients,septic_patient_pct,positive_row_pct,positive_at_entry,early_onset_patients,late_start_patients,onset_iculos_median
+A,20336,790215,39.0,25.0,47.0,1790,8.802124311565697,2.168523756192935,203,380,7497,35.5
+B,20000,761995,38.0,23.0,47.0,1142,5.71,1.4147074455869133,223,326,1296,34.5

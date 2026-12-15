@@ -37,19 +37,24 @@ while :; do
     page=$(curl -sf --retry 3 -G "$BUCKET_URL/" --data-urlencode "list-type=2" --data-urlencode "prefix=$PREFIX" \
              --data-urlencode "continuation-token=$token")
   fi
-  # Each <Contents> block holds <Key> then <ETag>; keep only .psv files.
-  printf '%s' "$page" | python3 -c '
-import re, sys
-xml = sys.stdin.read()
-for key, etag in re.findall(r"<Key>([^<]+)</Key>.*?<ETag>&quot;([0-9a-f]+)&quot;</ETag>", xml):
-    if key.endswith(".psv"):
-        print(key[len("challenge-2019/1.0.0/"):] + "\t" + etag)
-' >> "$MANIFEST.tmp"
+  # Parse each <Contents> entry as XML: append "path<TAB>md5" for .psv files to the
+  # manifest and print the continuation token (empty on the last page). An ETag that is
+  # not a plain 32-hex MD5 (e.g. a multipart upload) is an error, not a silent skip.
   token=$(printf '%s' "$page" | python3 -c '
-import re, sys
-m = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", sys.stdin.read())
-print(m.group(1) if m else "")
-')
+import re, sys, xml.etree.ElementTree as ET
+ns = {"s": "http://s3.amazonaws.com/doc/2006-03-01/"}
+root = ET.fromstring(sys.stdin.read())
+with open(sys.argv[1], "a") as out:
+    for c in root.findall("s:Contents", ns):
+        key = c.findtext("s:Key", namespaces=ns)
+        etag = (c.findtext("s:ETag", namespaces=ns) or "").strip(chr(34))
+        if not key.endswith(".psv"):
+            continue
+        if not re.fullmatch(r"[0-9a-f]{32}", etag):
+            sys.exit(f"Unexpected ETag {etag!r} for {key}: cannot verify by MD5")
+        out.write(key[len("challenge-2019/1.0.0/"):] + "\t" + etag + "\n")
+print(root.findtext("s:NextContinuationToken", default="", namespaces=ns))
+' "$MANIFEST.tmp")
   [[ -z "$token" ]] && break
 done
 sort "$MANIFEST.tmp" > "$MANIFEST" && rm "$MANIFEST.tmp"
@@ -59,8 +64,9 @@ echo "Manifest: $(wc -l < "$MANIFEST" | tr -d ' ') files listed."
 echo "Downloading with $JOBS parallel connections..."
 cut -f1 "$MANIFEST" | while read -r rel; do
   [[ -s "$DEST/$rel" ]] || echo "$rel"
-done | xargs -P "$JOBS" -I{} curl -sf --retry 5 --retry-delay 2 --create-dirs \
-          -o "$DEST/{}" "$BUCKET_URL/challenge-2019/1.0.0/{}"
+done | xargs -P "$JOBS" -I{} curl -sf --retry 5 --retry-delay 2 --create-dirs --remove-on-error \
+          -o "$DEST/{}" "$BUCKET_URL/challenge-2019/1.0.0/{}" \
+  || echo "Some downloads failed; verifying what is present (re-run to fetch the rest)." >&2
 
 # 3) Verify MD5 of every file and the expected counts.
 python3 - "$DEST" "$MANIFEST" <<'PY'

@@ -1,0 +1,5 @@
+hospital,septic_patient,patients,min_hours,median_hours,max_hours,pct_le_60h,end_minus_onset_median
+A,False,18546,8,39.0,336,99.96764801035263,
+A,True,1790,8,38.0,336,65.08379888268156,3.0
+B,False,18858,8,38.0,336,98.84399193976031,
+B,True,1142,8,37.0,336,66.46234676007006,3.0

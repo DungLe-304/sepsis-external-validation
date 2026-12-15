@@ -15,7 +15,7 @@ Everything in the repo is English: replies, plans, code, comments, docstrings, d
 Tony may prompt in Vietnamese; understand it, answer in English.
 
 ## Tech stack
-- Python 3.11+, virtual env in `.venv`
+- Python 3.12+ (lock built on 3.13.7; pinned numpy/scipy/sklearn need ≥ 3.12), virtual env in `.venv`
 - pandas, numpy, pyarrow, scikit-learn, xgboost, lightgbm, shap, scipy, statsmodels, matplotlib, seaborn, jupyterlab, pytest
 - Optional (Phase 4): torch for GRU/LSTM
 - Data: PhysioNet Challenge 2019, CC BY 4.0, downloaded to `data/raw/` (never committed)
