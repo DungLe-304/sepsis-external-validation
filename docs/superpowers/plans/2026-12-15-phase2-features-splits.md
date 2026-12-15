@@ -191,7 +191,7 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS �
   - `make_splits(patients: DataFrame, test_size=0.2, n_folds=5, seed=config.SEED) -> DataFrame`, with columns `patient_id, hospital, septic_patient, split ("train"|"test"), fold (0..4 for train, -1 for test)`
   - `main()` writes `data/processed/splits.parquet` and `results/tables/split_summary.csv` (patients and septic % per hospital × split × fold)
 
-- [ ] **Step 1: Write the failing tests** (synthetic patient table: 2 hospitals × 500 patients, 8% septic):
+- [x] **Step 1: Write the failing tests** (synthetic patient table: 2 hospitals × 500 patients, 8% septic):
   - `test_no_patient_in_two_splits`.
   - `test_test_fraction_is_20_percent_per_hospital`: within ±1 patient.
   - `test_stratified_septic_rate`: the test-set septic % is within 1 percentage point of the hospital's.
@@ -199,9 +199,9 @@ All features are computed per patient, in ICULOS order, using rows with ICULOS �
   - `test_splits_are_per_hospital`: no fold or split mixes in counts from the other hospital, and each hospital's patients are split independently.
   - `test_deterministic_with_seed`: two calls are equal.
   - `test_real_split_counts` (skipped without data): test sizes 4,067–4,068 (A) and 4,000 (B).
-- [ ] **Step 2:** Run `.venv/bin/python -m pytest tests/test_splits.py -q`. Expected: fails with ImportError.
-- [ ] **Step 3:** Implement per hospital: `train_test_split(stratify=septic_patient, random_state=seed)`, then `StratifiedGroupKFold(n_folds, shuffle=True, random_state=seed)` on the training patients, with y = `septic_patient` and groups = `patient_id`.
-- [ ] **Step 4:** Run `.venv/bin/python -m src.splits`, then `.venv/bin/python -m pytest -q`. Expected: all pass, and the split summary is written.
+- [x] **Step 2:** Run `.venv/bin/python -m pytest tests/test_splits.py -q`. Expected: fails with ImportError.
+- [x] **Step 3:** Implement per hospital: `train_test_split(stratify=septic_patient, random_state=seed)`, then `StratifiedGroupKFold(n_folds, shuffle=True, random_state=seed)` on the training patients, with y = `septic_patient` and groups = `patient_id`.
+- [x] **Step 4:** Run `.venv/bin/python -m src.splits`, then `.venv/bin/python -m pytest -q`. Expected: all pass, and the split summary is written. *Done: test A 4,068 (8.80% septic) / B 4,000 (5.70%); folds A 3,253–3,254, B 3,200, septic % within 0.03 pp of the hospital rate. Extra tests: output dtypes, folds stratified, `split_summary`, `main`. `test_stratified_septic_rate` now also checks 10 seeds, because a mutation check showed one seed could pass without stratification. `SPLITS_PARQUET` added to config.*
 
 ### Task 7: Shortcut diagnostic and docs
 

@@ -13,6 +13,7 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 HOURLY_PARQUET = PROCESSED_DIR / "hourly.parquet"
 FEATURES_PARQUET = PROCESSED_DIR / "features.parquet"
+SPLITS_PARQUET = PROCESSED_DIR / "splits.parquet"
 TABLES_DIR = ROOT / "results" / "tables"
 FIGURES_DIR = ROOT / "results" / "figures"
 FIG_DPI = 300
