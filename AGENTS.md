@@ -12,7 +12,6 @@ Full brief: `docs/project-brief.md`. Plan: `docs/roadmap.md`.
 
 ## Language
 Everything in the repo is English: replies, plans, code, comments, docstrings, docs, commit messages, figure labels.
-Tony may prompt in Vietnamese; understand it, answer in English.
 
 ## Tech stack
 - Python 3.12+ (lock built on 3.13.7; pinned numpy/scipy/sklearn need ≥ 3.12), virtual env in `.venv`
