@@ -44,7 +44,8 @@ Approved by Tony, 2026-12-15:
 - The C grid spans four orders of magnitude so a best value inside the grid is meaningful; an edge value signals the grid should be extended.
 
 ## Consequences
-- `src/models.py`: `make_logreg`, `fit_logreg`, `make_lgbm`, `lgbm_configs`, `RULES`, `MODEL_NAMES`; constants in `src/config.py`.
+- `src/models.py`: `make_logreg`, `fit_logreg`, `make_lgbm`, `lgbm_configs`, `RULES`, `MODEL_NAMES`, `predict_scores` (float32); constants in `src/config.py`.
+- **Implementation notes (Task 5, 2026-12-15):** scikit-learn 1.10 deprecates `C` in `LogisticRegression`; the code passes `alpha = 1/C` (scikit-learn documents this as an identical fit) and `l1_ratio = 0` (L2). The grid is still reported as C. LightGBM is configured with scikit-learn parameter names (`colsample_bytree` = feature_fraction, `reg_lambda` = lambda_l2, `subsample` = bagging_fraction, `n_jobs` = num_threads, `random_state` = seed) to avoid alias conflicts; a test checks that the values reach the booster.
 - [[data]] pitfall 4 now says "no class weights".
 - Tuning protocol: [[decisions/0015-tuning-threshold-freeze-protocol]].
 
