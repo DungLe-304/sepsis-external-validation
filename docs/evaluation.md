@@ -54,7 +54,10 @@ Per direction (A→B, B→A), LightGBM primary and LR secondary: H1 is supported
 
 ## 7. Output format
 - `results/tables/metrics_<model>.csv`: model, train_hosp, test_hosp, test_set (test20/whole), cohort (all/S1/S2), setting (internal/external), metric, value, ci_low, ci_high, n_valid, n_patients, n_septic, prevalence.
-- `results/tables/differences.csv`: model, contrast (imported_vs_local / same_model_drop / model_vs_model), direction, cohort, metric, diff, ci_low, ci_high, n_valid, paired, primary_metric.
+- `results/tables/differences.csv`: model, contrast (imported_vs_local / same_model_drop / model_vs_model), direction, cohort, comparison (which minus which, e.g. `local B - imported A`), metric, diff, ci_low, ci_high, n_valid, paired, primary_metric.
+- `results/tables/reliability_{logreg,lgbm}.csv`: 10-quantile-bin reliability tables per cell; `results/tables/oof_reliability_<model>_<hosp>.csv`: the same on training-hospital OOF scores.
+- `results/frozen/final_eval_run.json`: one entry per final-evaluation run (timestamp, git commit, n_boot, reason, status `started` → `completed`).
+- Conventions: calibration metrics of the rule baselines are not applicable (value NaN, `n_valid = 0`). A rule's score does not depend on the training hospital, so its imported-vs-local AUROC difference is 0 by construction; only threshold-dependent metrics differ.
 - `results/tables/h1_verdict.csv`: model, primary_model, direction, cohort, criterion_a, a_measure, criterion_b, criterion_c, auroc_loss, supported.
 - Row-level predictions are saved under `data/processed/predictions/` (gitignored) so every table can be recomputed without retraining.
 - Figures at 300 dpi in `results/figures/`, English labels, consistent hospital colours.

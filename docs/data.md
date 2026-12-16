@@ -107,5 +107,11 @@ Built by `python -m src.splits` — [[decisions/0010-patient-splits]]. One row p
 
 Test sets: A 4,068 patients (8.80% septic), B 4,000 (5.70%); folds: A 3,253–3,254, B 3,200 patients. Counts per hospital × split × fold: `results/tables/split_summary.csv`.
 
+## Phase 3 artifacts contract
+- `results/frozen/<model>_<hosp>.json` (committed): the frozen record of each model × training hospital: params, threshold (`null` + `never_alert: true` for never alert), n_iter, at_grid_edge, feature list, OOF metrics, `train_ids_sha256`, `n_train_patients`, git commit, sha256 of `features.parquet`, `splits.parquet` and the model file (`model_sha256`), creation time. No patient IDs. See [[decisions/0015-tuning-threshold-freeze-protocol]].
+- `models/` (gitignored): `lgbm_<hosp>.txt` (LightGBM booster), `logreg_<hosp>.joblib` (scikit-learn pipeline). The rules need no file.
+- `data/processed/predictions/` (gitignored, patient rows): `oof_<model>_<hosp>.parquet` (training-hospital OOF scores) and `test_<model>_<hosp>.parquet` (test scores), each with the ID columns, `split`, `score` (float32) and `alert` (bool, `score >= threshold`); test files add `test_set` (`test20` / `whole`). `src.final_eval.recompute_metrics` rebuilds every table from these files.
+- Development-run outputs mirror this layout under `results/dev/`, `models/dev/` and `data/processed/predictions/dev/` (all gitignored).
+
 ## Related notes
 [[project-brief]] · [[evaluation]] · [[roadmap]]

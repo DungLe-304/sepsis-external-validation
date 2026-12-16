@@ -38,12 +38,12 @@ Update checkboxes as work is done. One phase at a time.
 - **Done when:** tests pass; feature matrix for both hospitals saved as parquet. ✅ 2026-12-15 (`features.parquet`, `splits.parquet`)
 
 ## Phase 3 — Models & internal/external evaluation (Week 3)
-- [ ] `src/evaluate.py`: AUROC, AUPRC, utility (validated against official code), calibration, alert burden, bootstrap CIs
-- [ ] `tests/test_utility.py`
-- [ ] Clinical baselines (SIRS, partial qSOFA), logistic regression, LightGBM — [[decisions/0014-phase3-models]]
-- [ ] Threshold chosen on training-hospital OOF predictions, frozen — [[decisions/0015-tuning-threshold-freeze-protocol]]
-- [ ] Sensitivity cohorts S1/S2 and both RQ1 contrasts; H1 verdict — [[decisions/0016-early-septic-sensitivity-cohorts]], [[decisions/0017-evaluation-metrics-and-bootstrap]]
-- [ ] Full validation matrix for all models → `results/tables/`
+- [x] `src/evaluate.py`: AUROC, AUPRC, utility (validated against official code), calibration, alert burden, bootstrap CIs
+- [x] `tests/test_utility.py`
+- [x] Clinical baselines (SIRS, partial qSOFA), logistic regression, LightGBM — [[decisions/0014-phase3-models]]
+- [x] Threshold chosen on training-hospital OOF predictions, frozen — [[decisions/0015-tuning-threshold-freeze-protocol]]
+- [x] Sensitivity cohorts S1/S2 and both RQ1 contrasts; H1 verdict — [[decisions/0016-early-septic-sensitivity-cohorts]], [[decisions/0017-evaluation-metrics-and-bootstrap]]
+- [x] Full validation matrix for all models → `results/tables/`
 - **Done when:** the 2×2 matrix table with CIs exists for every model.
 
 ## Phase 4 — Explanation & mitigation (Week 4)

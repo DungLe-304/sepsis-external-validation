@@ -1,0 +1,13 @@
+model,primary_model,direction,cohort,criterion_a,a_measure,criterion_b,criterion_c,auroc_loss,supported
+lgbm,True,A->B,all,True,slope,True,False,0.09563209871099176,False
+lgbm,True,A->B,S1,False,none,False,False,0.06417865589728189,False
+lgbm,True,A->B,S2,True,intercept,False,False,0.054182497004145125,False
+lgbm,True,B->A,all,True,intercept+slope,True,False,0.07556714403531917,False
+lgbm,True,B->A,S1,True,intercept+slope,True,False,0.07460418314161599,False
+lgbm,True,B->A,S2,True,intercept+slope,True,False,0.07385343103638087,False
+logreg,False,A->B,all,True,slope,True,False,0.08739376791970599,False
+logreg,False,A->B,S1,True,intercept,False,False,0.07490742665480266,False
+logreg,False,A->B,S2,True,intercept,False,False,0.06376730384526141,False
+logreg,False,B->A,all,True,intercept+slope,True,False,0.09172863099586459,False
+logreg,False,B->A,S1,True,intercept+slope,True,False,0.0904952275590355,False
+logreg,False,B->A,S2,True,intercept+slope,True,False,0.09307668909321143,False
