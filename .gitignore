@@ -15,6 +15,7 @@ __pycache__/
 *.joblib
 *.pkl
 models/
+results/dev/
 
 # obsidian
 docs/.obsidian/workspace*.json
