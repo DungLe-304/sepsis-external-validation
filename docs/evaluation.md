@@ -7,7 +7,13 @@ updated: 2026-12-15
 
 # Evaluation Protocol
 
-All metrics are computed for every cell of the validation matrix (A→A, A→B, B→B, B→A) and every model.
+All metrics are computed for every cell of the validation matrix (A→A, A→B, B→B, B→A) and every model. Exact definitions: [[decisions/0017-evaluation-metrics-and-bootstrap]].
+
+## 0. Test sets and contrasts
+- **Primary test set:** each hospital's held-out 20% (`test20`); the external cells use the *other* hospital's `test20`. **Secondary:** the whole other hospital, for external cells only — [[decisions/0013-external-test-set-and-rq1-contrasts]].
+- **RQ1 contrasts:** primary = imported vs local on the same patients (paired bootstrap); secondary = same-model drop (unpaired). **AUROC is the primary metric**; the rest are secondary.
+- **Cohorts:** all patients (headline); S1 without positive-at-entry septic patients; S2 without septic patients whose first positive row index is < 6 — [[decisions/0016-early-septic-sensitivity-cohorts]]. Prevalence changes across cohorts, so it is reported with every cohort.
+- **Protocol:** everything is tuned and frozen on the training hospital's 80%; the test sets are scored once — [[decisions/0015-tuning-threshold-freeze-protocol]].
 
 ## 1. Discrimination (row/hour level)
 - **AUROC** — threshold-free ranking quality.
@@ -15,11 +21,12 @@ All metrics are computed for every cell of the validation matrix (A→A, A→B, 
 
 ## 2. PhysioNet 2019 normalized utility score (patient-hour level)
 Rewards timely alarms, penalises late/missed ones heavily and false alarms lightly.
-- **Septic patients:** a positive prediction between 12 h before and 3 h after onset earns up to **+1.0**; predicting more than 12 h early costs up to **−0.05**; late or missed detection costs up to **−2.0**.
+- **Septic patients:** a positive prediction earns a reward that rises from 0 at 12 h before onset to **+1.0** at 6 h before onset, then falls to 0 at 3 h after onset; a positive prediction more than 12 h early costs **−0.05**. A missed hour costs nothing up to 6 h before onset, then a penalty that grows to **−2.0** at 3 h after onset.
 - **Non-septic patients:** each positive prediction costs up to **−0.05**; negative predictions score 0.
 - Sum over all patients and hours, then normalise: **optimal classifier = 1, never-predict-positive = 0**.
 - Implement in `src/evaluate.py`, and **verify against the official code** (github.com/physionetchallenges/evaluation-2019) on a few patients in `tests/test_utility.py`.
-- Utility requires a binary threshold: choose it on the *training hospital's* validation folds (maximising utility), then freeze it for internal and external tests.
+- Utility requires a binary threshold: choose it on the *training hospital's* out-of-fold CV predictions (float32 scores, maximising utility, with "never alert" as a candidate), then freeze it for internal and external tests.
+- The official code is vendored in `tests/reference/` (commit `467c49b`, BSD-2-Clause) and `tests/test_utility.py` checks our implementation against it.
 
 ## 3. Calibration
 - Calibration plot (reliability curve, 10 quantile bins) for internal vs external.
@@ -29,21 +36,27 @@ Rewards timely alarms, penalises late/missed ones heavily and false alarms light
 
 ## 4. Clinical / operational metrics at a fixed threshold
 - **Patient-level sensitivity:** fraction of septic patients with ≥1 alert in [onset − 12 h, onset + 3 h].
-- **Median lead time** of the first true alert before onset.
-- **Alert burden:** alerts per 100 patient-days; positive predictive value of alerts.
+- **Median lead time:** onset − ICULOS of the first alert in that window, over detected septic patients.
+- **Alert burden:** alert episodes (0→1 transitions) per 100 patient-days; % of non-septic patients with ≥1 alert; alert precision P(SepsisLabel = 1 | alert).
 - Report how these change when a threshold chosen at hospital A is used unchanged at hospital B.
 
 ## 5. Uncertainty
-- 95% CIs by **patient-level bootstrap** (resample patients with replacement, B = 1,000; reduce to 200 during development).
-- For internal vs external differences, bootstrap the difference.
+- 95% CIs by **patient-level bootstrap** (resample patients with replacement, B = 1,000; B = 50 in the development run).
+- Differences on the same test patients (imported vs local; model vs model) use a **paired** bootstrap (same patient draws); differences across test sets (same-model drop) use independent draws.
+
+## 5b. Pre-specified H1 rule
+Per direction (A→B, B→A), LightGBM primary and LR secondary: H1 is supported if (a) the imported model's calibration intercept CI excludes 0 or its slope CI excludes 1, (b) on such a measure the imported model is further from ideal than the local model on the same patients, and (c) the imported-vs-local AUROC loss is < 0.05. Full text: [[decisions/0017-evaluation-metrics-and-bootstrap]].
 
 ## 6. Baselines to beat / compare
 - Clinical rule baseline (SIRS-like / qSOFA-like from available variables).
 - Logistic regression.
-- Main model: XGBoost/LightGBM.
+- Main model: LightGBM — [[decisions/0014-phase3-models]].
 
 ## 7. Output format
-- `results/tables/metrics_<model>.csv` with columns: model, train_hosp, test_hosp, setting (internal/external), metric, value, ci_low, ci_high.
+- `results/tables/metrics_<model>.csv`: model, train_hosp, test_hosp, test_set (test20/whole), cohort (all/S1/S2), setting (internal/external), metric, value, ci_low, ci_high, n_valid, n_patients, n_septic, prevalence.
+- `results/tables/differences.csv`: model, contrast (imported_vs_local / same_model_drop / model_vs_model), direction, cohort, metric, diff, ci_low, ci_high, n_valid, paired, primary_metric.
+- `results/tables/h1_verdict.csv`: model, primary_model, direction, cohort, criterion_a, a_measure, criterion_b, criterion_c, auroc_loss, supported.
+- Row-level predictions are saved under `data/processed/predictions/` (gitignored) so every table can be recomputed without retraining.
 - Figures at 300 dpi in `results/figures/`, English labels, consistent hospital colours.
 
 ## 8. Key figures planned

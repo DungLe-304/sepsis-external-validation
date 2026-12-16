@@ -28,5 +28,7 @@ Option 2 (approved by Tony, 2026-12-15). `hourly.parquet` has a `positive_at_ent
 - Phase 3/4 tables need a "sensitivity: excluding positive-at-entry" row.
 - The flag uses the whole stay; it is a cohort descriptor, never a feature.
 
+- **Refined by [[decisions/0016-early-septic-sensitivity-cohorts]] (2026-12-15):** the cut-off is fixed as two evaluation-only cohorts, S1 (exclude positive at entry) and S2 (exclude first positive row index < 6), computed in Phase 3.
+
 ## Links
-[[data]] · [[decisions/0004-onset-on-iculos-scale]] · [[devlog/2026-12-15]]
+[[data]] · [[decisions/0004-onset-on-iculos-scale]] · [[decisions/0016-early-septic-sensitivity-cohorts]] · [[devlog/2026-12-15]]

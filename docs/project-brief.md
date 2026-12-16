@@ -24,7 +24,10 @@ The best-known cautionary tale is the **Epic Sepsis Model**, deployed in hundred
 This project asks a focused, answerable version of that question with open data.
 
 ## 4. Research questions
-- **RQ1 (degradation):** How much do discrimination (AUROC, AUPRC), the challenge utility score and calibration drop when a model trained on Hospital A is evaluated on Hospital B (and vice versa), relative to internal validation?
+- **RQ1 (degradation):** How much do discrimination (AUROC, AUPRC), the challenge utility score and calibration drop when a model trained on Hospital A is evaluated on Hospital B (and vice versa)? Two contrasts are reported, each with a 95% patient-bootstrap CI ([[decisions/0013-external-test-set-and-rq1-contrasts]]):
+  - **Primary — imported vs local:** the imported model vs the locally trained model on the *same* test patients (A→B vs B→B on B's test set; B→A vs A→A on A's test set), with a paired bootstrap. This isolates where the model was trained.
+  - **Secondary — same-model drop:** one model's internal vs external performance (A→A vs A→B; B→B vs B→A), with an unpaired bootstrap. This mixes the move with how hard each test set is.
+  - **AUROC is the primary metric for both contrasts**; the other metrics are secondary ([[decisions/0017-evaluation-metrics-and-bootstrap]]).
 - **RQ2 (mechanism):** Which features drive the gap? In particular, does the model rely on *measurement patterns* (whether/when a lab was ordered — hospital practice) rather than *physiology* (the measured values)?
 - **RQ3 (mitigation):** Which inexpensive fixes recover performance?
   1. Recalibration on a small labelled sample from the target hospital (Platt / isotonic).
@@ -33,7 +36,7 @@ This project asks a focused, answerable version of that question with open data.
   4. (Optional) Restricting to vital signs only, which are measured more uniformly across hospitals.
 
 ## 5. Hypotheses (to be tested, not assumed)
-- H1: AUROC drops modestly across hospitals, but **calibration degrades substantially** (predicted risks no longer match observed rates).
+- H1: AUROC drops modestly across hospitals, but **calibration degrades substantially** (predicted risks no longer match observed rates). The pre-specified rule for when H1 counts as supported (per direction; LightGBM primary, LR secondary) is in [[decisions/0017-evaluation-metrics-and-bootstrap]].
 - H2: Missingness/measurement-frequency features are among the most important features internally and contribute disproportionately to the external gap.
 - H3: Recalibration on a small target sample restores calibration but not discrimination; pooled training improves both.
 
@@ -48,12 +51,12 @@ PhysioNet/CinC Challenge 2019 public training data: Hospital A (training_setA, 2
 | **B** | **External (B→A)** | Internal (B→B, patient-level held-out split) |
 
 - Within each hospital: hold out a patient-level test split (e.g. 20%, stratified by whether the patient ever develops sepsis). Tune hyperparameters with StratifiedGroupKFold (5 folds) on the remaining 80% only — [[decisions/0010-patient-splits]].
-- External evaluation uses the entire other hospital (or the same held-out 20% of it, for direct comparability with internal — decide and log as a note in `decisions/`).
+- External evaluation uses the other hospital's held-out 20% (the same patients as that hospital's internal test) as primary, and the whole other hospital as a secondary table for the external cells only — [[decisions/0013-external-test-set-and-rq1-contrasts]]. Tuning, early stopping and thresholds use only the training hospital's 80% — [[decisions/0015-tuning-threshold-freeze-protocol]].
 
 ### 6.3 Models (simple → complex)
 1. **Clinical rule baseline:** qSOFA-like / SIRS-like score computable from available variables (no ML).
 2. **Logistic regression** (with imputation + scaling + missingness indicators, all fitted inside the training pipeline — [[decisions/0012-missingness-encoding]]).
-3. **Gradient boosting** (XGBoost or LightGBM) — main model.
+3. **Gradient boosting** (LightGBM) — main model — [[decisions/0014-phase3-models]].
 4. *(Optional)* GRU/LSTM over the hourly sequence.
 
 ### 6.4 Features (past-only)

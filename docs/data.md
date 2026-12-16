@@ -48,7 +48,7 @@ Official scoring code (utility score): https://github.com/physionetchallenges/ev
 1. **Heavy missingness.** Vitals are recorded most hours; many labs are missing in >90% of rows. Missingness is informative (a clinician chose to order the test) — and is hospital-specific. This is central to RQ2.
 2. **Row-level splitting leaks.** Always split by patient.
 3. **Backward-fill / whole-stay statistics leak the future.** Only forward-fill and trailing windows.
-4. **Class imbalance:** ~7% of patients and ~2% of rows are positive. Use AUPRC, utility, class weights or `scale_pos_weight`; never report accuracy alone.
+4. **Class imbalance:** ~7% of patients and ~2% of rows are positive. Use AUPRC and utility, and a utility-optimal threshold; never report accuracy alone. **No class weights or `scale_pos_weight`:** they distort predicted probabilities, and calibration is a headline outcome — [[decisions/0014-phase3-models]].
 5. **Patients with very short stays** or positive at admission behave differently — describe them in EDA.
 6. **Units/ranges:** check implausible values (e.g., Temp, FiO2 scale 0–1 vs %); decide on clipping and log it.
 7. **Hospital differences in units/practice** (e.g., EtCO2 or certain labs nearly absent in one hospital) — document in the shift analysis rather than "fixing" silently.

@@ -40,8 +40,9 @@ Update checkboxes as work is done. One phase at a time.
 ## Phase 3 — Models & internal/external evaluation (Week 3)
 - [ ] `src/evaluate.py`: AUROC, AUPRC, utility (validated against official code), calibration, alert burden, bootstrap CIs
 - [ ] `tests/test_utility.py`
-- [ ] Clinical baseline, logistic regression, XGBoost/LightGBM
-- [ ] Threshold chosen on training-hospital validation folds, frozen
+- [ ] Clinical baselines (SIRS, partial qSOFA), logistic regression, LightGBM — [[decisions/0014-phase3-models]]
+- [ ] Threshold chosen on training-hospital OOF predictions, frozen — [[decisions/0015-tuning-threshold-freeze-protocol]]
+- [ ] Sensitivity cohorts S1/S2 and both RQ1 contrasts; H1 verdict — [[decisions/0016-early-septic-sensitivity-cohorts]], [[decisions/0017-evaluation-metrics-and-bootstrap]]
 - [ ] Full validation matrix for all models → `results/tables/`
 - **Done when:** the 2×2 matrix table with CIs exists for every model.
 
@@ -50,7 +51,7 @@ Update checkboxes as work is done. One phase at a time.
 - [ ] Ablation: no missingness/measurement-frequency features (incl. `unit__unknown`, see open point in [[decisions/0009-icu-unit-encoding]])
 - [ ] Ablation: default features + ICULOS — [[decisions/0006-exclude-iculos-time-features]]
 - [ ] Sensitivity: A→B with uncorrected Calcium (unit mix) — [[decisions/0008-calcium-unit-mix]]
-- [ ] Sensitivity: excluding positive-at-entry patients — [[decisions/0005-patients-positive-at-entry]]
+- [ ] ~~Sensitivity: excluding positive-at-entry patients~~ moved to Phase 3 (evaluation-only, S1/S2) — [[decisions/0016-early-septic-sensitivity-cohorts]]
 - [ ] Ablation: vital signs only
 - [ ] Recalibration on a small target-hospital sample (e.g. 5%, 10%, 20% of patients; held-out rest)
 - [ ] Pooled A+B training

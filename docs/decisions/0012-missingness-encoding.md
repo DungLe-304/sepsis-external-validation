@@ -28,6 +28,7 @@ Option 2. `features.parquet` stores no binary indicator columns. Missingness is 
 - **Open point for the Phase 4 missingness ablation** (brief §4 item 3; H2): dropping the `measurement` group (`__hours_since`, `__count24h`, `unit__unknown`) does **not** remove the missingness signal from tree models. The NaN pattern of `__last` and rolling columns still shows whether, and how recently, a variable was measured. The ablation arm must also remove that signal, e.g. by imputing `__last` and rolling columns (fitted on training folds) so a tree cannot split on NaN, or the report must state the limitation. To be decided in the Phase 4 plan, together with the unit-flag overlap from [[decisions/0009-icu-unit-encoding]].
 - [[project-brief]] §6.3 and §6.4 were updated to match.
 - [[data]] documents the encoding and the caveat.
+- **Confirmed by [[decisions/0014-phase3-models]] (2026-12-15):** the Phase 3 LR pipeline is `SimpleImputer(strategy="median", add_indicator=True)` → `StandardScaler` → L2 `LogisticRegression`, fitted on training folds only.
 
 ## Links
-[[project-brief]] · [[roadmap]] · [[data]] · [[decisions/0006-exclude-iculos-time-features]] · [[decisions/0009-icu-unit-encoding]]
+[[project-brief]] · [[roadmap]] · [[data]] · [[decisions/0006-exclude-iculos-time-features]] · [[decisions/0009-icu-unit-encoding]] · [[decisions/0014-phase3-models]]
