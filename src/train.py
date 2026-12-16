@@ -105,9 +105,9 @@ def load_design(hospital: str, which: Literal["train", "test", "all"],
     return X, df[META_COLUMNS]
 
 
-def dev_patients(hospital: str) -> set[str]:
+def dev_patients(hospital: str, splits: pd.DataFrame | None = None) -> set[str]:
     """Random 20% of the hospital's training patients (seed 2027) for the dev run."""
-    sp = pd.read_parquet(config.SPLITS_PARQUET)
+    sp = pd.read_parquet(config.SPLITS_PARQUET) if splits is None else splits
     ids = np.sort(sp.loc[(sp["hospital"].astype(str) == hospital) & (sp["split"] == "train"), "patient_id"].to_numpy())
     rng = np.random.default_rng(config.SEED)
     return set(rng.choice(ids, size=max(1, round(DEV_FRACTION * len(ids))), replace=False))

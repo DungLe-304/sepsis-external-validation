@@ -60,21 +60,55 @@ def write_synthetic_project(root: Path, n_per_hospital: int = 150, seed: int = 0
     return features_path, splits_path
 
 
+def patch_config(mp: pytest.MonkeyPatch, root: Path) -> None:
+    """Point every data/output path at ``root`` and use a tiny tuning grid."""
+    mp.setattr(config, "FEATURES_PARQUET", root / "features.parquet")
+    mp.setattr(config, "SPLITS_PARQUET", root / "splits.parquet")
+    mp.setattr(config, "PREDICTIONS_DIR", root / "predictions")
+    mp.setattr(config, "MODELS_DIR", root / "models")
+    mp.setattr(config, "FROZEN_DIR", root / "results" / "frozen")
+    mp.setattr(config, "TABLES_DIR", root / "results" / "tables")
+    mp.setattr(config, "DEV_DIR", root / "results" / "dev")
+    mp.setattr(config, "LGBM_GRID", {"num_leaves": [4, 8], "min_child_samples": [5],
+                                     "colsample_bytree": [1.0], "reg_lambda": [0.0]})
+    mp.setattr(config, "LGBM_N_CONFIGS", 2)
+    mp.setattr(config, "MAX_TREES", 40)
+    mp.setattr(config, "ES_ROUNDS", 5)
+    mp.setattr(config, "LR_C_GRID", (0.1, 1.0))
+
+
 @pytest.fixture
 def synthetic_project(tmp_path, monkeypatch):
     """Synthetic data plus config redirected to tmp_path and a tiny tuning grid."""
-    features_path, splits_path = write_synthetic_project(tmp_path)
-    monkeypatch.setattr(config, "FEATURES_PARQUET", features_path)
-    monkeypatch.setattr(config, "SPLITS_PARQUET", splits_path)
-    monkeypatch.setattr(config, "PREDICTIONS_DIR", tmp_path / "predictions")
-    monkeypatch.setattr(config, "MODELS_DIR", tmp_path / "models")
-    monkeypatch.setattr(config, "FROZEN_DIR", tmp_path / "results" / "frozen")
-    monkeypatch.setattr(config, "TABLES_DIR", tmp_path / "results" / "tables")
-    monkeypatch.setattr(config, "DEV_DIR", tmp_path / "results" / "dev")
-    monkeypatch.setattr(config, "LGBM_GRID", {"num_leaves": [4, 8], "min_child_samples": [5],
-                                              "colsample_bytree": [1.0], "reg_lambda": [0.0]})
-    monkeypatch.setattr(config, "LGBM_N_CONFIGS", 2)
-    monkeypatch.setattr(config, "MAX_TREES", 40)
-    monkeypatch.setattr(config, "ES_ROUNDS", 5)
-    monkeypatch.setattr(config, "LR_C_GRID", (0.1, 1.0))
+    write_synthetic_project(tmp_path)
+    patch_config(monkeypatch, tmp_path)
     return tmp_path
+
+
+@pytest.fixture(scope="session")
+def _frozen_template(tmp_path_factory) -> Path:
+    """Synthetic project with all 4 models x 2 hospitals frozen, in normal and dev mode.
+    Built once per session; tests get a copy (``frozen_project``)."""
+    from src.models import MODEL_NAMES
+    from src.train import tune_and_freeze
+
+    root = tmp_path_factory.mktemp("frozen_template")
+    write_synthetic_project(root)
+    with pytest.MonkeyPatch.context() as mp:
+        patch_config(mp, root)
+        for dev in (False, True):
+            for hospital in ("A", "B"):
+                for model in MODEL_NAMES:
+                    tune_and_freeze(model, hospital, dev=dev)
+    return root
+
+
+@pytest.fixture
+def frozen_project(_frozen_template, tmp_path, monkeypatch):
+    """A private copy of the frozen synthetic project, with config pointed at it."""
+    import shutil
+
+    root = tmp_path / "project"
+    shutil.copytree(_frozen_template, root)
+    patch_config(monkeypatch, root)
+    return root
