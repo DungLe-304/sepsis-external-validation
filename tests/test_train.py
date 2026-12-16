@@ -132,3 +132,21 @@ def test_cv_summary_and_reliability_written(synthetic_project):
     assert (config.TABLES_DIR / "oof_reliability_logreg_A.csv").exists()
     tune_and_freeze("logreg", "A")                                   # rerun replaces, not duplicates
     assert len(pd.read_csv(config.TABLES_DIR / "cv_summary.csv")) == len(cv)
+
+
+# --- Code-review fixes (Task 8) ------------------------------------------------------------
+def test_frozen_json_records_model_file_hash(synthetic_project):
+    from src.train import file_sha256
+
+    lg = tune_and_freeze("lgbm", "A")
+    assert lg["model_sha256"] == file_sha256(config.MODELS_DIR / "lgbm_A.txt")
+    assert tune_and_freeze("sirs", "A")["model_sha256"] is None
+
+
+def test_refuses_to_refreeze_after_final_eval(synthetic_project):
+    config.FROZEN_DIR.mkdir(parents=True, exist_ok=True)
+    (config.FROZEN_DIR / "final_eval_run.json").write_text(
+        json.dumps({"runs": [{"dev": False, "status": "completed"}]}))
+    with pytest.raises(RuntimeError, match="final evaluation"):
+        tune_and_freeze("sirs", "A")
+    tune_and_freeze("sirs", "A", dev=True)       # dev runs are separate and stay allowed

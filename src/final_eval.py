@@ -41,6 +41,7 @@ from src.models import MODEL_NAMES, PROBABILITY_MODELS, RULES, predict_scores
 from src.train import (
     DEV_CV_FOLDS,
     DEV_STANDIN_FOLD,
+    FINAL_EVAL_LOG,
     HOSPITALS,
     dev_patients,
     feature_names,
@@ -55,7 +56,7 @@ COHORTS = ("all", "S1", "S2")
 S2_MIN_ROWS = 6            # S2 excludes septic patients whose first positive row index is < 6
 H1_MODELS = {"lgbm": True, "logreg": False}   # model -> primary for the H1 verdict
 H1_AUROC_MARGIN = 0.05
-RUN_LOG = "final_eval_run.json"
+RUN_LOG = FINAL_EVAL_LOG
 ID_COLS_OUT = ["patient_id", "hospital", "hour", config.TIME_COL, config.LABEL_COL,
                "septic_patient", "onset_iculos", "positive_at_entry", "split", "fold"]
 
@@ -146,13 +147,27 @@ def _threshold(rec: dict) -> float:
     return math.inf if rec["never_alert"] else float(rec["threshold"])
 
 
+def _model_path(model: str, hospital: str, models_dir: Path) -> Path | None:
+    if model in RULES:
+        return None
+    return models_dir / (f"lgbm_{hospital}.txt" if model == "lgbm" else f"logreg_{hospital}.joblib")
+
+
+def _check_model_file(model: str, hospital: str, rec: dict, models_dir: Path) -> None:
+    """The model file must be the one its frozen record was written for."""
+    path = _model_path(model, hospital, models_dir)
+    if path is not None and file_sha256(path) != rec["model_sha256"]:
+        raise RuntimeError(f"model file {path.name} does not match the sha256 in its frozen record; "
+                           "refreeze before evaluating")
+
+
 def _score(model: str, hospital: str, X: np.ndarray, models_dir: Path, feats: list[str]) -> np.ndarray:
     if model in RULES:
         return X[:, feats.index(RULES[model])].astype(np.float32)
+    path = _model_path(model, hospital, models_dir)
     if model == "lgbm":
-        booster = lgb.Booster(model_file=str(models_dir / f"lgbm_{hospital}.txt"))
-        return booster.predict(X).astype(np.float32)
-    return predict_scores(joblib.load(models_dir / f"logreg_{hospital}.joblib"), X)
+        return lgb.Booster(model_file=str(path)).predict(X).astype(np.float32)
+    return predict_scores(joblib.load(path), X)
 
 
 def score_all(frozen: dict, dev: bool) -> dict[tuple[str, str], pd.DataFrame]:
@@ -165,6 +180,7 @@ def score_all(frozen: dict, dev: bool) -> dict[tuple[str, str], pd.DataFrame]:
     for (model, h), rec in frozen.items():
         if rec["features"] != feats:
             raise RuntimeError(f"feature list of {model}_{h} differs from features.parquet")
+        _check_model_file(model, h, rec, dirs["models"])
         train_ids = training_ids(splits, h, rec["train_ids_sha256"], dev)
         thr = _threshold(rec)
         parts = []
@@ -328,7 +344,12 @@ def _load_predictions(dev: bool) -> dict[tuple[str, str], pd.DataFrame]:
 def recompute_metrics(n_boot: int, dev: bool = False, seed: int = config.SEED) -> dict[str, pd.DataFrame]:
     """Rebuild every table from the saved predictions (no features, no models)."""
     frozen = load_frozen(output_dirs(dev)["frozen"], check_hashes=False)
-    return build_tables(_load_predictions(dev), frozen, n_boot, seed)
+    preds = _load_predictions(dev)
+    for (m, h), pred in preds.items():   # the frozen thresholds must still produce the saved alerts
+        if not np.array_equal(pred["score"].to_numpy() >= _threshold(frozen[(m, h)]), pred["alert"].to_numpy()):
+            raise RuntimeError(f"saved alerts of {m}_{h} do not match its frozen threshold; "
+                               "the frozen records changed after the final evaluation")
+    return build_tables(preds, frozen, n_boot, seed)
 
 
 # --- Dev checks -------------------------------------------------------------------------
@@ -409,6 +430,13 @@ def run_final_eval(n_boot: int = 1000, dev: bool = False, force: bool = False,
                            "with a written --reason (decision 0015)")
 
     frozen = load_frozen(dirs["frozen"])
+    # Log the run before any test patient is scored, so a run that crashes later still
+    # counts and a rerun needs --force with a reason (decision 0015).
+    log["runs"].append({"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        "git_commit": git_commit(), "n_boot": n_boot, "dev": dev,
+                        "reason": reason.strip() if force else None, "status": "started"})
+    log_path.write_text(json.dumps(log, indent=2) + "\n")
+
     preds = score_all(frozen, dev)
     dirs["predictions"].mkdir(parents=True, exist_ok=True)
     for (m, h), df in preds.items():
@@ -419,9 +447,7 @@ def run_final_eval(n_boot: int = 1000, dev: bool = False, force: bool = False,
     for name, df in tables.items():
         df.to_csv(dirs["tables"] / f"{name}.csv", index=False)
 
-    log["runs"].append({"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                        "git_commit": git_commit(), "n_boot": n_boot, "dev": dev,
-                        "reason": reason.strip() if force else None})
+    log["runs"][-1]["status"] = "completed"
     log_path.write_text(json.dumps(log, indent=2) + "\n")
 
     if dev:

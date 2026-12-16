@@ -80,18 +80,24 @@ def _newton(X: np.ndarray, offset: np.ndarray, y: np.ndarray, w: np.ndarray, bet
             tol: float = 1e-10, max_iter: int = 100) -> np.ndarray | None:
     """Weighted logistic regression of y on X (plus a fixed offset) by Newton-Raphson
     with step halving on the log-likelihood (concave, so this converges where plain
-    Newton can diverge). Returns None if it does not converge."""
+    Newton can diverge). Returns None if it does not converge: a singular Hessian or a
+    line search that finds no acceptable step counts as non-convergence."""
     ll = _loglik(offset + X @ beta, y, w)
     for _ in range(max_iter):
         mu = expit(offset + X @ beta)
         grad = X.T @ (w * (y - mu))
         hess = (X * (w * mu * (1 - mu))[:, None]).T @ X
-        step = np.linalg.solve(hess, grad)
+        try:
+            step = np.linalg.solve(hess, grad)
+        except np.linalg.LinAlgError:
+            return None
         for _ in range(60):
             new_ll = _loglik(offset + X @ (beta + step), y, w)
             if new_ll >= ll - 1e-12 * abs(ll):
                 break
             step = step / 2
+        else:
+            return None
         beta, ll = beta + step, new_ll
         if np.max(np.abs(step)) < tol:
             return beta

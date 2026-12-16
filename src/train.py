@@ -66,8 +66,9 @@ META_COLUMNS = [*ID_COLUMNS, "split", "fold"]
 FROZEN_KEYS = (
     "model", "hospital", "dev", "params", "threshold", "never_alert", "n_iter", "at_grid_edge",
     "features", "oof_metrics", "train_ids_sha256", "n_train_patients", "git_commit",
-    "features_sha256", "splits_sha256", "created_utc",
+    "features_sha256", "splits_sha256", "model_sha256", "created_utc",
 )
+FINAL_EVAL_LOG = "final_eval_run.json"   # run log of src/final_eval.py, in the frozen directory
 
 
 # --- Data ----------------------------------------------------------------------
@@ -246,6 +247,15 @@ def _log(msg: str, t0: float) -> None:
     print(f"[{time.perf_counter() - t0:7.1f} s] {msg}", flush=True)
 
 
+def _refuse_after_final_eval(frozen_dir: Path) -> None:
+    """Once the real final evaluation is logged, the frozen set must not change: new
+    records would no longer match the saved test predictions (decision 0015)."""
+    log_path = frozen_dir / FINAL_EVAL_LOG
+    if log_path.exists() and any(not r.get("dev", False) for r in json.loads(log_path.read_text())["runs"]):
+        raise RuntimeError(f"the final evaluation is already logged in {log_path}; refreezing would "
+                           "invalidate its predictions (decision 0015)")
+
+
 def tune_and_freeze(model_name: str, hospital: str, dev: bool = False) -> dict:
     """Tune (CV), choose the threshold on OOF scores, refit on the training patients,
     and write the frozen record, model file, OOF predictions and tables."""
@@ -253,6 +263,8 @@ def tune_and_freeze(model_name: str, hospital: str, dev: bool = False) -> dict:
         raise ValueError(f"unknown model {model_name!r}")
     t0 = time.perf_counter()
     dirs = output_dirs(dev)
+    if not dev:
+        _refuse_after_final_eval(dirs["frozen"])
     for d in dirs.values():
         d.mkdir(parents=True, exist_ok=True)
 
@@ -315,12 +327,17 @@ def tune_and_freeze(model_name: str, hospital: str, dev: bool = False) -> dict:
     pred.to_parquet(dirs["predictions"] / f"oof_{model_name}_{hospital}.parquet", index=False)
     if is_prob:
         reliability_table(y, oof).to_csv(dirs["tables"] / f"oof_reliability_{model_name}_{hospital}.csv", index=False)
-    if model_name == "lgbm":
-        model.booster_.save_model(str(dirs["models"] / f"lgbm_{hospital}.txt"))
-    elif model_name == "logreg":
-        joblib.dump(model, dirs["models"] / f"logreg_{hospital}.joblib")
     if not cv_rows.empty:
         _update_cv_summary(dirs["tables"] / "cv_summary.csv", cv_rows, model_name, hospital)
+    # The model file is written just before its frozen record, and the record stores the
+    # file's sha256, so final_eval can detect a model file that no longer matches it.
+    model_path = None
+    if model_name == "lgbm":
+        model_path = dirs["models"] / f"lgbm_{hospital}.txt"
+        model.booster_.save_model(str(model_path))
+    elif model_name == "logreg":
+        model_path = dirs["models"] / f"logreg_{hospital}.joblib"
+        joblib.dump(model, model_path)
 
     frozen = _jsonable({
         "model": model_name, "hospital": hospital, "dev": dev, "params": params,
@@ -330,9 +347,13 @@ def tune_and_freeze(model_name: str, hospital: str, dev: bool = False) -> dict:
         "n_train_patients": int(meta["patient_id"].nunique()), "git_commit": git_commit(),
         "features_sha256": file_sha256(config.FEATURES_PARQUET),
         "splits_sha256": file_sha256(config.SPLITS_PARQUET),
+        "model_sha256": None if model_path is None else file_sha256(model_path),
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     })
-    (dirs["frozen"] / f"{model_name}_{hospital}.json").write_text(json.dumps(frozen, indent=2) + "\n")
+    out = dirs["frozen"] / f"{model_name}_{hospital}.json"
+    tmp = out.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(frozen, indent=2) + "\n")
+    tmp.replace(out)                                  # atomic: never a half-written record
     _log(f"  frozen{' (dev)' if dev else ''}: {model_name}_{hospital}", t0)
     if not dev:   # dev mode shows no metric values (decision 0015)
         m = oof_metrics

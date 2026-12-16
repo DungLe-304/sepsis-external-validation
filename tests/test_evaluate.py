@@ -207,3 +207,28 @@ def test_reliability_table():
     assert list(tab.columns) == ["bin", "mean_pred", "obs_rate", "n"]
     assert len(tab) == 10 and tab["n"].sum() == 1000
     assert tab["mean_pred"].is_monotonic_increasing
+
+
+# --- Code-review fixes (Task 8) ------------------------------------------------------------
+def test_newton_singular_hessian_returns_none():
+    from src.evaluate import _newton
+
+    rng = np.random.default_rng(0)
+    y = (rng.random(100) < 0.3).astype(float)
+    X = np.ones((100, 2))                         # two identical columns: exactly singular Hessian
+    assert _newton(X, np.zeros(100), y, np.ones(100), np.zeros(2)) is None
+
+
+def test_newton_failed_line_search_is_not_convergence(monkeypatch):
+    from src import evaluate
+
+    calls = iter([0.0])                            # first call: starting log-likelihood
+
+    def fake_loglik(eta, y, w):
+        return next(calls, -1.0)                   # every trial step looks worse
+
+    monkeypatch.setattr(evaluate, "_loglik", fake_loglik)
+    rng = np.random.default_rng(0)
+    y = (rng.random(100) < 0.3).astype(float)
+    X = np.column_stack([np.ones(100), rng.normal(size=100)])
+    assert evaluate._newton(X, np.zeros(100), y, np.ones(100), np.zeros(2)) is None

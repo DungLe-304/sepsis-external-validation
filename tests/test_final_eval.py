@@ -261,3 +261,46 @@ def test_dev_mode_uses_fold4_standin_only_and_prints_checks_only(frozen_project,
     assert all(line.startswith(("Dev checks:", "  [PASS]", "  [FAIL]")) for line in out.strip().splitlines())
     assert not (config.TABLES_DIR / "metrics_lgbm.csv").exists()
     run_final_eval(n_boot=N_BOOT, dev=True)    # dev runs may be repeated
+
+
+# --- Code-review fixes (Task 8) ------------------------------------------------------------
+def test_crashed_run_is_logged_and_blocks_rerun(frozen_project, monkeypatch):
+    """A run that scores the test sets and then crashes still counts as a run."""
+    def boom(*args, **kwargs):
+        raise RuntimeError("simulated crash while building tables")
+
+    real_build_tables = fe.build_tables
+    monkeypatch.setattr(fe, "build_tables", boom)
+    with pytest.raises(RuntimeError, match="simulated crash"):
+        run_final_eval(n_boot=N_BOOT)
+    log = json.loads((config.FROZEN_DIR / "final_eval_run.json").read_text())
+    assert len(log["runs"]) == 1 and log["runs"][0]["status"] == "started"
+    monkeypatch.setattr(fe, "build_tables", real_build_tables)
+    with pytest.raises(RuntimeError, match="already"):
+        run_final_eval(n_boot=N_BOOT)
+
+
+def test_completed_run_marked_completed(frozen_project):
+    run_final_eval(n_boot=N_BOOT)
+    log = json.loads((config.FROZEN_DIR / "final_eval_run.json").read_text())
+    assert [r["status"] for r in log["runs"]] == ["completed"]
+
+
+@pytest.mark.parametrize("model", ["lgbm", "logreg"])
+def test_refuses_model_file_not_matching_frozen_record(frozen_project, model):
+    path = config.MODELS_DIR / (f"{model}_A.txt" if model == "lgbm" else f"{model}_A.joblib")
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(RuntimeError, match="model file"):
+        run_final_eval(n_boot=N_BOOT)
+
+
+def test_recompute_refuses_changed_threshold(frozen_project):
+    run_final_eval(n_boot=N_BOOT)
+    path = config.FROZEN_DIR / "lgbm_A.json"
+    rec = json.loads(path.read_text())
+    saved = pd.read_parquet(config.PREDICTIONS_DIR / "test_lgbm_A.parquet")["alert"]
+    # flip the alerts: a threshold above every score if any saved alert is on, else below every score
+    rec.update(never_alert=False, threshold=2.0 if saved.any() else -1.0)
+    path.write_text(json.dumps(rec))
+    with pytest.raises(RuntimeError, match="alert"):
+        recompute_metrics(n_boot=N_BOOT)
