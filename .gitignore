@@ -19,3 +19,6 @@ results/dev/
 
 # obsidian
 docs/.obsidian/workspace*.json
+
+# Agent tool migrations (local only)
+.agents/
