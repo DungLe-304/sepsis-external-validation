@@ -69,3 +69,24 @@ UTILITY: dict[str, float] = dict(
     dt_early=-12, dt_optimal=-6, dt_late=3,
     max_u_tp=1.0, min_u_fn=-2.0, u_fp=-0.05, u_tn=0.0,
 )
+
+# --- Models (decision 0014) and tuning (decision 0015) ------------------------
+# LightGBM, scikit-learn API names: colsample_bytree = feature_fraction,
+# reg_lambda = lambda_l2, subsample = bagging_fraction, n_jobs = num_threads.
+LGBM_THREADS = 8  # provisional; fixed in Phase 3 Task 8 (4 vs 8 timing), never changed after the freeze
+LGBM_FIXED: dict[str, object] = dict(
+    objective="binary", learning_rate=0.05, subsample=0.8, subsample_freq=1,
+    deterministic=True, force_row_wise=True, random_state=SEED, n_jobs=LGBM_THREADS, verbose=-1,
+)
+LGBM_GRID: dict[str, list] = dict(
+    num_leaves=[15, 31, 63, 127],
+    min_child_samples=[50, 200, 1000],
+    colsample_bytree=[0.5, 0.8, 1.0],
+    reg_lambda=[0.0, 1.0, 10.0],
+)
+LGBM_N_CONFIGS = 12
+LR_C_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0)  # inverse L2 strength; passed to sklearn as alpha = 1/C
+LR_MAX_ITER = 2000
+ES_INNER_FRAC = 0.10  # inner patient split for LightGBM early stopping
+ES_ROUNDS = 100
+MAX_TREES = 3000
