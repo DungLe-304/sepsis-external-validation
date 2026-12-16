@@ -77,7 +77,7 @@ UTILITY: dict[str, float] = dict(
 # --- Models (decision 0014) and tuning (decision 0015) ------------------------
 # LightGBM, scikit-learn API names: colsample_bytree = feature_fraction,
 # reg_lambda = lambda_l2, subsample = bagging_fraction, n_jobs = num_threads.
-LGBM_THREADS = 8  # provisional; fixed in Phase 3 Task 8 (4 vs 8 timing), never changed after the freeze
+LGBM_THREADS = 4  # fixed in Phase 3 Task 8: 4 threads as fast as 8 (decision 0014); never change after the freeze
 LGBM_FIXED: dict[str, object] = dict(
     objective="binary", learning_rate=0.05, subsample=0.8, subsample_freq=1,
     deterministic=True, force_row_wise=True, random_state=SEED, n_jobs=LGBM_THREADS, verbose=-1,
