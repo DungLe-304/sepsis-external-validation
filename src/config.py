@@ -61,3 +61,11 @@ AGE_CAP = 89  # A is de-identified at 89; cap B the same way
 # --- Features (Phase 2 plan, decision 0006) ----------------------------------
 HOURS_SINCE_CAP = 48  # hours; caps <var>__hours_since so it cannot act as a record-length clock
 COUNT_WINDOW = 24     # rows (= hours, ICULOS has no gaps) for <var>__count24h
+
+# --- Utility score (PhysioNet 2019; decision 0017) ----------------------------
+# Same constants as the official evaluate_sepsis_score.py (commit 467c49b). Time is
+# measured as ICULOS - onset_iculos (decision 0004).
+UTILITY: dict[str, float] = dict(
+    dt_early=-12, dt_optimal=-6, dt_late=3,
+    max_u_tp=1.0, min_u_fn=-2.0, u_fp=-0.05, u_tn=0.0,
+)
