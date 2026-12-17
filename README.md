@@ -31,6 +31,7 @@ AUROC measures how well a model ranks the hourly risk of sepsis: 0.5 is chance a
 - **Hospital A:** the pooled model alerts on 872 fewer of the 3,710 non-septic patients, and catches 2 fewer of the 358 septic patients.
 
 **What to keep in mind**
+- **The two models rely on different signals.** The strongest feature is the time since FiO2 (inspired oxygen) was last recorded for the Hospital A model, and the time between hospital and ICU admission for the Hospital B model ([feature ranking](results/phase4/figures/shap_top_features.png)). This is a description from the training data, not proof of cause.
 - **Pooling is not a cheap fix.** It used labels from about 16,000 patients at the new hospital, which also set its alert threshold. A model trained locally on those same patients did at least as well on AUROC.
 - **A new alert threshold from 1,000 labelled patients did not help.** The change in utility was +0.002 [−0.012, 0.017] at A and −0.006 [−0.019, 0.006] at B.
 - **Recalibrating the risks on 1,000 labelled patients** improved calibration at A but not at B, where there was little to correct.
