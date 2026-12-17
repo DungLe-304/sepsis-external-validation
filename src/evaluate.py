@@ -119,6 +119,32 @@ def _calibration_fits(y: np.ndarray, o: np.ndarray, w: np.ndarray) -> tuple[floa
     return a, b
 
 
+def fit_recalibration(y: np.ndarray, p: np.ndarray, kind: str,
+                      w: np.ndarray | None = None) -> tuple[float, float]:
+    """Recalibration coefficients (a, b) for logit p' = a + b * logit p (Phase 4,
+    decision 0018), fitted by the same weighted Newton-Raphson as :func:`calibration`.
+
+    ``kind="int"``: intercept only (b = 1, logit p as offset). ``kind="int_slope"``:
+    intercept and slope. Returns (nan, nan) if only one class has weight or the fit
+    does not converge.
+    """
+    y = np.asarray(y, dtype=np.float64)
+    w = np.ones_like(y) if w is None else np.asarray(w, dtype=np.float64)
+    o = _logit(p)
+    pos = float(np.dot(w, y))
+    if pos <= 0 or pos >= w.sum():
+        return math.nan, math.nan
+    ones = np.ones((len(y), 1))
+    if kind == "int":
+        beta = _newton(ones, o, y, w, np.zeros(1))
+        return (math.nan, math.nan) if beta is None else (float(beta[0]), 1.0)
+    if kind == "int_slope":
+        start = np.array([math.log(pos / (w.sum() - pos)), 0.0])
+        beta = _newton(np.column_stack([ones[:, 0], o]), np.zeros_like(o), y, w, start)
+        return (math.nan, math.nan) if beta is None else (float(beta[0]), float(beta[1]))
+    raise ValueError(f"kind must be 'int' or 'int_slope', got {kind!r}")
+
+
 def calibration(y: np.ndarray, p: np.ndarray, w: np.ndarray | None = None) -> dict[str, float]:
     """Brier score, calibration-in-the-large intercept, calibration slope, and their
     distances from ideal (|intercept|, |slope - 1|). p is clipped to [1e-6, 1 - 1e-6]
