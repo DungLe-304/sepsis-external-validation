@@ -69,8 +69,8 @@ Scope reduced on 2026-12-17: [[decisions/0024-phase5-scope]]. Plan: [[superpower
 - [x] `src/summary.py`: main figure and summary table from the committed CSVs; `src.phase4_report` works on a fresh clone
 - [x] README as a project summary; MIT `LICENSE` for the code
 - [x] Tony wrote the short answer and the plain-words lines (2026-12-17); he decided not to include a section on AI-agent use
-- [ ] Light fresh-clone check: install, tests that need no patient data, rebuild the summary from the committed CSVs
-- [ ] Pre-publication check of the full git history: patient-level data, secrets, credentials, local paths
+- [x] Light fresh-clone check: install, tests that need no patient data, rebuild the summary from the committed CSVs
+- [x] Pre-publication check of the full git history: patient-level data, secrets, credentials, local paths
 - [ ] *(Optional)* 1-page PDF summary with the same figure
 - **Done when:** the README is approved by Tony and the fresh-clone and pre-publication checks pass.
 
