@@ -40,6 +40,7 @@ from src.bootstrap import _patient_draws, paired_difference
 from src.evaluate import METRIC_KEYS, MetricEngine, _Ranking
 from src.final_eval import _check_model_file, _score, _threshold, cohort_mask
 from src.guards import assert_no_test_patients, check_phase3_untouched, phase4_dirs
+from src.phase4_train import _refuse_after_phase4_eval
 from src.label_fixes import (
     apply_fix,
     budget_ids,
@@ -565,6 +566,8 @@ def run(dev: bool = False, parts: tuple[str, ...] = PARTS) -> dict[str, pd.DataF
     for name, df in tables.items():
         df.to_csv(dirs["tables"] / f"{name}.csv", index=False)
     if "freeze" in parts:
+        if not dev:
+            _refuse_after_phase4_eval(dirs["frozen"])      # never refreeze what test20 evaluated
         for model in ("lgbm", "logreg"):
             for src, tgt in DIRECTIONS:
                 freeze_label_fixes(model, src, tgt, dev)

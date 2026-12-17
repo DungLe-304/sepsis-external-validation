@@ -360,13 +360,16 @@ def check_rescored(pred_dir: Path, model: str, src: str, tgt: str, meta: pd.Data
 
 
 # --- H3 ------------------------------------------------------------------------------------
-def h3_verdict(comparisons: pd.DataFrame, levels: pd.DataFrame) -> pd.DataFrame:
+def h3_verdict(comparisons: pd.DataFrame, metrics: pd.DataFrame, levels: pd.DataFrame) -> pd.DataFrame:
     """H3 per direction (decision 0021, LightGBM), with the 2026-12-17 sign clarification:
     Brier "gain" is read as an improvement, i.e. a lower Brier.
 
     (i) ``recal_int_slope`` at n = 1,000: Brier difference CI entirely below 0, recalibrated
         intercept CI covers 0, slope CI covers 1.
     (ii) ``pooled``: AUROC-gain CI entirely above 0, Brier difference (arm − imported) ≤ 0.
+
+    The pooled Brier difference is not a test20-plan comparison of its own; it comes from
+    the same paired bootstrap as H-1, in ``metrics`` (comparison ``vs_imported``).
     """
     rows = []
     for src, tgt in DIRECTIONS:
@@ -374,7 +377,9 @@ def h3_verdict(comparisons: pd.DataFrame, levels: pd.DataFrame) -> pd.DataFrame:
         c = comparisons[(comparisons["model"] == "lgbm") & (comparisons["direction"] == d)]
         rs = c[(c["arm"] == "recal_int_slope") & (c["budget"] == "1000") & (c["metric"] == "brier")]
         pa = c[(c["arm"] == "pooled") & (c["metric"] == "auroc")]
-        pb = c[(c["arm"] == "pooled") & (c["metric"] == "brier")]
+        pb = metrics[(metrics["model"] == "lgbm") & (metrics["direction"] == d) & (metrics["arm"] == "pooled")
+                     & (metrics["comparison"] == "vs_imported") & (metrics["metric"] == "brier")
+                     ].rename(columns={"diff": "gain"})
         lv = levels[(levels["model_type"] == "lgbm") & (levels["direction"] == d)
                     & (levels["arm"] == "recal_int_slope") & (levels["budget"] == "1000")]
 
@@ -550,8 +555,9 @@ def run_phase4_eval(n_boot: int = 1000, dev: bool = False, force: bool = False, 
     tag = dict(stage="test20", post_phase3=True)
     comparisons = pd.DataFrame(comp_rows).assign(**tag)
     levels = pd.DataFrame(level_rows).assign(**tag)
-    tables = {"p4_test20_comparisons": comparisons, "p4_test20_metrics": pd.DataFrame(metric_rows).assign(**tag),
-              "p4_test20_levels": levels, "h3_verdict": h3_verdict(comparisons, levels)}
+    metrics = pd.DataFrame(metric_rows).assign(**tag)
+    tables = {"p4_test20_comparisons": comparisons, "p4_test20_metrics": metrics,
+              "p4_test20_levels": levels, "h3_verdict": h3_verdict(comparisons, metrics, levels)}
     missing = set(plan_c["comparison_id"]) - set(comparisons["comparison_id"])
     if missing or len(comparisons) != len(plan_c):
         raise RuntimeError(f"comparisons do not match test20_plan.json: missing {sorted(missing)}")

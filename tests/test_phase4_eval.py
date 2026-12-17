@@ -107,21 +107,23 @@ def test_citl_with_offsets_solves_score_equation():
 
 # --- H3 ----------------------------------------------------------------------------------
 def _h3_inputs(rs_ci_high=-0.001, icpt=(-0.1, 0.1), slope=(0.9, 1.1), auc_lo=0.01, pooled_brier=-0.001):
-    comps, levels = [], []
+    comps, levels, metrics = [], [], []
     for d in ("A->B", "B->A"):
         comps += [
             {"model": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000", "metric": "brier",
              "diff": -0.002, "ci_low": -0.004, "ci_high": rs_ci_high},
             {"model": "lgbm", "direction": d, "arm": "pooled", "budget": "all", "metric": "auroc",
              "diff": 0.03, "ci_low": auc_lo, "ci_high": 0.05},
-            {"model": "lgbm", "direction": d, "arm": "pooled", "budget": "all", "metric": "brier",
-             "diff": pooled_brier, "ci_low": -0.01, "ci_high": 0.01}]
+]
+        metrics.append({"model": "lgbm", "direction": d, "arm": "pooled", "budget": "all",
+                        "comparison": "vs_imported", "metric": "brier", "diff": pooled_brier,
+                        "ci_low": -0.01, "ci_high": 0.01})
         for who, ic, sl in (("fixed", icpt, slope), ("imported", (0.05, 0.2), (0.7, 0.8))):
             levels += [{"model_type": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000",
                         "metric": "cal_intercept", "model": who, "value": sum(ic) / 2, "ci_low": ic[0], "ci_high": ic[1]},
                        {"model_type": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000",
                         "metric": "cal_slope", "model": who, "value": sum(sl) / 2, "ci_low": sl[0], "ci_high": sl[1]}]
-    return pd.DataFrame(comps).rename(columns={"diff": "gain"}), pd.DataFrame(levels)
+    return pd.DataFrame(comps).rename(columns={"diff": "gain"}), pd.DataFrame(metrics), pd.DataFrame(levels)
 
 
 @pytest.mark.parametrize("kw,v_i,v_ii", [
@@ -195,7 +197,9 @@ def test_end_to_end_matches_plan_and_logs(evaluated):
     assert (lf["n_draws"] == 3).all()
     nm = comps[comps.arm == "no_missing"]
     assert (nm["n_seeds"] == 2).all() and (nm["seed_range_min"] <= nm["seed_range_max"]).all()
-    assert list(tables["h3_verdict"]["direction"]) == ["A->B", "B->A"]
+    h3 = tables["h3_verdict"]
+    assert list(h3["direction"]) == ["A->B", "B->A"]
+    assert h3[["pooled_auroc_gain", "pooled_brier_gain"]].notna().all().all()   # both inputs of (ii) found
     met = tables["p4_test20_metrics"]
     assert {"vs_imported", "vs_local", "internal_test20"} <= set(met["comparison"])
     log = json.loads((dirs["frozen"] / config.P4_EVAL_LOG).read_text())
@@ -209,6 +213,8 @@ def test_rerun_refused_and_force_needs_reason(evaluated):
         phase4_eval.run_phase4_eval(n_boot=5, force=True, reason=" ")
     with pytest.raises(RuntimeError, match="already been run"):
         tune_and_freeze_arm("vitals_only", "A", "lgbm")            # no refreeze after test20
+    with pytest.raises(RuntimeError, match="already been run"):
+        explore.run(dev=False, parts=("freeze",))                  # label fixes and plan stay frozen
 
 
 def test_rescore_mismatch_raises(frozen_project, monkeypatch):
