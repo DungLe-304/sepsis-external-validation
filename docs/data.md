@@ -2,7 +2,7 @@
 title: Data
 type: reference
 tags: [data, physionet]
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # Data — PhysioNet/Computing in Cardiology Challenge 2019
@@ -91,6 +91,7 @@ Built by `python -m src.features` from the **raw** `hourly.parquet` (cleaning is
 
 - There are no separate binary missingness indicators: missingness is encoded by `__hours_since` (NaN until first observed) and `__count24h`. NaNs are left for the Phase 3 model pipelines, which fit any imputation on training folds only — [[decisions/0012-missingness-encoding]].
 - **Caveat for the Phase 4 missingness ablation:** dropping the `measurement` group does not remove the missingness signal, because the NaNs in `__last` and rolling columns still carry it for models that handle NaN natively (XGBoost, LightGBM). See [[decisions/0012-missingness-encoding]] and [[decisions/0009-icu-unit-encoding]].
+  - **What Phase 4 did:** the `no_missing` arm also imputes the NaNs from donor rows ([[decisions/0022-missingness-and-ablation-arms]]). Missingness stays detectable afterwards: median AUROC 0.874 (A) and 0.871 (B) across variables (explore80, `p4_missingness_detectability.csv`). The arm reduces the signal; it does not remove it.
 - Select model columns with `src.features.select_features(columns, drop_groups=("time",), variables=None)`; `feature_group(col)` gives a column's group and raises for non-feature columns.
 - Sensitivity analysis with uncorrected Calcium: `build_features(df, skip=("Calcium",))` ([[decisions/0008-calcium-unit-mix]]).
 
@@ -113,5 +114,34 @@ Test sets: A 4,068 patients (8.80% septic), B 4,000 (5.70%); folds: A 3,253–3,
 - `data/processed/predictions/` (gitignored, patient rows): `oof_<model>_<hosp>.parquet` (training-hospital OOF scores) and `test_<model>_<hosp>.parquet` (test scores), each with the ID columns, `split`, `score` (float32) and `alert` (bool, `score >= threshold`); test files add `test_set` (`test20` / `whole`). `src.final_eval.recompute_metrics` rebuilds every table from these files.
 - Development-run outputs mirror this layout under `results/dev/`, `models/dev/` and `data/processed/predictions/dev/` (all gitignored).
 
+## Phase 4 artifacts contract
+All of it is post-Phase 3 ([[decisions/0020-phase4-evaluation-protocol]]). Every table has a `stage` column (`explore80` = 80% splits only, `test20` = the one-time test run) and `post_phase3 = True`. No committed file contains patient IDs. Results: [[results-phase4]].
+
+- `results/phase4/phase3_manifest.json`: sha256 of every Phase 3 artifact. Check it with `python -m src.guards`.
+- `results/phase4/frozen/` (committed):
+  - `<model>_<arm>_<hosp>.json` and `<model>_pooled_AB.json`: frozen records of the retrained arms;
+  - `label_fixes_<model>_<dir>.json`: the 50 draws at n = 1,000 plus n = all, with seeds and ID hashes, never IDs;
+  - `test20_plan.json`: the 36 planned comparisons; `h2_gaps.json`: inputs to the H2 verdict;
+  - `phase4_eval_run.json`: the test20 run log (one entry, `completed`).
+- `results/phase4/tables/` (committed):
+
+| stage | file | content |
+|---|---|---|
+| both | `rq3_results.csv` | every RQ3 result in one table, headline comparisons first |
+| test20 | `p4_test20_comparisons.csv` | the 36 planned comparisons |
+| test20 | `p4_test20_metrics.csv` | all metrics per arm vs imported, `pooled` vs local, internal AUROC |
+| test20 | `p4_test20_levels.csv` | recalibrated and imported calibration intercept and slope |
+| test20 | `h3_verdict.csv` | H3 verdicts (i), (ii) and combined |
+| explore80 | `h2_verdict.csv` | H2 verdicts (i), (ii) and combined |
+| explore80 | `p4_explore_arms.csv` | retrained arms vs imported and vs local |
+| explore80 | `p4_explore_budget_draws.csv`, `p4_explore_budget_curves.csv` | gain per draw, and its summary per budget |
+| explore80 | `p4_missingness_detectability.csv` | how well missingness can still be detected after imputation |
+| explore80 | `p4_explore_calcium.csv`, `p4_cv_summary.csv` | Calcium sensitivity; cross-validation summary |
+| explore80 | `p4_shap_top_features.csv`, `p4_shap_a2b.csv`, `p4_shap_b2a.csv` | SHAP ranking and the two contrasts |
+
+- `results/phase4/figures/` (committed): `p4_budget_curves.png`, `shap_top_features.png`, `shap_a2b.png`, `shap_b2a.png` (all explore80).
+- `python -m src.phase4_report` rebuilds `rq3_results.csv`, `p4_budget_curves.png` and `shap_top_features.png` from the committed tables, without patient data or models.
+- Gitignored: `models/phase4/`, `data/processed/predictions/phase4/` and `results/phase4/dev/`.
+
 ## Related notes
-[[project-brief]] · [[evaluation]] · [[roadmap]]
+[[project-brief]] · [[evaluation]] · [[results-phase4]] · [[roadmap]]

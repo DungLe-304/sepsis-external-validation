@@ -52,6 +52,16 @@ Per direction (A→B, B→A), LightGBM primary and LR secondary: H1 is supported
 - Exploration uses the 80% splits only (fold-anchored, nested label-budget draws; spread across draws is never called a CI) — [[decisions/0019-target-label-budgets]].
 - **Gain** (`gain`, `gain_*`, `diff` columns of the Phase 4 tables) = arm − Phase 3 imported model on the same patients. **Sign convention:** for AUROC and utility a positive gain is better; for **Brier and log-loss a negative gain is better** (lower loss). Confirmed by Tony, 2026-12-17 — [[decisions/0021-phase4-primary-measures-h2-h3]].
 - Primary measure per fix: AUROC (pooled, no_missing, vitals_only), utility (threshold), Brier with log-loss alongside (recalibration). Test20 headline: pooled vs imported (AUROC) and threshold at n = 1,000 vs imported (utility), per direction. H2 and H3 rules: [[decisions/0021-phase4-primary-measures-h2-h3]].
+- **Status (2026-12-17): `test20` was scored once and is spent for Phase 4.** All 36 planned comparisons are in `p4_test20_comparisons.csv`. `src.phase4_eval` refuses a rerun without `--force --reason`. Results: [[results-phase4]].
+- **Two kinds of interval, never mixed:**
+  - test20 rows and the 80% arm comparisons: 95% patient-bootstrap CI (B = 1,000 and B = 200), not adjusted for multiplicity;
+  - 80% label budgets: spread across draws, which is not a CI.
+- **How to describe the arms:**
+  - `pooled` uses **all** target labels, so it is not a low-label fix. It is reported against the imported model and against the local model.
+  - `pooled_n` and `local_n` are exploratory and exist on the 80% only.
+  - `iculos` and `no_unit` are ablations, not fixes ([[decisions/0006-exclude-iculos-time-features]]).
+  - A threshold result is always shown with its change in patient sensitivity and false alarms.
+  - "H2 not supported" does not mean that missingness is irrelevant: the `no_missing` arm leaves it detectable.
 
 ## 6. Baselines to beat / compare
 - Clinical rule baseline (SIRS-like / qSOFA-like from available variables).
@@ -68,12 +78,15 @@ Per direction (A→B, B→A), LightGBM primary and LR secondary: H1 is supported
 - Row-level predictions are saved under `data/processed/predictions/` (gitignored) so every table can be recomputed without retraining.
 - Figures at 300 dpi in `results/figures/`, English labels, consistent hospital colours.
 
+- **Phase 4:** `results/phase4/tables/` and `results/phase4/figures/`; file list in [[data]] (Phase 4 artifacts contract). `rq3_results.csv` columns: tier, stage, comparison_id, model, arm, role (fix / ablation / reference), target_labels, budget, direction, metric, reference, estimate, value, low, high, interval (which says whether it is a CI or a spread), n_repeats, post_phase3.
+
 ## 8. Key figures planned
 1. Validation-matrix heatmap (AUROC / AUPRC / utility).
 2. Calibration curves: internal vs external, before vs after recalibration.
-3. SHAP top-15 features: model trained on A vs on B.
+3. SHAP ranking: union of each model's top 15 features, model trained on A vs on B — done, `results/phase4/figures/shap_top_features.png`.
 4. Dataset shift: missingness rates and standardized mean differences A vs B.
 5. Alert burden vs patient-level sensitivity curves for A and B.
+6. Label-budget curves (80% splits, spread across draws) — done, `results/phase4/figures/p4_budget_curves.png`.
 
 ## Related notes
-[[project-brief]] · [[data]] · [[roadmap]]
+[[project-brief]] · [[data]] · [[results-phase4]] · [[roadmap]]

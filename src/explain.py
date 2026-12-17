@@ -249,10 +249,10 @@ def plot_top_features(top: pd.DataFrame, k: int = 15) -> plt.Figure:
     ax.set_yticks(y, [f"{f} *" if f in meas else f for f in piv.index])
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Mean |SHAP| per patient (log-odds)")
-    ax.set_title(f"Top-{k} features by mean |SHAP|, each hospital's own model", pad=22)
+    ax.set_title(f"Union of each model's top {k} features by mean |SHAP| ({len(piv)} features)", pad=22)
     ax.legend(loc="lower right", fontsize=7)
     _caption(fig, "* measurement feature (time since / count of measurements, unit flags). "
-                  "Post-Phase 3 analysis on the 80% splits; SHAP describes the model, not causes.")
+                  "explore80: 80% splits only, post-Phase 3. SHAP describes the model, not causes.")
     return fig
 
 

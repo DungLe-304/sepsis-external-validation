@@ -47,7 +47,7 @@ Update checkboxes as work is done. One phase at a time.
 - **Done when:** the 2×2 matrix table with CIs exists for every model.
 
 ## Phase 4 — Explanation & mitigation (Week 4)
-Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023. All Phase 4 analyses are post-Phase 3. Ticked items are done on the 80% splits (Task 11, [[devlog/2026-12-17]]); their test20 rows come with the one-time test20 run.
+Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023. All Phase 4 analyses are post-Phase 3. Results: [[results-phase4]].
 - [x] SHAP (out-of-fold on own hospital) for models trained on A and on B: A→B missed vs detected, B→A over-alerts, top-15 rankings — [[decisions/0023-shap-explanation-design]]
 - [x] Fix / ablation: no missingness signal (measurement group + unit flags dropped, donor imputation) — [[decisions/0022-missingness-and-ablation-arms]]
 - [x] Ablation: no unit flags — [[decisions/0022-missingness-and-ablation-arms]]
@@ -57,10 +57,11 @@ Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023.
 - [x] Fix: vital signs only — [[decisions/0018-phase4-fix-arms]]
 - [x] Fixes with target labels (new threshold; intercept / intercept + slope recalibration) at budgets 250 / 1,000 / 4,000 / all — [[decisions/0019-target-label-budgets]]
 - [x] Pooled A+B training (plus pooled_n / local_n budget curves)
-- [ ] H2 verdict (80%) and H3 verdict (test20) *(H2 done on the 80%, 2026-12-17: not supported; H3 waits for test20)* — [[decisions/0021-phase4-primary-measures-h2-h3]]
-- [ ] Test20 scored once, after dev run, code review and freeze — [[decisions/0020-phase4-evaluation-protocol]]
+- [x] H2 verdict (80%): not supported in either direction. H3 verdict (test20): A→B not supported ((i) False, (ii) True), B→A supported ((i) True, (ii) True) — [[decisions/0021-phase4-primary-measures-h2-h3]]
+- [x] Test20 scored once, after dev run, code review and freeze (2026-12-17) — [[decisions/0020-phase4-evaluation-protocol]]
 - [ ] *(Optional)* GRU/LSTM with PyTorch on the M4 GPU (`mps`)
-- **Done when:** a results table answers RQ2 and RQ3.
+- [x] RQ3 results table, label-budget figure and H2/H3 summaries — [[results-phase4]]
+- **Done when:** a results table answers RQ2 and RQ3. ✅ 2026-12-17 (the optional GRU/LSTM was not done)
 
 ## Phase 5 — Write-up & polish (Week 5)
 - [ ] `notebooks/02_results_figures.ipynb` produces all final figures
