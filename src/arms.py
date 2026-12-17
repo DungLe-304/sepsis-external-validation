@@ -96,11 +96,12 @@ def _blocks(feats: list[str]) -> dict[str, list[str]]:
             continue
         cols = [f"{var}__last"]
         if var in config.VITALS:
-            for w in WINDOWS:
-                win = _rolling(var, w)
-                if not set(win) <= present:
-                    raise ValueError(f"{var}: incomplete rolling window columns")
-                cols += win
+            roll = [c for w in WINDOWS for c in _rolling(var, w)]
+            n_present = len(set(roll) & present)
+            if n_present == len(roll):
+                cols += roll
+            elif n_present:
+                raise ValueError(f"{var}: incomplete rolling window columns")
         blocks[var] = cols
     for c in feats:
         if variable_of(c) is None and c not in SCORE_SOURCES and c != config.TIME_COL:
@@ -197,7 +198,7 @@ class DonorImputer:
             last = X[:, idx[0]]
             never = np.isnan(last)
             out[np.ix_(never, idx)] = D[never]                                     # rule (a)
-            if name in config.VITALS:
+            if name in config.VITALS and len(idx) == 1 + 5 * len(WINDOWS):
                 self._windows(X, out, D, idx, never, name)
         self._scores(out, pos)
         return out
