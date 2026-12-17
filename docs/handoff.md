@@ -16,7 +16,7 @@ Claude Code, 2026-12-17 (session 8). Phase 5 Tasks 1–4 of [[superpowers/plans/
 
 ## Done
 - **Scope:** independent project, README summary instead of a report ([[decisions/0024-phase5-scope]]).
-- **README:** final, with Tony's wording. Every number was checked against the committed CSVs. There is no section on AI-agent use, by Tony's decision.
+- **README:** final, with Tony's wording. Every number was checked against the committed CSVs. AI use is stated in one line under Approach ("Built with Claude Code as a coding assistant."), by Tony's decision; there is no separate section.
 - **`src/summary.py`** builds the README figure and `results/summary/summary_results.csv` from committed tables.
 - **Fresh-clone check passed:** 291 tests passed and 4 were skipped (they need patient data); rebuilt tables and figures are byte-identical. Tested on this Mac only.
 - **Pre-publication check:** no patient-level data, secrets, credentials or local paths in the full git history. Details in [[devlog/2026-12-17]], session 8.

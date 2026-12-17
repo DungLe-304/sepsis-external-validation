@@ -50,6 +50,7 @@ The [PhysioNet/Computing in Cardiology Challenge 2019](https://physionet.org/con
 - **Split by patient.** Each hospital's test set (20% of its patients) was kept out of all training and tuning.
 - **Compare on the same patients.** The imported, pooled and local models are scored on the same test patients. The main model is LightGBM, a gradient-boosted tree model; logistic regression and simple clinical rules serve as comparisons.
 - **Decide the rules first.** Metrics and hypothesis tests were written down before each scoring run ([`docs/decisions`](docs/decisions)). Confidence intervals come from resampling patients 1,000 times.
+- **Tools.** Built with Claude Code as a coding assistant.
 
 ## Limitations
 - There are only two hospitals, so the results may not carry over to a third.
