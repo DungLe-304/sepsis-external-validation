@@ -1,0 +1,376 @@
+{
+  "post_phase3": true,
+  "cohort": "all",
+  "n_boot": 1000,
+  "multiplicity": "none (unadjusted 95% CIs)",
+  "also_secondary": [
+    "all other metrics per arm",
+    "pooled vs local",
+    "internal test20 AUROC of no_missing, vitals_only, pooled",
+    "recalibrated intercept and slope",
+    "no_missing 5-seed range"
+  ],
+  "h3": "decision 0021: verdict_i (recal_int_slope n=1000), verdict_ii (pooled), combined",
+  "comparisons": [
+    {
+      "comparison_id": "A->B:H-1",
+      "tier": "headline",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "pooled",
+      "budget": "all",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:H-2",
+      "tier": "headline",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "threshold",
+      "budget": "1000",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-1",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "no_missing",
+      "budget": "none",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-2",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "vitals_only",
+      "budget": "none",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-3",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "threshold",
+      "budget": "all",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-4",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int",
+      "budget": "all",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-4L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int",
+      "budget": "all",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-5",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-5L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int",
+      "budget": "1000",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-6",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int_slope",
+      "budget": "all",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-6L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int_slope",
+      "budget": "all",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-7",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int_slope",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:S-7L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "A->B",
+      "arm": "recal_int_slope",
+      "budget": "1000",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:LR-threshold-1000",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "A->B",
+      "arm": "threshold",
+      "budget": "1000",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:LR-threshold-all",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "A->B",
+      "arm": "threshold",
+      "budget": "all",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:LR-recal_int-1000",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "A->B",
+      "arm": "recal_int",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:LR-recal_int_slope-1000",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "A->B",
+      "arm": "recal_int_slope",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "A->B:LR-pooled-all",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "A->B",
+      "arm": "pooled",
+      "budget": "all",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:H-1",
+      "tier": "headline",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "pooled",
+      "budget": "all",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:H-2",
+      "tier": "headline",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "threshold",
+      "budget": "1000",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-1",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "no_missing",
+      "budget": "none",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-2",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "vitals_only",
+      "budget": "none",
+      "metric": "auroc",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-3",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "threshold",
+      "budget": "all",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-4",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int",
+      "budget": "all",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-4L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int",
+      "budget": "all",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-5",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-5L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int",
+      "budget": "1000",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-6",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int_slope",
+      "budget": "all",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-6L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int_slope",
+      "budget": "all",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-7",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int_slope",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:S-7L",
+      "tier": "secondary",
+      "model": "lgbm",
+      "direction": "B->A",
+      "arm": "recal_int_slope",
+      "budget": "1000",
+      "metric": "logloss",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:LR-threshold-1000",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "B->A",
+      "arm": "threshold",
+      "budget": "1000",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:LR-threshold-all",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "B->A",
+      "arm": "threshold",
+      "budget": "all",
+      "metric": "utility",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:LR-recal_int-1000",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "B->A",
+      "arm": "recal_int",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:LR-recal_int_slope-1000",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "B->A",
+      "arm": "recal_int_slope",
+      "budget": "1000",
+      "metric": "brier",
+      "reference": "imported"
+    },
+    {
+      "comparison_id": "B->A:LR-pooled-all",
+      "tier": "secondary",
+      "model": "logreg",
+      "direction": "B->A",
+      "arm": "pooled",
+      "budget": "all",
+      "metric": "auroc",
+      "reference": "imported"
+    }
+  ]
+}

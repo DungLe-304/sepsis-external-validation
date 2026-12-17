@@ -2,7 +2,7 @@
 title: Roadmap
 type: plan
 tags: [plan, phases]
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Roadmap (≈ 5 weeks, winter break 2026–27)
@@ -47,17 +47,17 @@ Update checkboxes as work is done. One phase at a time.
 - **Done when:** the 2×2 matrix table with CIs exists for every model.
 
 ## Phase 4 — Explanation & mitigation (Week 4)
-Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023. All Phase 4 analyses are post-Phase 3.
-- [ ] SHAP (out-of-fold on own hospital) for models trained on A and on B: A→B missed vs detected, B→A over-alerts, top-15 rankings — [[decisions/0023-shap-explanation-design]]
-- [ ] Fix / ablation: no missingness signal (measurement group + unit flags dropped, donor imputation) — [[decisions/0022-missingness-and-ablation-arms]]
-- [ ] Ablation: no unit flags — [[decisions/0022-missingness-and-ablation-arms]]
-- [ ] Ablation: default features + ICULOS — [[decisions/0006-exclude-iculos-time-features]]
-- [ ] Sensitivity: A→B with uncorrected Calcium (unit mix) — [[decisions/0008-calcium-unit-mix]]
+Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023. All Phase 4 analyses are post-Phase 3. Ticked items are done on the 80% splits (Task 11, [[devlog/2026-12-17]]); their test20 rows come with the one-time test20 run.
+- [x] SHAP (out-of-fold on own hospital) for models trained on A and on B: A→B missed vs detected, B→A over-alerts, top-15 rankings — [[decisions/0023-shap-explanation-design]]
+- [x] Fix / ablation: no missingness signal (measurement group + unit flags dropped, donor imputation) — [[decisions/0022-missingness-and-ablation-arms]]
+- [x] Ablation: no unit flags — [[decisions/0022-missingness-and-ablation-arms]]
+- [x] Ablation: default features + ICULOS — [[decisions/0006-exclude-iculos-time-features]]
+- [x] Sensitivity: A→B with uncorrected Calcium (unit mix) — [[decisions/0008-calcium-unit-mix]]
 - [ ] ~~Sensitivity: excluding positive-at-entry patients~~ moved to Phase 3 (evaluation-only, S1/S2) — [[decisions/0016-early-septic-sensitivity-cohorts]]
-- [ ] Fix: vital signs only — [[decisions/0018-phase4-fix-arms]]
-- [ ] Fixes with target labels (new threshold; intercept / intercept + slope recalibration) at budgets 250 / 1,000 / 4,000 / all — [[decisions/0019-target-label-budgets]]
-- [ ] Pooled A+B training (plus pooled_n / local_n budget curves)
-- [ ] H2 verdict (80%) and H3 verdict (test20) — [[decisions/0021-phase4-primary-measures-h2-h3]]
+- [x] Fix: vital signs only — [[decisions/0018-phase4-fix-arms]]
+- [x] Fixes with target labels (new threshold; intercept / intercept + slope recalibration) at budgets 250 / 1,000 / 4,000 / all — [[decisions/0019-target-label-budgets]]
+- [x] Pooled A+B training (plus pooled_n / local_n budget curves)
+- [ ] H2 verdict (80%) and H3 verdict (test20) *(H2 done on the 80%, 2026-12-17: not supported; H3 waits for test20)* — [[decisions/0021-phase4-primary-measures-h2-h3]]
 - [ ] Test20 scored once, after dev run, code review and freeze — [[decisions/0020-phase4-evaluation-protocol]]
 - [ ] *(Optional)* GRU/LSTM with PyTorch on the M4 GPU (`mps`)
 - **Done when:** a results table answers RQ2 and RQ3.

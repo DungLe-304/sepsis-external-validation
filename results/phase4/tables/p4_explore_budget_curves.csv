@@ -1,0 +1,745 @@
+model,direction,arm,budget,variant,metric,primary,n_repeats,n_nan,n_fitted,n_fallback,n_slope_fallback,mean,median,spread_p2_5,spread_p97_5,spread_min,spread_max,points,stage,post_phase3
+lgbm,A->B,threshold,250,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,utility,True,50,0,50,0,0,-0.022774606836319773,-0.007993293581574051,-0.1338778956639448,0.023306534515196785,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.043362156968714344,0.04656818591244821,-0.2935792349726776,0.28592896174863386,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,median_lead_h,False,50,0,50,0,0,0.35,0.0,-2.0,3.0,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,11.311041365914068,8.461404869925268,-24.12070913593711,61.641373498906084,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,7.742048427587168,6.081283814075,-17.064965197215777,40.48143851508121,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,alert_precision,False,50,0,50,0,0,-0.006016508355812902,-0.006367953211293048,-0.03376300253816146,0.014211735745234644,,,,explore80,True
+lgbm,A->B,threshold,250,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,auroc,False,50,0,50,0,0,4.2820503809437583e-10,0.0,-2.464894177656163e-09,2.4530817377410585e-09,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,auprc,False,50,0,50,0,0,3.8329911147827466e-10,0.0,-3.3549854283609903e-09,1.4693793874004358e-08,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,brier,True,50,0,50,0,0,7.430737798265138e-05,4.0159774127748564e-05,-4.66280250553943e-05,0.00034580492692654654,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,cal_intercept,False,50,0,50,0,0,-0.11248392095705975,-0.14614902998781276,-0.47643386531498766,0.5276935185722816,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,cal_slope,False,50,0,50,0,0,-5.183231177596781e-11,-6.300515664747763e-13,-9.477294726778495e-10,8.040521609631309e-10,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.13265464198494165,0.11614758697505959,-0.11980798494258357,0.5373484017969592,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,5.183231177596781e-11,6.300515664747763e-13,-8.040521609631312e-10,9.477294726778493e-10,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,utility,False,50,0,50,0,0,-0.005211737443508791,0.0012531568534982912,-0.04620591075978132,0.024083005217526272,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.043595148021377546,0.06284153005464477,-0.1791163754278508,0.15846994535519132,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,median_lead_h,False,50,0,50,0,0,0.33,0.0,-1.5,2.0,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,8.410345973727543,7.859589600392329,-18.78086540229962,32.014307331232494,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,5.751896970843154,5.933046072257207,-13.39078554855817,21.073085846867745,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,alert_precision,False,50,0,50,0,0,-0.004886966721382036,-0.004586431811390044,-0.02070535254799749,0.014433333064187592,,,,explore80,True
+lgbm,A->B,recal_int,250,fallback_included,logloss,False,50,0,50,0,0,0.0004064878366929728,0.00019885107362314913,-0.00013720863591721067,0.0021810572301734364,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,auroc,False,50,0,50,0,0,2.2207987226963154e-10,0.0,-6.664199972417073e-09,4.808073050810435e-09,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,auprc,False,50,0,50,0,0,-1.1738236766201116e-08,0.0,-1.531319407440529e-08,8.101031234719613e-09,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,brier,True,50,0,50,0,0,0.00021610727721887245,3.335112699926184e-05,-0.00013355258681676925,0.0022669973515297114,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,cal_intercept,False,50,0,50,0,0,-0.15612820970822544,-0.1548974918873568,-0.48030427021876226,0.34381553512421126,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,cal_slope,False,50,0,50,0,0,0.10054344399415002,0.03794616500418174,-0.305109213465903,0.7257813617313625,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.12851867773070016,0.11321248212079842,-0.10779552703228701,0.4893663362148365,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0917793408324129,0.04754147411153137,-0.10675312734635581,0.46785996996524987,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,utility,False,50,0,50,0,0,-0.007695223124987311,0.00025950292144122367,-0.05423226121256565,0.02463719766472064,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.0375698072419384,0.05204767909685948,-0.2090141415961088,0.17909836065573767,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,median_lead_h,False,50,0,50,0,0,0.43,0.0,-1.0,2.3874999999999993,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,8.157327146238849,7.877563970025385,-20.902331595707842,31.26555696459916,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,5.577622542284685,5.452436194895592,-14.860788863109047,21.302618495193897,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,alert_precision,False,50,0,50,0,0,-0.004839935462220146,-0.004273362956025845,-0.021789786173276284,0.013861384191397862,,,,explore80,True
+lgbm,A->B,recal_int_slope,250,fallback_included,logloss,False,50,0,50,0,0,0.0009141982374963539,0.0005787951181782658,-0.00015259266926387105,0.0059958592196238895,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,utility,True,50,0,50,0,0,0.0011133617659107365,0.001076000306607372,-0.02867858742887869,0.02374309017204263,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.07441181769050621,0.0710382513661203,-0.051502732240437214,0.18535399027202304,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,median_lead_h,False,50,0,50,0,0,0.69,0.0,-1.0,2.7749999999999986,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,12.880411872430672,13.380281081599016,-6.164819788667836,36.119689771279795,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,9.087034746553273,9.512761020881669,-4.171362280411005,25.18880886595134,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,alert_precision,False,50,0,50,0,0,-0.008195525743355829,-0.008212796234996295,-0.020037322615641843,0.0027352389982976187,,,,explore80,True
+lgbm,A->B,threshold,1000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,auroc,False,50,0,50,0,0,4.455920965540372e-11,0.0,-2.4622363287152284e-09,2.4530817377410585e-09,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,auprc,False,50,0,50,0,0,-6.330300922341436e-11,0.0,-4.604546369191276e-09,1.4063903383369744e-08,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,brier,True,50,0,50,0,0,2.9814912420605964e-05,1.904970550970983e-05,-3.688125534627453e-05,0.00016390791095489632,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,cal_intercept,False,50,0,50,0,0,-0.05422328685330722,-0.06807664210948514,-0.32230480425802777,0.21969199314292748,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,cal_slope,False,50,0,50,0,0,5.900184563145672e-11,8.929573747096242e-11,-7.553496272905135e-10,9.564685127250172e-10,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.053162134775238276,0.041329971225723544,-0.08599196050661904,0.24356690807326384,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-5.900184563145672e-11,-8.929573747096242e-11,-9.564685127250172e-10,7.553496272905135e-10,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,utility,False,50,0,50,0,0,-0.002363725920041962,-0.000604729459443773,-0.03075610082900819,0.018284528899807792,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.01992613943433617,0.021857923497267673,-0.08497267759562849,0.12445355191256821,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,median_lead_h,False,50,0,50,0,0,0.24,0.0,-1.0,2.0,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,3.4803380426265567,2.8104145360357577,-10.140326924660505,18.02499316467504,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,2.6924489962226414,2.419622141199868,-6.290188929400067,14.368578057673185,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,alert_precision,False,50,0,50,0,0,-0.002579250772722471,-0.002966481114498036,-0.011007247431268399,0.006480065883246632,,,,explore80,True
+lgbm,A->B,recal_int,1000,fallback_included,logloss,False,50,0,50,0,0,0.0001250687617430238,4.408041912296046e-05,-7.604967929360912e-05,0.0005928385415903014,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,auroc,False,50,0,50,0,0,3.626882016938282e-10,0.0,-4.9024024117994004e-09,6.518331407967534e-09,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,auprc,False,50,0,50,0,0,-1.582853764725556e-10,0.0,-7.887888820064249e-09,1.4005110058300221e-08,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,brier,True,50,0,50,0,0,-8.030062493984344e-06,-4.184624749151329e-05,-0.0001269831287575407,0.0005545978870952901,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,cal_intercept,False,50,0,50,0,0,-0.07492421331806598,-0.07148745979538854,-0.37515669825549525,0.17282079748380805,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.15578691524970167,0.14630742436262512,-0.11671273572563763,0.39835445633059585,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.03839572425248199,0.02012959012554031,-0.08719952642798798,0.24659867367894223,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.019590939519318843,-0.017232485333403713,-0.1104158823929505,0.2091029491938945,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,utility,False,50,0,50,0,0,-0.004149212413174453,-0.0004960870272471135,-0.04354183321849208,0.018971829291802203,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.01314057527172283,0.01366120218579231,-0.11106557377049181,0.1304764907223924,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,median_lead_h,False,50,0,50,0,0,0.19,0.0,-1.0,2.0,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,2.595441859678184,1.3895813564501331,-12.505399115837777,19.569454943146173,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,2.0600974860152967,1.4584023864766316,-8.758700696055683,15.622306927411335,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,alert_precision,False,50,0,50,0,0,-0.001938832850829587,-0.0015318677879693834,-0.011773202067030298,0.007166985606072288,,,,explore80,True
+lgbm,A->B,recal_int_slope,1000,fallback_included,logloss,False,50,0,50,0,0,0.00015083834004052027,4.079937033672071e-05,-0.0002172782614006094,0.0011464249449093995,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,utility,True,50,0,50,0,0,0.005451605356606154,0.004956984842277717,-0.00628750885045089,0.024926198188412865,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.07579895514321744,0.07377049180327871,0.0103825136612022,0.1572404371584699,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,median_lead_h,False,50,0,50,0,0,0.68,1.0,-1.0,2.0,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,11.895114523861974,11.215780075033994,2.2153572399476094,23.386562559224043,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,8.525169390243446,8.286377195889957,1.5213788531653978,15.660424262512425,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,alert_precision,False,50,0,50,0,0,-0.007918527670988568,-0.007276736867434068,-0.013658920296820429,-0.0014590330399628986,,,,explore80,True
+lgbm,A->B,threshold,4000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,auroc,False,50,0,50,0,0,1.9038707499419161e-10,0.0,-2.403468854494939e-09,2.4420465649654943e-09,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,auprc,False,50,0,50,0,0,-2.544594157605218e-10,0.0,-3.768463900308272e-09,0.0,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,brier,True,50,0,50,0,0,2.2473192242439578e-05,1.7445568291944366e-05,-6.026499207059926e-06,7.909882048637327e-05,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,cal_intercept,False,50,0,50,0,0,-0.06889947275120123,-0.06545470976951573,-0.19394838955358518,0.03769556847079548,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,cal_slope,False,50,0,50,0,0,4.1044216914087883e-11,6.857209244870432e-11,-5.964097354871356e-10,6.551741038585134e-10,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.015630258802695435,-0.020198939925648727,-0.10736926974673115,0.06911419139773721,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-4.1044216914087883e-11,-6.857209244870432e-11,-6.551741038585135e-10,5.964097354871356e-10,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,utility,False,50,0,50,0,0,0.0035513255068613764,0.003646304675716472,-0.008011507358577353,0.02072953236223991,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.026022938809824047,0.02185792349726773,-0.005487749954963056,0.07827868852459015,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,median_lead_h,False,50,0,50,0,0,0.22,0.0,-0.8875,1.7749999999999986,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,3.6773058835000554,2.92066688042166,-1.3368438326502372,11.688650629800291,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,2.672065057451117,2.4026485216422167,-1.2819025522041758,8.166224726549553,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,alert_precision,False,50,0,50,0,0,-0.0026064085785772826,-0.0021829952935272894,-0.007745863374439064,0.0019188824152993817,,,,explore80,True
+lgbm,A->B,recal_int,4000,fallback_included,logloss,False,50,0,50,0,0,-1.1742018357298045e-05,-9.277751732428285e-06,-0.00013675622572290118,0.00010236711325100061,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,auroc,False,50,0,50,0,0,2.357429917942966e-10,0.0,-2.4622364147575126e-09,2.4622362065906955e-09,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,auprc,False,50,0,50,0,0,-7.725909846600931e-10,0.0,-7.475363481002084e-09,6.938893903907228e-18,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,brier,True,50,0,50,0,0,-5.7034842204599676e-05,-5.093235858360905e-05,-0.00013167078741551042,9.60419862291949e-07,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,cal_intercept,False,50,0,50,0,0,-0.07204228801396101,-0.06711293427497445,-0.20566135329849825,0.04042775703290722,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.11700611161466691,0.11291300832751183,0.045789615657528086,0.19552047002626155,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.021338820138096334,-0.02787111863279409,-0.10439485565817197,0.05907791961033086,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.06557821269965648,-0.07477259845449064,-0.11453610713937663,0.031865104891412546,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,utility,False,50,0,50,0,0,0.0028343652082832727,0.0032127514999319012,-0.009268358117430613,0.0174028744884303,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.022302888368462136,0.021857923497267673,-0.018262475229688283,0.0770491803278688,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,median_lead_h,False,50,0,50,0,0,0.23,0.0,-0.5,1.3874999999999993,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,3.133990013129099,2.1923511855850784,-2.161469870353556,11.624225040344665,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,2.304182418471164,1.8395757374875714,-1.8394768940220139,8.122306927411335,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,alert_precision,False,50,0,50,0,0,-0.002185269526077071,-0.0016469572460836301,-0.007567092188811786,0.0027933413773013403,,,,explore80,True
+lgbm,A->B,recal_int_slope,4000,fallback_included,logloss,False,50,0,50,0,0,-0.00012824402401890534,-0.0001245970308586114,-0.00026087866835444,4.762122370372231e-05,,,,explore80,True
+lgbm,A->B,threshold,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,brier,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,cal_slope,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,utility,True,5,0,5,0,0,0.008196252813976507,0.006896420411271864,,,-0.0020216924727885777,0.023771747774308072,"[-0.002022, 0.008115, 0.004219, 0.023772, 0.006896]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,0.06123821533657601,0.0710382513661203,,,0.03296703296703296,0.08743169398907102,"[0.032967, 0.038251, 0.087432, 0.071038, 0.076503]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,median_lead_h,False,5,0,5,0,0,0.7,1.0,,,-0.5,2.0,"[2.0, 1.0, 1.0, -0.5, 0.0]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,9.034033483089955,8.936559325803827,,,8.331839295900899,10.144333950425136,"[8.331839, 8.936559, 8.762082, 8.995352, 10.144334]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,6.463013983275246,7.258866423599603,,,5.004971826317533,7.32515744116672,"[5.434062, 7.292012, 7.325157, 5.004972, 7.258866]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,alert_precision,False,5,0,5,0,0,-0.006093559482011485,-0.006641773166949506,,,-0.007992824356051045,-0.0031989784530150125,"[-0.006642, -0.007993, -0.00584, -0.003199, -0.006794]",explore80,True
+lgbm,A->B,threshold,all,fallback_included,logloss,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,auroc,False,5,0,5,0,0,-4.4408920985006264e-17,0.0,,,-1.1102230246251565e-16,0.0,"[0.0, 0.0, 0.0, -0.0, -0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,brier,True,5,0,5,0,0,2.3365105833356158e-05,3.0596936100135697e-05,,,1.0593706358958885e-05,3.194714905025743e-05,"[1.2e-05, 3.1e-05, 3.1e-05, 1.1e-05, 3.2e-05]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,cal_intercept,False,5,0,5,0,0,-0.07811396055366182,-0.08032490999344,,,-0.08810783409246381,-0.06006230819785338,"[-0.074762, -0.080325, -0.088108, -0.060062, -0.087313]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,cal_slope,False,5,0,5,0,0,5.416238568756171e-11,2.702573720370083e-10,,,-7.185912975771203e-10,6.678233521739685e-10,"[-0.0, 0.0, 0.0, 0.0, -0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.03587976594550248,-0.05735077984770299,,,-0.07476187950524611,0.009369937907699931,"[-0.074762, -0.057351, 0.00937, -0.060062, 0.003406]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-5.416238568756171e-11,-2.702573720370083e-10,,,-6.678233521739685e-10,7.185912975771203e-10,"[0.0, -0.0, -0.0, -0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,utility,False,5,0,5,0,0,0.0025706340453762132,0.0033777608530083936,,,-0.008667407634523977,0.01101693271524723,"[-0.008667, 0.004698, 0.002428, 0.011017, 0.003378]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,0.02624752296883446,0.02732240437158473,,,0.016483516483516536,0.032786885245901676,"[0.016484, 0.027322, 0.032787, 0.032787, 0.021858]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,median_lead_h,False,5,0,5,0,0,0.2,0.0,,,0.0,1.0,"[0.0, 0.0, 1.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,3.646167951563463,3.5897518374961805,,,3.301781874799204,4.068128106918749,"[4.068128, 3.301782, 3.589752, 3.398244, 3.872934]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,2.936500980856657,2.8827037773359834,,,2.0881670533642698,3.4802784222737806,"[2.882704, 2.817368, 3.480278, 2.088167, 3.413987]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,alert_precision,False,5,0,5,0,0,-0.0032565925643781592,-0.0036173287317066427,,,-0.004803007894626447,-0.001155520539617677,"[-0.004803, -0.003651, -0.003056, -0.001156, -0.003617]",explore80,True
+lgbm,A->B,recal_int,all,fallback_included,logloss,False,5,0,5,0,0,-3.3521733743840934e-05,-2.9534082819512864e-05,,,-9.429596027350773e-05,5.794084586702164e-06,"[-5.2e-05, -3e-05, 6e-06, -9.4e-05, 2e-06]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,auroc,False,5,0,5,0,0,4.779708406843497e-10,0.0,,,-2.4015134325594545e-09,2.4530817377410585e-09,"[0.0, 0.0, 0.0, -0.0, -0.0]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,auprc,False,5,0,5,0,0,-1.09592619146337e-09,0.0,,,-4.604546369191276e-09,0.0,"[-0.0, 0.0, 0.0, 0.0, -0.0]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,brier,True,5,0,5,0,0,-5.982325490630699e-05,-5.465001283702642e-05,,,-0.00010122548449398305,-3.554047739369112e-05,"[-3.6e-05, -0.000101, -5.5e-05, -4.3e-05, -6.5e-05]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,cal_intercept,False,5,0,5,0,0,-0.07841443322976926,-0.07858463928366596,,,-0.08226519600464052,-0.0739819429125293,"[-0.082265, -0.076381, -0.080859, -0.073982, -0.078585]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,cal_slope,False,5,0,5,0,0,0.10946516324529762,0.10573490212159287,,,0.10048295874215307,0.1205554105375104,"[0.120555, 0.115272, 0.100483, 0.105735, 0.105281]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.04414847375502319,-0.06129463967505622,,,-0.08226519600464052,0.002121441597159865,"[-0.082265, -0.061295, 0.002121, -0.073982, -0.005322]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-0.08534366839366189,-0.10048295874215307,,,-0.10573490212159287,-0.039783774699412744,"[-0.039784, -0.075436, -0.100483, -0.105735, -0.105281]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,utility,False,5,0,5,0,0,0.0022121527688176434,0.003700980392156883,,,-0.00817875210792579,0.009523440076032397,"[-0.008179, 0.003982, 0.003701, 0.009523, 0.002034]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,0.0218759382693809,0.021857923497267673,,,0.016393442622950838,0.02732240437158473,"[0.016484, 0.027322, 0.021858, 0.027322, 0.016393]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,median_lead_h,False,5,0,5,0,0,0.1,0.0,,,0.0,0.5,"[0.0, 0.0, 0.5, 0.0, 0.0]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,3.1071725859279793,3.0879585698891887,,,2.6586263763722044,3.461820552522205,"[3.461821, 2.965672, 3.087959, 2.658626, 3.361785]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,2.4923775214144364,2.4850894632206746,,,1.5909844216108695,3.0493868080875046,"[2.485089, 2.386477, 2.94995, 1.590984, 3.049387]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,alert_precision,False,5,0,5,0,0,-0.0028128707967157813,-0.0031927452448352878,,,-0.004264847003434706,-0.0008693547818242817,"[-0.004265, -0.003193, -0.002477, -0.000869, -0.00326]",explore80,True
+lgbm,A->B,recal_int_slope,all,fallback_included,logloss,False,5,0,5,0,0,-0.00016473800546656093,-0.00015986672456297368,,,-0.0002444429055020597,-0.00010607737077522605,"[-0.000106, -0.000134, -0.000179, -0.000244, -0.00016]",explore80,True
+lgbm,A->B,pooled_n,250,fallback_included,auroc,True,10,0,10,0,0,0.011236720629647746,0.010906289001344438,,,-0.005870966176038106,0.024323618434227035,"[0.021072, 0.024324, 0.016322, 0.008741, -0.005871, 0.013071, 0.005734, 0.013829, 0.007365, 0.007781]",explore80,True
+lgbm,A->B,local_n,250,fallback_included,auroc,True,10,0,7,3,0,-0.0664293210732613,-0.07276570356728523,,,-0.14111762545650386,0.0,"[-0.044581, -0.083699, -0.09984, 0.0, 0.0, 0.0, -0.061832, -0.121298, -0.141118, -0.111926]",explore80,True
+lgbm,A->B,local_n,250,fitted_only,auroc,True,7,0,7,3,0,-0.09489903010465901,-0.09983963322151168,,,-0.14111762545650386,-0.04458081630108324,"[-0.044581, -0.083699, -0.09984, -0.061832, -0.121298, -0.141118, -0.111926]",explore80,True
+lgbm,A->B,pooled_n,1000,fallback_included,auroc,True,10,0,10,0,0,0.032701792248664804,0.0322791324898295,,,0.02532619997383312,0.043558097395971385,"[0.040248, 0.035702, 0.036167, 0.027644, 0.028856, 0.025626, 0.027833, 0.043558, 0.036057, 0.025326]",explore80,True
+lgbm,A->B,local_n,1000,fallback_included,auroc,True,10,0,10,0,0,2.7652472163575137e-05,0.00019880964272306345,,,-0.020642945409813707,0.01370656375390189,"[0.013707, 0.006909, 0.010919, -0.008729, -0.003889, -0.020643, 0.004286, 0.012849, -0.004158, -0.010975]",explore80,True
+lgbm,A->B,local_n,1000,fitted_only,auroc,True,10,0,10,0,0,2.7652472163575137e-05,0.00019880964272306345,,,-0.020642945409813707,0.01370656375390189,"[0.013707, 0.006909, 0.010919, -0.008729, -0.003889, -0.020643, 0.004286, 0.012849, -0.004158, -0.010975]",explore80,True
+lgbm,A->B,pooled_n,4000,fallback_included,auroc,True,10,0,10,0,0,0.05744025402501561,0.057083121483134436,,,0.049771952208199854,0.06982748433027375,"[0.060029, 0.06093, 0.049772, 0.049969, 0.054138, 0.062169, 0.065591, 0.069827, 0.051645, 0.050333]",explore80,True
+lgbm,A->B,local_n,4000,fallback_included,auroc,True,10,0,10,0,0,0.05560670548987714,0.05644788824170277,,,0.04106656398786457,0.07070717545262051,"[0.055766, 0.057505, 0.041067, 0.05713, 0.05464, 0.061091, 0.06508, 0.070707, 0.042806, 0.050276]",explore80,True
+lgbm,A->B,local_n,4000,fitted_only,auroc,True,10,0,10,0,0,0.05560670548987714,0.05644788824170277,,,0.04106656398786457,0.07070717545262051,"[0.055766, 0.057505, 0.041067, 0.05713, 0.05464, 0.061091, 0.06508, 0.070707, 0.042806, 0.050276]",explore80,True
+lgbm,A->B,pooled_n,all,fallback_included,auroc,True,5,0,5,0,0,0.077480912125324,0.07633018777746114,,,0.06894514761266735,0.09079784934243906,"[0.077784, 0.068945, 0.07633, 0.090798, 0.073547]",explore80,True
+lgbm,A->B,local_n,all,fallback_included,auroc,True,5,0,5,0,0,0.07897523083818865,0.07499965730449376,,,0.07356007178350998,0.09044145523561042,"[0.08215, 0.075, 0.07356, 0.090441, 0.073725]",explore80,True
+lgbm,A->B,local_n,all,fitted_only,auroc,True,5,0,5,0,0,0.07897523083818865,0.07499965730449376,,,0.07356007178350998,0.09044145523561042,"[0.08215, 0.075, 0.07356, 0.090441, 0.073725]",explore80,True
+lgbm,B->A,threshold,250,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,utility,True,50,0,50,0,0,-0.019623212666568423,-0.009000932813453266,-0.12824580737653551,0.014618370370370375,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.06555980604761093,-0.027972027972028024,-0.3173951048951049,0.050732499208108954,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,median_lead_h,False,50,0,50,0,0,-1.03,0.0,-4.8875,0.0,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-12.444615909908372,-3.115146673588754,-55.90371972685892,7.9693910286863385,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-9.698319883498355,-4.785303432092633,-43.81551656042161,10.80384226491405,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,alert_precision,False,50,0,50,0,0,0.005194867871840468,0.0032889879981171377,-0.006869314552547275,0.027239758734484754,,,,explore80,True
+lgbm,B->A,threshold,250,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,auroc,False,50,0,50,0,0,-2.898128359518637e-10,0.0,-2.9441622473314055e-09,1.5119425711418444e-09,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,auprc,False,50,0,50,0,0,-7.104667032464818e-10,0.0,-5.201264961438023e-09,1.0755285551056184e-17,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,brier,True,50,0,50,0,0,-0.00021991437095812368,-0.0002537760118241465,-0.00039256524194730745,0.0001573066967192252,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.2810109794903217,0.2953495168545986,-0.08887794657552654,0.6904489348704345,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,cal_slope,False,50,0,50,0,0,3.700790340843696e-11,2.5665636282923288e-11,-6.688850417990721e-10,6.468284324823158e-10,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.08202543189765227,-0.13084035411583067,-0.21875616020166386,0.19963416317722005,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,-3.700790340843696e-11,-2.5665636282923288e-11,-6.468284324823159e-10,6.688850417990721e-10,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,utility,False,50,0,50,0,0,0.0031129188628003647,0.005055413691142416,-0.016486962412985334,0.01797917037037036,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.04652079627689384,-0.04013669257571695,-0.153725542749933,0.011585365853658538,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,median_lead_h,False,50,0,50,0,0,-0.63,-0.25,-2.775,0.0,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-8.181991696613526,-6.6629170660729855,-33.207145363570255,2.3913182053055486,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-7.516201123408707,-6.6565554432086245,-27.2093023255814,2.225311762723278,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,alert_precision,False,50,0,50,0,0,0.004780749368205127,0.004536140604572324,-0.0013175212733306499,0.01381792660325442,,,,explore80,True
+lgbm,B->A,recal_int,250,fallback_included,logloss,False,50,0,50,0,0,-0.00025878580551757596,-0.0005147733186188844,-0.0008263266665396319,0.0012088411267142073,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,auroc,False,50,0,50,0,0,7.047732841769516e-11,0.0,-5.53690684135244e-09,7.0061802692755735e-09,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,auprc,False,50,0,50,0,0,-2.717183369971288e-10,-3.8186746473267696e-10,-4.856768293093339e-09,1.3877787807814457e-17,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,brier,True,50,0,50,0,0,-0.00037906680192778433,-0.0003908563381879865,-0.0004917480128451372,-0.00022353748242702123,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.276853708781287,0.2701234672111127,-0.06857287231124343,0.687855180980196,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,cal_slope,False,50,0,50,0,0,0.3187267890435963,0.2642117816070102,0.015144138951409675,0.8995233475438517,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.0898481951284787,-0.12257940328806431,-0.2573263630583882,0.20834460209206165,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.0780217444218929,-0.12652654235678873,-0.2691850445722045,0.4435239778580968,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,utility,False,50,0,50,0,0,-0.005267728683688506,0.002189411598939775,-0.056269678723531086,0.016000888888888905,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.022357398698862118,-0.01223776223776224,-0.14252302575473308,0.043881118881118834,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,median_lead_h,False,50,0,50,0,0,-0.35,0.0,-2.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-3.826053049072848,-2.0609342548468703,-32.02579200013907,7.713341724354929,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-3.312895352925304,-2.10650488709134,-26.267273340074148,9.780923491742493,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,alert_precision,False,50,0,50,0,0,0.002053635767141385,0.0013537391370491356,-0.006600412009467656,0.013374040185851054,,,,explore80,True
+lgbm,B->A,recal_int_slope,250,fallback_included,logloss,False,50,0,50,0,0,-0.0008876878685278331,-0.0011192212496089204,-0.0019524399783369707,0.0012975452410852572,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,utility,True,50,0,50,0,0,0.0020865371843821535,0.0034414198252555595,-0.020342951470077513,0.016912888888888828,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.04413659511220487,-0.026175044467727393,-0.12926920640335274,0.010452961672473893,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.63,0.0,-2.775,0.0,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-8.972817377653021,-4.1010939108117626,-30.747175300073327,1.3736801210214074,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-8.101988449766843,-4.415234243343448,-25.813110886417252,1.5554432086282435,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.004453994678659863,0.002977228413569684,-0.0009083642573788996,0.012841601044654769,,,,explore80,True
+lgbm,B->A,threshold,1000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,auroc,False,50,0,50,0,0,-3.7613056003138466e-10,0.0,-4.0625945829653174e-09,1.5119425711418444e-09,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,auprc,False,50,0,50,0,0,-3.558348264653954e-10,-6.938893903907228e-18,-4.1145019790550516e-09,1.0755285551056184e-17,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,brier,True,50,0,50,0,0,-0.00022728106497076176,-0.00022374063932485352,-0.000341185517554547,-0.00012105452176192477,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.22851931636558998,0.22814066362091978,0.10314985954005823,0.3837694369234927,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,cal_slope,False,50,0,50,0,0,6.866490043222483e-11,8.099071413525394e-11,-5.082884668716758e-10,6.754496406635723e-10,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.17521967305773686,-0.1696388827908309,-0.2722537262905201,-0.06045874733417601,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-6.866490043222483e-11,-8.099071413525394e-11,-6.754496406635724e-10,5.082884668716758e-10,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,utility,False,50,0,50,0,0,0.007947949036423926,0.007644276028074715,0.0006919610885652142,0.02141816296296293,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.0317087790258522,-0.03141370824297651,-0.05786713286713291,-0.005052264808362362,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.34,0.0,-1.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-5.152197521056649,-5.002295754063518,-10.161149601329493,-1.6012165118314587,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-5.26959424287104,-5.426356589147282,-8.935793731041462,-2.5389510355146423,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.0037455363135416213,0.0037340579199675004,0.0013964607972224154,0.0061700651405188316,,,,explore80,True
+lgbm,B->A,recal_int,1000,fallback_included,logloss,False,50,0,50,0,0,-0.0005959843811947655,-0.0006126103760275628,-0.0008713214986959768,-0.00026370573263058216,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,auroc,False,50,0,50,0,0,-8.337912871247965e-10,-1.455677578476866e-09,-6.6540726817443385e-09,4.535827491380928e-09,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,auprc,False,50,0,50,0,0,-1.5349665179187343e-09,-3.6240499490247657e-10,-5.6027951243764475e-09,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,brier,True,50,0,50,0,0,-0.00041776243895396206,-0.0004347691489424606,-0.0004922989643529116,-0.0003424947497953922,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.23113906278294294,0.23044015507408655,0.10824536132573152,0.3753173924106607,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.2586865651728434,0.24760656169809792,0.13801290428031593,0.3954019621828126,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.18015217160964161,-0.18384599630920967,-0.26361384825442774,-0.056297277745153286,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.18073667214958278,-0.1813827170129188,-0.267662389237645,-0.07875347517374626,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,utility,False,50,0,50,0,0,0.0017548581683841864,0.0025877338518448117,-0.01416340242694348,0.015611991411187305,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.00873297434273045,-0.0034965034965035446,-0.04181184668989546,0.019348943739187663,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.08,0.0,-1.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-1.1615851574489013,-0.67627952658939,-6.600533155094992,3.244147150648274,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-1.3399440112577066,-1.2639029322548012,-5.561172901921125,3.7799123693966936,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.000971663248541773,0.0007711601819807221,-0.0022583186905921846,0.0038908594459079503,,,,explore80,True
+lgbm,B->A,recal_int_slope,1000,fallback_included,logloss,False,50,0,50,0,0,-0.0014691256593969313,-0.0014031332258280863,-0.0020094382454046737,-0.0009300881139211892,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,utility,True,50,0,50,0,0,0.00844093037445034,0.008972938190397933,-0.0031323955242555405,0.022663881481481445,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.04050266806364368,-0.03315586852172214,-0.12116724738675959,-0.013937282229965153,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.49,0.0,-2.775,0.0,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-7.193019529683308,-5.386477998132456,-25.726344376925724,-2.50232748962492,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-7.054493407718505,-5.6117290192113245,-21.272328951803175,-3.7268284462419934,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.004562929828682907,0.0040823427542095135,0.002604603444960975,0.01065961450502443,,,,explore80,True
+lgbm,B->A,threshold,4000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,auroc,False,50,0,50,0,0,-7.825882097911574e-10,-1.454469433781469e-09,-5.849734252549865e-09,2.9991094496750746e-09,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,auprc,False,50,0,50,0,0,-5.715313022847113e-10,-2.1177916018078058e-10,-4.5033808550309916e-09,1.0755285551056184e-17,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,brier,True,50,0,50,0,0,-0.00024441231187694143,-0.00023496522472629677,-0.0003156349354981601,-0.0001944698046995882,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.24357685066733328,0.2451975789575202,0.17208209227455187,0.305357440937634,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,cal_slope,False,50,0,50,0,0,2.5897619604364762e-11,4.170891410026911e-11,-6.084488163304868e-10,7.350256181481994e-10,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.20966057055737505,-0.22272362387585132,-0.2713873455779561,-0.12060737351587371,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-2.5897619604364762e-11,-4.170891410026911e-11,-7.350256181481996e-10,6.084488163304868e-10,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,utility,False,50,0,50,0,0,0.008985510072561606,0.007470894553080948,0.0018118882788254922,0.022428059259259246,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.03408250286299068,-0.034965034965035,-0.0524475524475525,-0.013937282229965153,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.39,0.0,-1.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-5.352615209403467,-5.257265815104461,-8.33621708800802,-2.659492212771995,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-5.618074198029173,-5.627621491391828,-6.765167346199017,-3.9627569935962277,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.00399638292488353,0.0039061627730209852,0.002757022739892054,0.004948498726158474,,,,explore80,True
+lgbm,B->A,recal_int,4000,fallback_included,logloss,False,50,0,50,0,0,-0.0006555706620718426,-0.0006221864087961049,-0.0008720171091589322,-0.00037688973535571386,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,auroc,False,50,0,50,0,0,-7.52929896208343e-10,0.0,-8.116506189370654e-09,2.999109388612808e-09,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,auprc,False,50,0,50,0,0,-1.0915733603122924e-09,-2.8073621552437977e-10,-5.237917707033579e-09,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,brier,True,50,0,50,0,0,-0.00042939081528926967,-0.00045013969005530327,-0.0004867910481976286,-0.00035136627449825885,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.24324830420741997,0.2425430373702695,0.17604576634662086,0.30953091773950264,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.2580801311538642,0.24988528139453298,0.19643126318574103,0.3434249390728127,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.21622502140969627,-0.23021335590897934,-0.27880730290177014,-0.14026237830201577,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.20737896104684633,-0.22000413855667034,-0.2730972561543819,-0.09110134661290113,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,utility,False,50,0,50,0,0,0.0038477320204538985,0.004036698563256197,-0.0030469861519491883,0.010299815473141698,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.01103749908627958,-0.010471236080992208,-0.02447552447552448,0.0034843205574913716,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,median_lead_h,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-1.6249831132907457,-1.7508414309300093,-4.170927055360262,0.32379720070060913,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-1.7039421507199135,-1.7526120660599886,-3.692281766093689,0.4828109201213339,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.0011557713129371084,0.0011621609566175618,-0.00042018762368953316,0.0024978678651664497,,,,explore80,True
+lgbm,B->A,recal_int_slope,4000,fallback_included,logloss,False,50,0,50,0,0,-0.0015574202639908052,-0.0014700539724836759,-0.0020122842284291246,-0.0010900999990451573,,,,explore80,True
+lgbm,B->A,threshold,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,brier,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,cal_slope,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,utility,True,5,0,5,0,0,0.009361792509986306,0.010191970829013741,,,0.002170085869291738,0.017935407407407344,"[0.010934, 0.00217, 0.017935, 0.010192, 0.005578]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.03631490460758755,-0.03146853146853146,,,-0.0524475524475525,-0.024390243902439046,"[-0.02439, -0.052448, -0.027972, -0.045296, -0.031469]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,median_lead_h,False,5,0,5,0,0,-0.4,0.0,,,-1.0,0.0,"[0.0, -1.0, 0.0, 0.0, -1.0]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-5.882155396572668,-6.010712641078058,,,-6.815607300188802,-4.393038044593126,"[-5.765213, -6.010713, -6.426206, -6.815607, -4.393038]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-5.944970143274128,-6.367924528301884,,,-6.471183013144596,-4.314122008763064,"[-6.100438, -6.367925, -4.314122, -6.471183, -6.471183]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,alert_precision,False,5,0,5,0,0,0.004401655864811881,0.00452419282959933,,,0.0034343136727251963,0.005163436459187085,"[0.004125, 0.004524, 0.003434, 0.005163, 0.004762]",explore80,True
+lgbm,B->A,threshold,all,fallback_included,logloss,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,auroc,False,5,0,5,0,0,6.130860263908744e-10,1.1102230246251565e-16,,,-2.9248671262749326e-09,4.535827491380928e-09,"[0.0, 0.0, 0.0, -0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,auprc,False,5,0,5,0,0,-4.763189995204975e-10,0.0,,,-2.284290714915649e-09,0.0,"[0.0, 0.0, -0.0, -0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,brier,True,5,0,5,0,0,-0.0002488312835164444,-0.00024642793781276887,,,-0.0002762086369951719,-0.00021845556837291405,"[-0.000276, -0.000227, -0.000276, -0.000218, -0.000246]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.24879423715489776,0.25096131263513566,,,0.240048747768531,0.26035374464464484,"[0.241309, 0.260354, 0.240049, 0.251299, 0.250961]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,cal_slope,False,5,0,5,0,0,-1.2035514806996162e-10,3.1998514948838874e-11,,,-8.611000801295177e-10,5.670003355717768e-10,"[0.0, -0.0, 0.0, -0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.21589145926479061,-0.22944815715929612,,,-0.2413087453525624,-0.14218248033694975,"[-0.241309, -0.142182, -0.240049, -0.226469, -0.229448]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,1.2035514806996162e-10,-3.1998514948838874e-11,,,-5.670003355717768e-10,8.611000801295177e-10,"[-0.0, 0.0, -0.0, 0.0, -0.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,utility,False,5,0,5,0,0,0.008524206178942001,0.006017707551329243,,,0.0017152064931964528,0.020104296296296287,"[0.01203, 0.002753, 0.020104, 0.006018, 0.001715]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.03352501157379204,-0.03146853146853146,,,-0.045454545454545414,-0.017421602787456414,"[-0.017422, -0.045455, -0.031469, -0.041812, -0.031469]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,median_lead_h,False,5,0,5,0,0,-0.4,0.0,,,-1.0,0.0,"[0.0, -1.0, 0.0, 0.0, -1.0]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-5.505512620406671,-5.467809563819401,,,-7.628770737588766,-3.730295236141572,"[-4.300436, -5.46781, -7.628771, -6.400252, -3.730295]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-5.742777470413543,-5.896226415094333,,,-5.965621840242676,-5.224132119986521,"[-5.224132, -5.896226, -5.662285, -5.965622, -5.965622]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,alert_precision,False,5,0,5,0,0,0.004025197927804623,0.004128892796950841,,,0.0035833564504033563,0.004281434379608755,"[0.003583, 0.004129, 0.004197, 0.004281, 0.003935]",explore80,True
+lgbm,B->A,recal_int,all,fallback_included,logloss,False,5,0,5,0,0,-0.0006658574799951189,-0.0006222888729070786,,,-0.0008545265648662731,-0.00040698618096463024,"[-0.00083, -0.000407, -0.000855, -0.000615, -0.000622]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,auroc,False,5,0,5,0,0,-5.63577051693187e-10,0.0,,,-4.387300633901248e-09,3.023884920239084e-09,"[-0.0, 0.0, 0.0, -0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,auprc,False,5,0,5,0,0,-1.6638431632465256e-09,-3.5198159664684425e-10,,,-5.3012801370933005e-09,-6.938893903907228e-18,"[-0.0, -0.0, -0.0, -0.0, -0.0]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,brier,True,5,0,5,0,0,-0.0004304795043041619,-0.0004498749541393711,,,-0.0004809837729155657,-0.00035612894105231663,"[-0.000473, -0.000392, -0.000481, -0.000356, -0.00045]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.2485727457721997,0.24785441738133807,,,0.2473553458701474,0.25168187338404746,"[0.247592, 0.247854, 0.251682, 0.247355, 0.24838]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,cal_slope,False,5,0,5,0,0,0.2553642228208567,0.24799254169186036,,,0.22987557298808525,0.2913584058733639,"[0.229876, 0.240927, 0.247993, 0.291358, 0.266668]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.22327937769367673,-0.23202906492148226,,,-0.25168187338404746,-0.15468180760025652,"[-0.247592, -0.154682, -0.251682, -0.230412, -0.232029]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-0.20821520034935656,-0.22987557298808525,,,-0.24799254169186036,-0.11425671175624419,"[-0.229876, -0.240927, -0.247993, -0.114257, -0.208024]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,utility,False,5,0,5,0,0,0.004822653630288531,0.005241959508573757,,,0.002439723084268264,0.006089481481481418,"[0.004905, 0.005437, 0.006089, 0.005242, 0.00244]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.01327209375989864,-0.017421602787456414,,,-0.02447552447552448,-0.0034843205574912606,"[-0.003484, -0.024476, -0.017483, -0.017422, -0.003497]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,median_lead_h,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-1.9660321077682,-2.2466960352422944,,,-3.5513243088775255,-0.15148407050321566,"[-1.107973, -2.772684, -3.551324, -2.246696, -0.151484]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-1.8468313169936663,-1.7863161442534476,,,-2.2574123989218293,-1.5503875968992276,"[-1.786316, -2.257412, -1.550388, -1.853724, -1.786316]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,alert_precision,False,5,0,5,0,0,0.001301454144972343,0.0012122641496747771,,,0.0011225739731073325,0.0017013166130766255,"[0.001123, 0.001701, 0.001212, 0.001326, 0.001145]",explore80,True
+lgbm,B->A,recal_int_slope,all,fallback_included,logloss,False,5,0,5,0,0,-0.0015721819108598435,-0.0014754879292203094,,,-0.001995209184895319,-0.0011286982766229858,"[-0.001995, -0.001475, -0.001853, -0.001129, -0.001409]",explore80,True
+lgbm,B->A,pooled_n,250,fallback_included,auroc,True,10,0,10,0,0,0.004841421556506642,0.005322297691455202,,,-0.005357979635422727,0.012720580165967998,"[0.011471, 0.009395, 0.012721, 0.008112, 0.005668, -0.000953, 0.002079, 0.000303, 0.004977, -0.005358]",explore80,True
+lgbm,B->A,local_n,250,fallback_included,auroc,True,10,0,10,0,0,-0.04894602178335735,-0.04928916548454115,,,-0.09998169231475229,-0.010570670485180234,"[-0.04051, -0.019942, -0.010571, -0.060576, -0.052808, -0.055704, -0.04577, -0.06551, -0.038089, -0.099982]",explore80,True
+lgbm,B->A,local_n,250,fitted_only,auroc,True,10,0,10,0,0,-0.04894602178335735,-0.04928916548454115,,,-0.09998169231475229,-0.010570670485180234,"[-0.04051, -0.019942, -0.010571, -0.060576, -0.052808, -0.055704, -0.04577, -0.06551, -0.038089, -0.099982]",explore80,True
+lgbm,B->A,pooled_n,1000,fallback_included,auroc,True,10,0,10,0,0,0.022000488438913668,0.02460999786548418,,,0.005179378671239077,0.03423492037826481,"[0.027159, 0.029409, 0.034235, 0.027078, 0.005179, 0.020148, 0.031145, 0.022142, 0.018171, 0.005338]",explore80,True
+lgbm,B->A,local_n,1000,fallback_included,auroc,True,10,0,10,0,0,-0.000769814294431359,-0.002280467213332693,,,-0.014235272665786614,0.020790535532578258,"[-0.001556, 0.007799, 0.020791, -0.005988, -0.003005, 0.006423, 0.006327, -0.012778, -0.011476, -0.014235]",explore80,True
+lgbm,B->A,local_n,1000,fitted_only,auroc,True,10,0,10,0,0,-0.000769814294431359,-0.002280467213332693,,,-0.014235272665786614,0.020790535532578258,"[-0.001556, 0.007799, 0.020791, -0.005988, -0.003005, 0.006423, 0.006327, -0.012778, -0.011476, -0.014235]",explore80,True
+lgbm,B->A,pooled_n,4000,fallback_included,auroc,True,10,0,10,0,0,0.043540928398965284,0.04417451780710058,,,0.03623919080419813,0.049873538530124994,"[0.045522, 0.049874, 0.041514, 0.046554, 0.036239, 0.043562, 0.038687, 0.043051, 0.044787, 0.045619]",explore80,True
+lgbm,B->A,local_n,4000,fallback_included,auroc,True,10,0,10,0,0,0.044465173707776154,0.04531011968726728,,,0.03266244821774,0.05382223693926913,"[0.048963, 0.046688, 0.042123, 0.053822, 0.046391, 0.044152, 0.039231, 0.045838, 0.044783, 0.032662]",explore80,True
+lgbm,B->A,local_n,4000,fitted_only,auroc,True,10,0,10,0,0,0.044465173707776154,0.04531011968726728,,,0.03266244821774,0.05382223693926913,"[0.048963, 0.046688, 0.042123, 0.053822, 0.046391, 0.044152, 0.039231, 0.045838, 0.044783, 0.032662]",explore80,True
+lgbm,B->A,pooled_n,all,fallback_included,auroc,True,5,0,5,0,0,0.05819247957869948,0.056943434717444785,,,0.055519157047224876,0.061232974786447514,"[0.061067, 0.061233, 0.056943, 0.055519, 0.0562]",explore80,True
+lgbm,B->A,local_n,all,fallback_included,auroc,True,5,0,5,0,0,0.061629189924641434,0.06320065821162868,,,0.05725582758486536,0.06544862349994318,"[0.065449, 0.064748, 0.063201, 0.057256, 0.057493]",explore80,True
+lgbm,B->A,local_n,all,fitted_only,auroc,True,5,0,5,0,0,0.061629189924641434,0.06320065821162868,,,0.05725582758486536,0.06544862349994318,"[0.065449, 0.064748, 0.063201, 0.057256, 0.057493]",explore80,True
+logreg,A->B,threshold,250,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,utility,True,50,0,50,0,0,-0.03708189477376656,-0.01787359250630946,-0.19773755656108605,0.016920030464584936,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.07912868552212812,-0.019185732300486424,-0.6010928961748634,0.21514066534558335,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,median_lead_h,False,50,3,50,0,0,-0.9361702127659575,0.0,-4.925,1.0,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-4.701373296483127,-2.5648945983597713,-41.21829227513857,35.32052865778129,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-3.231733452999822,-1.7235664567451128,-26.91415313225058,23.48167595905069,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,alert_precision,False,50,3,50,0,0,0.008688470038549431,0.0009499477407628742,-0.015668850713245034,0.06425971647495689,,,,explore80,True
+logreg,A->B,threshold,250,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,brier,True,50,0,50,0,0,3.421315090607439e-05,3.44429482052825e-06,-6.109433865469113e-05,0.00019333741292585437,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,cal_intercept,False,50,0,50,0,0,-0.011009270735564786,-0.007645196801346284,-0.34478513647006764,0.4726290763328883,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,cal_slope,False,50,0,50,0,0,5.908840083890254e-12,2.90860668883397e-11,-1.1169079522366232e-09,8.929444572647326e-10,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.16782779152859056,0.1685409004981192,-0.029028331419091877,0.4699415719025234,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,-5.908840083890254e-12,-2.90860668883397e-11,-8.929444572647327e-10,1.1169079522366232e-09,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,utility,False,50,0,50,0,0,-0.013897609164363035,-0.0042678176378140725,-0.048922977850070014,0.01290727665395996,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,0.0068672311295262176,0.0,-0.16766123221041254,0.13473473248063408,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,median_lead_h,False,50,0,50,0,0,-0.35,0.0,-2.8875,1.0,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,2.6981438895784167,0.5597108160783613,-22.734022499524063,24.09567323586829,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,1.992713259719113,0.43089161418627775,-15.179814385150813,18.59300829648119,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,alert_precision,False,50,0,50,0,0,0.00037744872842312787,-0.0003446998586035463,-0.011368775344020778,0.024629899871731132,,,,explore80,True
+logreg,A->B,recal_int,250,fallback_included,logloss,False,50,0,50,0,0,0.00037096848263138527,0.000238488544266946,-1.662070334354851e-05,0.0015713614362075133,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,auroc,False,50,0,50,0,0,-1.8238630850042626e-09,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,auprc,False,50,0,50,0,0,-1.8361100544150854e-09,0.0,-6.938893903907228e-18,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,brier,True,50,0,50,0,0,3.4156097006888683e-05,-3.1605991909610526e-06,-0.00014337033946185511,0.00028482304210058427,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,cal_intercept,False,50,0,50,0,0,-0.015588842532505255,-0.020368003455805188,-0.3471430822374149,0.4824640032027399,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,cal_slope,False,50,0,50,0,0,6.459812059563756,0.22104528741284296,-0.1552230242849595,1.0267278964549007,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.16970916120746124,0.1471540147697168,-0.029341269844727312,0.4818672195448524,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,6.262641183560698,0.021412991291191452,-0.18253175413536227,0.711348762396982,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,utility,False,50,0,50,0,0,-0.021044905466848077,-0.009394894475475604,-0.09472723703908661,0.015442022086824094,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.030321263436017532,-0.032786885245901565,-0.3616120218579235,0.14948582837927102,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,median_lead_h,False,50,1,50,0,0,-0.673469387755102,-0.5,-3.0,1.0,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-1.2344946451333183,-1.7067326641142984,-31.87968417340864,26.049492061459716,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-0.6772626861744132,-1.2263838249917125,-21.877693072588663,18.147474121133328,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,alert_precision,False,50,1,50,0,0,0.0033061401171974644,0.0009595606960342423,-0.012295021301113963,0.03530766519400628,,,,explore80,True
+logreg,A->B,recal_int_slope,250,fallback_included,logloss,False,50,0,50,0,0,0.000590004045461352,0.00031572108172623486,-0.00036472595312282837,0.003194960438710137,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,utility,True,50,0,50,0,0,-0.005485002319025768,-0.00269328297801924,-0.04614514033012006,0.01594854341203352,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.06867471326487717,-0.06027442502852337,-0.24344262295081961,0.0714285714285714,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.81,-0.5,-3.0,1.0,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-8.850166586874108,-10.581388462292606,-25.721104097534347,9.177269765962095,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-6.154748670720128,-6.794829300629765,-17.87205833609546,6.230967690706932,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.008169484660159255,0.006189280322817896,-0.0053145780109010755,0.02872114661184937,,,,explore80,True
+logreg,A->B,threshold,1000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,brier,True,50,0,50,0,0,4.972528655479286e-06,-3.201881936970054e-06,-5.1735252697552314e-05,6.637370592358827e-05,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.016349930989924762,0.01009320451374381,-0.18259027294088853,0.2804399211376936,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,cal_slope,False,50,0,50,0,0,4.981812740112446e-12,-4.7569004291148076e-11,-8.655007821545269e-10,8.888545260932189e-10,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.09081272259929639,0.07474725755286553,-0.01939671142355736,0.2475585431399253,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-4.981812740112446e-12,4.7569004291148076e-11,-8.88854526093219e-10,8.655007821545264e-10,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,utility,False,50,0,50,0,0,-0.0039101635007273644,-0.0020875901976552813,-0.01759900314078925,0.006932168697638987,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.007941512039872683,-0.002732240437158473,-0.1110655737704918,0.10303774094757698,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.19,0.0,-2.3875,1.0,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-0.5565798791289631,-0.3543184626755753,-14.105507853023243,11.598179391093169,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-0.22288806109316903,-0.44746436857805705,-9.724063639376864,8.863937686443487,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.0008191500827807208,0.0004415691449460024,-0.0066410200285803465,0.011996275390509065,,,,explore80,True
+logreg,A->B,recal_int,1000,fallback_included,logloss,False,50,0,50,0,0,0.00011914626562260639,6.155931144515708e-05,-3.382051742716746e-06,0.0005306892626267232,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,auprc,False,50,0,50,0,0,-1.3877787807814457e-19,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,brier,True,50,0,50,0,0,-2.8587404061547922e-05,-2.9817239546373747e-05,-0.00014569342702689135,0.00011519485231671756,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.004158560821049661,-0.006654580811423937,-0.19593657116366653,0.23975132502919874,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.2378547636189,0.2200696732748847,-0.090734211038069,0.6533591097468959,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0794616814863621,0.0758458081360483,-0.020238808013445214,0.23791868291459534,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.04005457376440729,-0.07401547536109787,-0.21047668483452692,0.3424408861983425,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,utility,False,50,0,50,0,0,-0.0031897883414070747,-0.0016624100824026156,-0.025425581598781794,0.01370529353249891,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.02741608118657298,-0.030114694049120316,-0.1505464480874317,0.09724599171320482,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.41,0.0,-3.0,1.0,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-3.422597780721783,-4.078861000506123,-19.4819480173902,13.262061529813636,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-2.2459546115199203,-2.9328668361063315,-13.799303944315545,9.784333442500447,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.002989878081521728,0.0024424273180705808,-0.006326135803632647,0.017908663339825055,,,,explore80,True
+logreg,A->B,recal_int_slope,1000,fallback_included,logloss,False,50,0,50,0,0,-2.0048370232977897e-05,-0.00011490336453220257,-0.00046127807078502755,0.0008129591828991031,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,utility,True,50,0,50,0,0,0.0006911599704468452,0.0010423857707489714,-0.02177134045813368,0.01863180693069305,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.05423767489341259,-0.04656818591244824,-0.180327868852459,0.032786885245901676,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.61,0.0,-3.0,1.0,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-7.250141025751507,-6.957285168059062,-18.888488281393197,3.9855756571291066,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-5.114722558473049,-4.872389791183295,-12.836426914153131,2.6441829632084857,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.005920761964891485,0.0047087507132757,-0.002366381450342971,0.018656381982675028,,,,explore80,True
+logreg,A->B,threshold,4000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,brier,True,50,0,50,0,0,6.534909680700612e-07,-3.4763691660923135e-07,-2.4389906634366808e-05,3.9054052119282444e-05,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.004759348731361897,0.0019197431768574794,-0.13513497754966677,0.12369828629504313,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,cal_slope,False,50,0,50,0,0,4.268196684975578e-11,8.98499608048553e-11,-8.792278294311728e-10,1.0554920520933206e-09,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.032195779092685534,0.027946054787591858,-0.025650629379520867,0.14032745800250349,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-4.268196684975578e-11,-8.98499608048553e-11,-1.0554920520933208e-09,8.792278294311727e-10,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,utility,False,50,0,50,0,0,-0.0008236275533218535,6.22796259389935e-05,-0.011256253924546785,0.009699733434881973,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.0036059568846453995,0.0,-0.0480048639884705,0.06216447486939288,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.03,0.0,-1.0,1.0,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-0.1352116313045049,-0.057899223185422954,-7.383274439744985,7.316517610403679,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-0.11265607108646321,0.0,-5.052204176334109,5.758203513423931,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.00017693403015376573,0.0001243781316145852,-0.005204678589183125,0.004660697541479544,,,,explore80,True
+logreg,A->B,recal_int,4000,fallback_included,logloss,False,50,0,50,0,0,2.528484056833147e-05,9.63652171737106e-06,-1.4281673270194124e-05,0.0001599783179326911,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,auprc,False,50,0,50,0,0,-2.7755575615628914e-19,0.0,-5.377642775528101e-18,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,brier,True,50,0,50,0,0,-5.6482734530812624e-05,-4.9960130644424033e-05,-0.00014736537664116525,-1.6554502819336953e-05,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0028860336802582864,-0.00047883606882307165,-0.13036488074148977,0.12438957623204235,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.1925540862529614,0.1887558522129178,0.06137861533639959,0.2990335515401232,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.027109553425969168,0.016021732399366537,-0.03668073066862172,0.13036488074148977,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.12251232900659144,-0.13280617974442133,-0.206157924840299,0.02273157829935602,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,utility,False,50,0,50,0,0,0.0008202919102712797,0.0005331185451646903,-0.008776127876785599,0.01444026085300834,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.02132588722752657,-0.02732240437158473,-0.08196721311475408,0.03825136612021862,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.21,0.0,-1.5,1.0,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-2.39036666526447,-2.2591810583585215,-9.77276823014794,6.711235853814208,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-1.612065316640649,-1.590984421610873,-6.7367285624448,5.296652303612859,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.001705309039362441,0.0014293956433722166,-0.004419049761233756,0.007160628185648757,,,,explore80,True
+logreg,A->B,recal_int_slope,4000,fallback_included,logloss,False,50,0,50,0,0,-0.00025612052791462644,-0.00026370420174019055,-0.00047710899022786017,-9.746755840144718e-06,,,,explore80,True
+logreg,A->B,threshold,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,brier,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,cal_slope,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,threshold,all,fallback_included,utility,True,5,0,5,0,0,-0.00324169377678305,-0.00036089814869005865,,,-0.016218942141707215,0.007488575780654955,"[0.003509, -0.000361, -0.010626, -0.016219, 0.007489]",explore80,True
+logreg,A->B,threshold,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.05687864048519785,-0.043956043956043966,,,-0.14207650273224037,-0.005464480874316946,"[-0.043956, -0.010929, -0.081967, -0.142077, -0.005464]",explore80,True
+logreg,A->B,threshold,all,fallback_included,median_lead_h,False,5,0,5,0,0,-0.3,0.0,,,-2.0,1.0,"[0.0, 0.0, -2.0, 1.0, -0.5]",explore80,True
+logreg,A->B,threshold,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-8.395657470370972,-7.490832043028277,,,-17.231097266412352,-1.542149618169688,"[-7.490832, -1.54215, -13.374721, -17.231097, -2.339488]",explore80,True
+logreg,A->B,threshold,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-5.8928629087259665,-6.1630218687872755,,,-10.473980775604904,-1.590984421610873,"[-6.163022, -1.62413, -9.612198, -10.473981, -1.590984]",explore80,True
+logreg,A->B,threshold,all,fallback_included,alert_precision,False,5,0,5,0,0,0.005480998044431348,0.004686686746795968,,,0.0014588254538048656,0.010725116249661687,"[0.004687, 0.001459, 0.010725, 0.00873, 0.001804]",explore80,True
+logreg,A->B,threshold,all,fallback_included,logloss,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,brier,True,5,0,5,0,0,3.3272806962587886e-07,3.416370484461695e-07,,,-2.8084018935219113e-06,2.1055552551097617e-06,"[0.0, 2e-06, 0.0, -3e-06, 2e-06]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,cal_intercept,False,5,0,5,0,0,-0.0002897651710130171,-0.0018615698057882534,,,-0.00629046965757574,0.014005062034201404,"[-0.0017, -0.005602, -0.001862, 0.014005, -0.00629]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,cal_slope,False,5,0,5,0,0,6.26927620928086e-11,-2.2114465814127016e-10,,,-5.824823956501746e-10,1.1615455264291086e-09,"[0.0, -0.0, -0.0, -0.0, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,0.005891789984693579,0.005602168397289355,,,0.0016996800286131408,0.014005062034201404,"[0.0017, 0.005602, 0.001862, 0.014005, 0.00629]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-6.26927620928086e-11,2.2114465814127016e-10,,,-1.1615455264291086e-09,5.824823956501746e-10,"[-0.0, 0.0, 0.0, 0.0, -0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,utility,False,5,0,5,0,0,-0.0002169911412112091,-0.0007121096725057341,,,-0.0011236612629484666,0.0009057935876796708,"[-0.000724, -0.001124, 0.000569, 0.000906, -0.000712]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.006557377049180313,0.0,,,-0.032786885245901565,0.0,"[0.0, 0.0, 0.0, -0.032787, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,median_lead_h,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-0.022516489783313887,0.0771989642472306,,,-0.8595558961203338,0.3931912383885745,"[0.019558, 0.257025, 0.077199, -0.859556, 0.393191]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,0.03976802097590095,0.09940357852882542,,,-0.430891614186276,0.29830957905203803,"[0.099404, 0.29831, 0.066291, -0.430892, 0.165728]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,alert_precision,False,5,0,5,0,0,-5.826572669519331e-05,-0.00013364578139259814,,,-0.00036065004045572613,0.00046700285444065126,"[-0.000134, -0.000361, 1.7e-05, 0.000467, -0.000281]",explore80,True
+logreg,A->B,recal_int,all,fallback_included,logloss,False,5,0,5,0,0,3.336269953913007e-06,1.8078162966617128e-06,,,1.4326486581783815e-07,1.2283498294296535e-05,"[0.0, 2e-06, 0.0, 1.2e-05, 2e-06]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,brier,True,5,0,5,0,0,-6.0997538781477555e-05,-5.515778699087884e-05,,,-0.00013444730532793069,-2.957239280131259e-05,"[-3e-05, -0.000134, -3e-05, -5.5e-05, -5.5e-05]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,cal_intercept,False,5,0,5,0,0,-0.0001336661716211421,-0.0031040321442673685,,,-0.004243055710301336,0.0068035961161399105,"[-0.004243, 0.006804, -0.003105, -0.003104, 0.00298]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,cal_slope,False,5,0,5,0,0,0.18605150297686282,0.1873174752586616,,,0.15896127635994672,0.20669177926888194,"[0.182242, 0.195045, 0.206692, 0.158961, 0.187317]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.0011079466860858052,-0.0029802229903169546,,,-0.0068035961161399105,0.004243055710301336,"[0.004243, -0.006804, 0.003105, -0.003104, -0.00298]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-0.15030397245445937,-0.15896127635994672,,,-0.18224215838057722,-0.08850612735984587,"[-0.182242, -0.144062, -0.088506, -0.158961, -0.177749]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,utility,False,5,0,5,0,0,0.0018838212096284,0.0025045991108386123,,,-0.0027775083887736363,0.006494668697638928,"[0.002505, -0.000513, 0.00371, -0.002778, 0.006495]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.017498348645889616,-0.010928961748633892,,,-0.05464480874316935,-0.005464480874316946,"[-0.010989, -0.010929, -0.005464, -0.054645, -0.005464]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,median_lead_h,False,5,0,5,0,0,0.1,0.0,,,-0.5,1.0,"[0.0, 0.0, 0.0, 1.0, -0.5]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-1.9387246401032612,-1.9753891288403551,,,-2.4187503123386236,-1.3048958307589658,"[-1.975389, -1.304896, -1.910674, -2.41875, -2.083914]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-1.3655136905887637,-1.3589658601259558,,,-1.6904209479615524,-1.126947298641035,"[-1.225977, -1.425257, -1.126947, -1.690421, -1.358966]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,alert_precision,False,5,0,5,0,0,0.001331214307039287,0.0012769919639519373,,,0.0009046995186303836,0.0016524391145509507,"[0.001222, 0.001277, 0.001652, 0.000905, 0.0016]",explore80,True
+logreg,A->B,recal_int_slope,all,fallback_included,logloss,False,5,0,5,0,0,-0.000304632576305755,-0.00030481555783963554,,,-0.00043989220959428366,-0.0001696940266365382,"[-0.000325, -0.000283, -0.00017, -0.00044, -0.000305]",explore80,True
+logreg,B->A,threshold,250,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,utility,True,50,0,50,0,0,-0.02876103453884243,-0.009869063320932611,-0.16514966823405114,0.005971585566194702,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.09062766501790893,-0.0331558685217222,-0.5627853853463609,0.11573426573426569,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,median_lead_h,False,50,1,50,0,0,-1.2755102040816326,-0.5,-6.6,0.3999999999999986,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-15.381520502612512,-9.906025774446206,-78.85944933800664,16.462072815931233,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-7.448308073444004,-6.370070778564209,-46.62959218065386,17.24890461745871,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,alert_precision,False,50,1,50,0,0,0.006187785387042149,0.0035997714271124095,-0.00988647334617591,0.03934973483233384,,,,explore80,True
+logreg,B->A,threshold,250,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,auroc,False,50,0,50,0,0,5.817878179215086e-11,0.0,0.0,1.1272138972229209e-09,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,brier,True,50,0,50,0,0,-0.00046191588597451166,-0.00047511272648300545,-0.0008903094161907211,0.00018134818616429203,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.3089237455118124,0.259671008800354,-0.07936530439020195,0.8021907821346501,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,cal_slope,False,50,0,50,0,0,7.928455114658561e-11,5.825084858912533e-11,-3.6661599589482565e-10,4.938559491907135e-10,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.11195403174251263,-0.17465616885770838,-0.26625543686403785,0.20396664533431108,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,-7.928453449324024e-11,-5.825084858912533e-11,-4.938559061695713e-10,3.666159958948256e-10,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,utility,False,50,0,50,0,0,-0.0025281358491333716,0.0003028413867723623,-0.036294328686241745,0.008658000496093398,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.07355912380302626,-0.06445993031358888,-0.2038461538461539,0.010839160839160797,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,median_lead_h,False,50,0,50,0,0,-1.17,-1.0,-3.8875,0.0,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-15.481553362356236,-13.030816883838376,-40.193822157313846,2.5576093791391563,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-8.621565658905643,-7.38119312436805,-22.70138186720593,2.049940688544342,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,alert_precision,False,50,0,50,0,0,0.006135696866608542,0.005023720936222085,-0.00157566044751761,0.018720368194754044,,,,explore80,True
+logreg,B->A,recal_int,250,fallback_included,logloss,False,50,0,50,0,0,-0.0003785370277838557,-0.0006546234170325543,-0.0009640832177004715,0.001752600223973495,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,auroc,False,50,0,50,0,0,1.7528443363445945e-10,0.0,-1.4568857231722632e-09,2.5958195010167254e-09,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,auprc,False,50,0,50,0,0,-5.48817123274814e-10,0.0,-8.039639537438247e-10,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,brier,True,50,0,50,0,0,-0.0011020426574707123,-0.0011529891566317875,-0.0015068270603121332,-0.0006966757053510582,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,cal_intercept,False,50,0,50,0,0,0.3106125059586353,0.2699737193826923,-0.03958067193424957,0.7251549576153855,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,cal_slope,False,50,0,50,0,0,0.5632421930888725,0.45782935755662146,0.1199213953435954,1.6177083791041014,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.12773200341155583,-0.1661330725787439,-0.27728738962812155,0.16174559001158773,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.21158212130742796,-0.3194588302920224,-0.4723271278869084,0.7602702963013626,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,utility,False,50,0,50,0,0,-0.01787170179114098,-0.0029064215803294435,-0.12815306563049492,0.00544879852460001,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.06880899588216664,-0.029671547964230882,-0.45761464145610486,0.10323426573426567,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,median_lead_h,False,50,0,50,0,0,-1.17,0.0,-7.824999999999999,0.5,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-12.70344687911736,-5.5516645006041685,-73.37682838807349,15.418756299182004,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-6.317777447701901,-3.319317978445742,-42.26912706437479,15.197168857431738,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,alert_precision,False,50,0,50,0,0,0.005816927183642153,0.002024068857366612,-0.008717271969683076,0.04876085628415823,,,,explore80,True
+logreg,B->A,recal_int_slope,250,fallback_included,logloss,False,50,0,50,0,0,-0.004211517317315314,-0.004375648536164817,-0.005858714099903699,-0.001017287500107524,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,utility,True,50,0,50,0,0,-0.0053285511951424395,-0.0012641410460615954,-0.03537999999999997,0.006849962274997259,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.049932993835432884,-0.03321678321678323,-0.19108391608391612,0.03496503496503489,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.82,-0.5,-3.0,0.0,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-10.056605476884481,-6.714492733933753,-35.16797544763441,6.4308044700039915,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-5.335801180460356,-3.7910728707607575,-19.708459723626557,5.661442534546682,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.003717445191479481,0.0023601670295096758,-0.004917572717006185,0.013220825680904989,,,,explore80,True
+logreg,B->A,threshold,1000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,auroc,False,50,0,50,0,0,5.817878179215086e-11,0.0,0.0,1.1272138972229209e-09,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,brier,True,50,0,50,0,0,-0.00046591040389020697,-0.0004596658890827811,-0.0006277530738266818,-0.0002614694133297204,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.2693555450338727,0.2576190870319608,0.14203261579399293,0.4439603241031064,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,cal_slope,False,50,0,50,0,0,6.46606956866691e-11,3.948802396180895e-11,-3.6428970395796514e-10,5.66846450333891e-10,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.2055180516473216,-0.21186244334444215,-0.286899794411031,-0.08890304751960242,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-6.466068569466188e-11,-3.948802396180895e-11,-5.66846450333891e-10,3.6428972893798315e-10,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,utility,False,50,0,50,0,0,0.0023662108475778054,0.0029249224158510306,-0.005866661037324397,0.009610920094362927,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.060773860286055414,-0.055846592431958275,-0.1048128700567725,-0.021689895470383323,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.97,-1.0,-2.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-13.464745101144194,-12.717225598942292,-21.762612125364967,-7.3699374447062915,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-7.4400092390963675,-7.076681093102291,-11.79248689765316,-3.977081226828446,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.005180665048856804,0.0047687584627033285,0.0024099582543188618,0.008943344474359861,,,,explore80,True
+logreg,B->A,recal_int,1000,fallback_included,logloss,False,50,0,50,0,0,-0.0007646153642280046,-0.0007894864944710048,-0.0010129635869457411,-0.0004181431894779275,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,auroc,False,50,0,50,0,0,1.1706203784100922e-10,0.0,0.0,1.4681185184217683e-09,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,auprc,False,50,0,50,0,0,-2.7755575615628914e-19,0.0,-6.938893903907228e-18,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,brier,True,50,0,50,0,0,-0.0011511837987538969,-0.001214241526430489,-0.0015072486612791468,-0.0008502824302393799,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,cal_intercept,False,50,0,50,0,0,0.2699249667385894,0.25891626823586567,0.1232320096214791,0.40918434482690497,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,cal_slope,False,50,0,50,0,0,0.48131041064286384,0.4784552072986554,0.278968038597994,0.7564415028928726,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.21751392446983686,-0.2262548915914953,-0.2901670445976998,-0.11216354204152126,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.3623084031263995,-0.38852724789276,-0.49449547371415936,-0.09359897808374512,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,utility,False,50,0,50,0,0,0.0006130126580906287,0.0008785296643605833,-0.015527067235238182,0.00858378317186809,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.025220145707950614,-0.019230769230769273,-0.09876464998416223,0.030659888891596192,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.34,0.0,-1.8875,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-5.395157674953872,-3.9756073076780254,-21.00399430396337,6.433143867727836,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-2.8491585790505995,-2.3083375804105692,-10.661442534546682,4.880733213597555,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,alert_precision,False,50,0,50,0,0,0.0019980827365635046,0.0016725175468779892,-0.0036021754532166612,0.008580010470354305,,,,explore80,True
+logreg,B->A,recal_int_slope,1000,fallback_included,logloss,False,50,0,50,0,0,-0.004856507008784455,-0.004906572151940014,-0.005912749410966681,-0.0034147195803126236,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,brier,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,utility,True,50,0,50,0,0,0.0008799268023095663,0.0006761756982573142,-0.006165750354508554,0.008065336111809726,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.03429765356594627,-0.03489802880046783,-0.09012237762237764,0.01748251748251739,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.59,-0.5,-2.0,0.0,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-7.4460498265507535,-9.376727786755687,-17.36011323517654,3.7627160657854715,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-4.0495990486546996,-5.358948432760368,-10.396865520728008,2.7896455575572072,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.0027727908325811145,0.003420878423383601,-0.0017019588203620551,0.006418241461410306,,,,explore80,True
+logreg,B->A,threshold,4000,fallback_included,logloss,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,auroc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,auprc,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,brier,True,50,0,50,0,0,-0.000490898361427625,-0.0004921683370277333,-0.0006321160813917994,-0.00040565967555916926,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.2822744877793709,0.2803792105085569,0.20859143637286312,0.3631182207247708,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,cal_slope,False,50,0,50,0,0,1.1385792308971076e-12,8.400502515826247e-13,-7.00062691150194e-10,4.63752841683984e-10,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.24333324872196854,-0.249909862933233,-0.2952368486177623,-0.17023981727309445,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-1.138569238889886e-12,-8.400502515826247e-13,-4.6375284168398423e-10,7.000626911501939e-10,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,utility,False,50,0,50,0,0,0.0020069609196171866,0.002694078758358115,-0.0052358814814814315,0.007303590462161258,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.06349918374308622,-0.05594405594405594,-0.0936188811188811,-0.03562717770034848,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-1.07,-1.0,-2.0,0.0,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-14.275969257803839,-14.285221053808073,-17.83660674463759,-10.144444824295084,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-7.809374594029382,-7.785642062689586,-10.556959892146953,-5.5931917762049235,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.005383198905654918,0.005441254181095853,0.0034301661683826734,0.007322637442960764,,,,explore80,True
+logreg,B->A,recal_int,4000,fallback_included,logloss,False,50,0,50,0,0,-0.000820691988007739,-0.0008033197355416938,-0.0010192506879243388,-0.0006137133686446534,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,auroc,False,50,0,50,0,0,2.908158047709719e-10,0.0,0.0,1.4699104100568405e-09,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,auprc,False,50,0,50,0,0,1.7886084349716392e-10,0.0,-6.938893903907228e-18,6.938893903907228e-18,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,prevalence,False,50,0,50,0,0,0.0,0.0,0.0,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,brier,True,50,0,50,0,0,-0.001161305149191395,-0.001217789621400069,-0.001502925371236932,-0.0008847507913122083,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,cal_intercept,False,50,0,50,0,0,0.2791814849405801,0.27993818717005053,0.21160156018695916,0.3500129558447331,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,cal_slope,False,50,0,50,0,0,0.47155550047660033,0.44800160806060585,0.37913566249048836,0.6331360016325288,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,cal_intercept_dist,False,50,0,50,0,0,-0.2535948803563298,-0.2615436578437068,-0.30507039534277847,-0.1908594547891801,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,cal_slope_dist,False,50,0,50,0,0,-0.3755223964402458,-0.402283512674527,-0.47753462870728053,-0.2236686825205815,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,utility,False,50,0,50,0,0,0.0025635103661745345,0.0021799983489132896,-0.0024530208959974813,0.008961399119560565,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,patient_sensitivity,False,50,0,50,0,0,-0.027039789478813893,-0.02447552447552448,-0.05865384615384618,0.01001742160278741,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,median_lead_h,False,50,0,50,0,0,-0.21,0.0,-1.0,0.0,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,alerts_per_100_pd,False,50,0,50,0,0,-5.635528575841381,-5.577785700785178,-11.728439783907223,1.3961711686728127,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,false_alarm_patient_pct,False,50,0,50,0,0,-3.2596176994559216,-3.2524435456690277,-7.605325244354573,1.3608021570609967,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,alert_precision,False,50,0,50,0,0,0.002105173492759862,0.0021422514297990587,-0.0005601330957413649,0.004361317459785873,,,,explore80,True
+logreg,B->A,recal_int_slope,4000,fallback_included,logloss,False,50,0,50,0,0,-0.0049545065274102205,-0.005008888638526485,-0.005924564833271726,-0.00387405970737873,,,,explore80,True
+logreg,B->A,threshold,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,brier,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,cal_slope,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,threshold,all,fallback_included,utility,True,5,0,5,0,0,0.003292694273987645,0.004412880584273943,,,-0.0009919999999999651,0.007077929076994949,"[0.004413, 0.007078, -0.000992, 0.005616, 0.000349]",explore80,True
+logreg,B->A,threshold,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.04679954192149318,-0.045454545454545525,,,-0.05594405594405594,-0.03135888501742168,"[-0.031359, -0.055944, -0.045455, -0.045296, -0.055944]",explore80,True
+logreg,B->A,threshold,all,fallback_included,median_lead_h,False,5,0,5,0,0,-0.7,-0.5,,,-2.0,0.0,"[-1.0, 0.0, 0.0, -2.0, -0.5]",explore80,True
+logreg,B->A,threshold,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-10.588178398063508,-10.187303741340955,,,-13.385777218376333,-9.26813110463003,"[-9.840299, -9.268131, -10.259381, -13.385777, -10.187304]",explore80,True
+logreg,B->A,threshold,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-5.823719494856722,-5.695989214694983,,,-6.538591169531514,-5.121293800539078,"[-6.538591, -5.121294, -5.426357, -6.336367, -5.695989]",explore80,True
+logreg,B->A,threshold,all,fallback_included,alert_precision,False,5,0,5,0,0,0.003892520585697101,0.003516398665826266,,,0.003404161756243071,0.005297669535365472,"[0.003428, 0.003516, 0.003404, 0.005298, 0.003817]",explore80,True
+logreg,B->A,threshold,all,fallback_included,logloss,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,auprc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,brier,True,5,0,5,0,0,-0.0004938851229993893,-0.000512078204240228,,,-0.0005405323103905846,-0.00043291391718129277,"[-0.000525, -0.000458, -0.000541, -0.000433, -0.000512]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.28229445322046487,0.283217699208461,,,0.27447584878792164,0.29045095911617974,"[0.279345, 0.290451, 0.274476, 0.283983, 0.283218]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,cal_slope,False,5,0,5,0,0,9.077779639099503e-11,9.449885318701945e-12,,,-1.569115948285571e-10,5.210615827699883e-10,"[0.0, 0.0, -0.0, 0.0, -0.0]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.26064326899691137,-0.2739871693204447,,,-0.2793447668700419,-0.20823534115890324,"[-0.279345, -0.208235, -0.274476, -0.267173, -0.273987]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-9.077778528876479e-11,-9.449885318701945e-12,,,-5.21061527258837e-10,1.569115948285571e-10,"[-0.0, -0.0, 0.0, -0.0, 0.0]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,utility,False,5,0,5,0,0,0.001957788602816196,0.0031964336526605353,,,-0.0035425185185184727,0.005709050407789351,"[0.003196, 0.005709, -0.003543, 0.003537, 0.000889]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.06426500328939355,-0.05594405594405594,,,-0.08391608391608396,-0.04878048780487809,"[-0.04878, -0.083916, -0.055944, -0.052265, -0.08042]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,median_lead_h,False,5,0,5,0,0,-1.1,-1.0,,,-2.0,-0.5,"[-1.0, -1.0, -1.0, -2.0, -0.5]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-14.218100770333326,-14.353115680179258,,,-15.783511642542479,-13.145437046658472,"[-13.145437, -14.561436, -13.247003, -15.783512, -14.353116]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-7.852527851287796,-7.751937984496124,,,-8.79676440849343,-7.145264577013819,"[-8.796764, -7.749326, -7.145265, -7.819346, -7.751938]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,alert_precision,False,5,0,5,0,0,0.005357738504989612,0.005539535141392417,,,0.004572241958209232,0.006287304558931013,"[0.004735, 0.005654, 0.004572, 0.006287, 0.00554]",explore80,True
+logreg,B->A,recal_int,all,fallback_included,logloss,False,5,0,5,0,0,-0.0008381179707948938,-0.0008153833263952054,,,-0.0010077081207138933,-0.0006527609503563792,"[-0.000914, -0.000653, -0.001008, -0.000801, -0.000815]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,auroc,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,auprc,False,5,0,5,0,0,-1.3877787807814458e-18,0.0,,,-6.938893903907228e-18,0.0,"[0.0, 0.0, 0.0, 0.0, -0.0]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,prevalence,False,5,0,5,0,0,0.0,0.0,,,0.0,0.0,"[0.0, 0.0, 0.0, 0.0, 0.0]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,brier,True,5,0,5,0,0,-0.0011631045406720261,-0.0012178247626162056,,,-0.0014960927680501244,-0.0008867540937953881,"[-0.001218, -0.000985, -0.001496, -0.000887, -0.00123]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,cal_intercept,False,5,0,5,0,0,0.2822452300284279,0.2782715762416189,,,0.2758090373941665,0.2954081558553033,"[0.278272, 0.275809, 0.295408, 0.276445, 0.285292]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,cal_slope,False,5,0,5,0,0,0.46560077494186186,0.43710869165017063,,,0.4066515313249384,0.5351924069210969,"[0.406652, 0.437109, 0.43602, 0.535192, 0.513031]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,cal_intercept_dist,False,5,0,5,0,0,-0.2686361387645318,-0.27471116055949185,,,-0.2954081558553033,-0.22287726288091644,"[-0.278272, -0.222877, -0.295408, -0.274711, -0.271913]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,cal_slope_dist,False,5,0,5,0,0,-0.38276953211595616,-0.40665153132493836,,,-0.43710869165017063,-0.2897795894792454,"[-0.406652, -0.437109, -0.43602, -0.28978, -0.344288]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,utility,False,5,0,5,0,0,0.0030612977675407048,0.002817034999525736,,,-0.0016137502984005792,0.0065646635446084955,"[0.002817, 0.005325, 0.002214, 0.006565, -0.001614]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,patient_sensitivity,False,5,0,5,0,0,-0.02864452620550184,-0.03146853146853146,,,-0.04195804195804198,-0.017421602787456525,"[-0.017422, -0.041958, -0.031469, -0.020906, -0.031469]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,median_lead_h,False,5,0,5,0,0,-0.2,0.0,,,-0.5,0.0,"[0.0, 0.0, 0.0, -0.5, -0.5]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,alerts_per_100_pd,False,5,0,5,0,0,-5.883820308350332,-6.068880827927188,,,-6.70232850849591,-5.186060895503701,"[-6.122018, -6.068881, -5.186061, -6.702329, -5.339813]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,false_alarm_patient_pct,False,5,0,5,0,0,-3.471277039346559,-3.6051212938005364,,,-3.808560835861144,-2.999662959218064,"[-3.808561, -3.605121, -2.999663, -3.707449, -3.235592]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,alert_precision,False,5,0,5,0,0,0.002175468303468671,0.0020145680605834215,,,0.0018560376214670493,0.0027809425488093537,"[0.001856, 0.002278, 0.001948, 0.002781, 0.002015]",explore80,True
+logreg,B->A,recal_int_slope,all,fallback_included,logloss,False,5,0,5,0,0,-0.004982832426526698,-0.0050274750399248724,,,-0.005910304456996376,-0.003911432154708558,"[-0.005698, -0.005027, -0.00591, -0.003911, -0.004367]",explore80,True

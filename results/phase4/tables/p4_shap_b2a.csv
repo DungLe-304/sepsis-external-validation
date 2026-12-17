@@ -1,0 +1,1183 @@
+direction,model,cohort,subgroup,level,name,n_patients,mean_shap,mean_abs_shap,group,stage,post_phase3
+B->A,lgbm_B,A80 non-septic (imported),alerted,group,last,10766,0.2604359368317689,0.936252916175657,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,group,measurement,10766,0.1705123765668011,1.0229910878437152,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,group,unit,10766,0.026563739597948353,0.05819184961559835,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,group,rolling,10766,0.17901025437556212,0.9464763623141283,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,group,static,10766,0.32198733496204446,0.4222422272535105,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,group,score,10766,0.03314790106086102,0.13832667739850352,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__last,10766,-0.0003046455380534204,0.007771413891364721,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__last,10766,0.0004160006212676689,0.003759132095233549,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__last,10766,0.022769637130512232,0.09391221267454866,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__last,10766,0.0004183712243204012,0.0020606326155814285,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__last,10766,0.010510990532246689,0.021896124558277587,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__last,10766,0.00023914395338799397,0.003253248355946964,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__last,10766,0.0002358946616452767,0.0017654759186581984,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__last,10766,-0.009467335310421734,0.009615299530539084,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,BaseExcess__last,10766,0.11551677169825252,0.11764500556388502,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HCO3__last,10766,0.0006218227704094258,0.0034856659528121835,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,FiO2__last,10766,0.005995119433864432,0.017106243390621605,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,pH__last,10766,0.024664228882357378,0.0365127787213198,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,PaCO2__last,10766,0.03184518839144577,0.06701030936640055,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SaO2__last,10766,0.0044561857726039805,0.010558451025855176,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,AST__last,10766,-0.008276034011678257,0.02083332063036617,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,BUN__last,10766,0.01398683778401259,0.11359155997084806,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Alkalinephos__last,10766,-0.010289132153568635,0.06292839254992433,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Calcium__last,10766,0.0003779736084252047,0.01169597984137162,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Chloride__last,10766,-0.0036748687908489644,0.00898008217643692,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Creatinine__last,10766,-0.005386831625750606,0.05436385439342734,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Bilirubin_direct__last,10766,-0.002031284653224728,0.005346640394241809,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Glucose__last,10766,0.0019506562922953982,0.010891100301208413,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Lactate__last,10766,0.0005857606482249964,0.00838092726449505,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Magnesium__last,10766,-0.00026821993369081134,0.005873902535655654,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Phosphate__last,10766,0.001195510837225189,0.007099906068868861,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Potassium__last,10766,0.0010044878594441245,0.006219210348464169,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Bilirubin_total__last,10766,-0.001626408338189972,0.020992951196557152,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,TroponinI__last,10766,0.0036432116040108074,0.004686888507566071,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Hct__last,10766,0.003031092772308583,0.01409546553045367,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Hgb__last,10766,0.00041599632382337753,0.008976767040892258,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,PTT__last,10766,0.02113868308767842,0.026753287771765895,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,WBC__last,10766,0.03204284655217826,0.10261628149934869,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Fibrinogen__last,10766,0.0017540883743003609,0.005284447962025481,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Platelets__last,10766,0.0029441963709549517,0.040289956530694795,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__hours_since,10766,0.0002793391971966717,0.002463216714100984,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__hours_since,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__hours_since,10766,0.0008297059004253251,0.002278549901687496,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__hours_since,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__hours_since,10766,-0.0006379990612585646,0.008452939935255888,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__hours_since,10766,0.0005321192682381602,0.0006871890972244862,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__hours_since,10766,-0.0008824034377466817,0.002855068780339578,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__hours_since,10766,-0.0435616466256552,0.04356355772032631,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,BaseExcess__hours_since,10766,0.03470827277969323,0.03526360159278576,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HCO3__hours_since,10766,-0.08598219135932429,0.08748984100040702,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,FiO2__hours_since,10766,0.07308204264967436,0.11037815497872146,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,pH__hours_since,10766,0.06242535892788044,0.09229450944508569,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,PaCO2__hours_since,10766,0.09366811718296614,0.15398893368470892,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SaO2__hours_since,10766,0.010037297559543959,0.018696763556635902,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,AST__hours_since,10766,-0.009589680493771804,0.024460242095654408,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,BUN__hours_since,10766,-0.000840157082634504,0.005202319731172335,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Alkalinephos__hours_since,10766,-0.005768027719474727,0.013101471261572196,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Calcium__hours_since,10766,0.00030125471478892704,0.004013298013379626,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Chloride__hours_since,10766,-0.0015978211494370228,0.00207476087446354,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Creatinine__hours_since,10766,-0.00015910694148461822,0.000712931404749905,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Bilirubin_direct__hours_since,10766,-0.0018288062719560077,0.002512565503195396,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Glucose__hours_since,10766,0.0007751768702318546,0.0012062808450000984,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Lactate__hours_since,10766,0.0053741430127078145,0.0183275817285548,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Magnesium__hours_since,10766,-0.0004511476366870964,0.005166631037921627,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Phosphate__hours_since,10766,-0.002403902215924085,0.004608666308341749,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Potassium__hours_since,10766,0.003105774187189222,0.017929470929886886,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Bilirubin_total__hours_since,10766,0.0011426030986990496,0.006279455978451529,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,TroponinI__hours_since,10766,-0.0006577809896478004,0.0023177537142098164,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Hct__hours_since,10766,0.006209423503400662,0.015998369821173197,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Hgb__hours_since,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,PTT__hours_since,10766,-0.006462866327466205,0.010552957452516516,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,WBC__hours_since,10766,-0.000609031763955511,0.017404006262339553,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Fibrinogen__hours_since,10766,0.0008020176445159812,0.011183251216369195,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Platelets__hours_since,10766,0.0005927647735844306,0.004921367143944792,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__count24h,10766,0.015755578337792488,0.08847723848476066,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__count24h,10766,6.015984430161602e-05,0.012355100968699588,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__count24h,10766,0.0007084875416938683,0.036073839424166,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__count24h,10766,0.0030404972388915047,0.017689982235800653,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__count24h,10766,0.0021896163333267956,0.011061167031385,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__count24h,10766,0.01720168255981525,0.025366196861811297,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__count24h,10766,0.0034731534778598343,0.017956645435130914,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__count24h,10766,0.003865599796384347,0.003865599796384347,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,BaseExcess__count24h,10766,-0.0005803309155041775,0.0009962396825249557,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HCO3__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,FiO2__count24h,10766,-0.004737229635117329,0.007592686495415581,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,pH__count24h,10766,-0.0024577097439935644,0.00778358307223151,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,PaCO2__count24h,10766,-0.00293257999783522,0.008790744104104414,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SaO2__count24h,10766,-3.6837779813216476e-05,0.001476425573189296,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,AST__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,BUN__count24h,10766,-0.0005492449202537497,0.0016348674026580546,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Alkalinephos__count24h,10766,0.00022766083507898518,0.0004215887838929554,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Calcium__count24h,10766,0.0004524099425515978,0.002828831696033634,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Chloride__count24h,10766,-0.00021259156613497254,0.00023388616750940098,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Creatinine__count24h,10766,-7.216901575533701e-05,0.0009384321200307681,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Bilirubin_direct__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Glucose__count24h,10766,0.005040877051170135,0.007854542231357054,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Lactate__count24h,10766,0.0008952361627178143,0.0035811819193068877,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Magnesium__count24h,10766,-0.0003926354800207933,0.0012768166209324622,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Phosphate__count24h,10766,-0.007348595557349791,0.01612722703218958,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Potassium__count24h,10766,-1.8924693643683406e-05,0.002471980691219868,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Bilirubin_total__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,TroponinI__count24h,10766,0.0004993397769461191,0.0007358517864450796,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Hct__count24h,10766,-0.0007863882748282427,0.0014474938366620773,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Hgb__count24h,10766,-0.0015519168376267438,0.004041135216035159,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,PTT__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,WBC__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Fibrinogen__count24h,10766,2.5624505663495113e-05,0.0029141010244662074,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Platelets__count24h,10766,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__mean6h,10766,0.0008394095581728318,0.006790603217733721,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__min6h,10766,0.001672153137612777,0.004438015268471997,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__max6h,10766,0.0011646942122960282,0.019535184872897154,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__std6h,10766,0.0006769309816823797,0.007434213957875729,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__slope6h,10766,-4.2035854529783787e-05,0.010929924801348986,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__mean12h,10766,0.0016191912853338055,0.006750600541457319,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__min12h,10766,0.0006663814860022176,0.008955160861360013,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__max12h,10766,0.007116628188610123,0.07136571214237691,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__std12h,10766,0.00025794354533715993,0.011082893008292207,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HR__slope12h,10766,-0.00011204339624024901,0.009891532037414085,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__mean6h,10766,4.6290536859878e-05,0.0033096360531822554,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__min6h,10766,-0.00010441169754489417,0.008937544292323962,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__max6h,10766,0.00026483885726931124,0.003119572241624554,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__std6h,10766,-0.0002699027154521574,0.00545113792063791,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__slope6h,10766,1.13236259847499e-05,0.0006442872266397298,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__mean12h,10766,-0.0005132709000030801,0.013152503600817734,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__min12h,10766,0.00029514164183347635,0.009530836447723866,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__max12h,10766,0.000293638588666623,0.004557167516794695,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__std12h,10766,-0.0007593178543999255,0.016476046573117544,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,O2Sat__slope12h,10766,-0.0003251347372930613,0.004138549544142738,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__mean6h,10766,0.015777356342939607,0.05547429183374803,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__min6h,10766,0.0031356532070611984,0.011092253606414696,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__max6h,10766,0.0036151765823547333,0.017633355510475252,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__std6h,10766,0.00043169624742123435,0.0018350163485041234,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__slope6h,10766,0.001857223797772891,0.005008897526613002,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__mean12h,10766,0.016078797491489723,0.045475314500495884,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__min12h,10766,0.004347141678981715,0.016171554959655225,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__max12h,10766,0.016077240840867816,0.04453045178948218,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__std12h,10766,0.005280450256258741,0.03743736253756423,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Temp__slope12h,10766,3.15245642979811e-05,0.0174287307605732,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__mean6h,10766,0.0018143313554584207,0.009066537054511605,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__min6h,10766,0.004720340868290374,0.02269735417028053,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__max6h,10766,-0.0028847915980079646,0.014504596148416076,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__std6h,10766,-0.0009933115250758545,0.009601543619058985,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__slope6h,10766,7.252276959090331e-06,0.000864321342635889,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__mean12h,10766,0.0011674999162647655,0.009004184221840794,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__min12h,10766,0.0007727076284306394,0.00818925751053089,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__max12h,10766,-0.0002621851256784092,0.008489936324221618,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__std12h,10766,-0.002835986313272014,0.010531196846523132,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,SBP__slope12h,10766,-0.00016099735470916568,0.004128745188591708,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__mean6h,10766,0.003788758029728502,0.0059518684234034286,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__min6h,10766,0.017150704593850766,0.03167230815905701,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__max6h,10766,0.001232272648112646,0.003859609519462599,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__std6h,10766,1.6846127640735012e-05,0.007057813372601009,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__slope6h,10766,0.0003167860358575637,0.0012622834353036444,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__mean12h,10766,0.003862023747071398,0.0070080703075686085,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__min12h,10766,0.0156512279784931,0.027936046621998938,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__max12h,10766,0.0024734107557956376,0.006860993956951722,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__std12h,10766,3.895150116318869e-06,0.006657235216241762,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,MAP__slope12h,10766,4.435902061727733e-06,0.0005865564090419244,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__mean6h,10766,0.0029621082724890363,0.008473530865885768,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__min6h,10766,0.03475115236951886,0.04147497520714356,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__max6h,10766,0.00391479923859949,0.006019655866053133,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__std6h,10766,0.0015872335681490326,0.0029378213189537863,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__slope6h,10766,-0.0004573182523531962,0.001045323570444483,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__mean12h,10766,0.014327088455577432,0.016240205022172636,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__min12h,10766,0.01028462836273814,0.015034953725548118,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__max12h,10766,0.00034663584791307957,0.01041572931925923,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__std12h,10766,-6.833239023204124e-05,0.002110841214014805,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,DBP__slope12h,10766,0.006983429331940788,0.008857219997859943,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__mean6h,10766,-0.0008890860721709882,0.024795298825639626,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__min6h,10766,0.0007095560701167361,0.007392867161534098,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__max6h,10766,0.0003109480559287298,0.003131547963404194,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__std6h,10766,0.0006008058642629284,0.001472751008555935,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__slope6h,10766,0.0,0.0,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__mean12h,10766,0.00297397188279575,0.02805040731651423,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__min12h,10766,-0.0012317362665088287,0.03747137454009457,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__max12h,10766,0.0020315585686677055,0.007613256342989803,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__std12h,10766,0.0034086295927664907,0.012705452861333675,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Resp__slope12h,10766,-6.905423175801236e-06,0.0058928548462249195,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__mean6h,10766,-0.007255081940942885,0.00725510494537833,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__min6h,10766,-0.015557899038196698,0.015558435064414962,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__max6h,10766,-0.000996693844716966,0.0014514706991422593,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__std6h,10766,-0.0016444870271029063,0.0016570869079138547,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__slope6h,10766,-0.0002597990495097782,0.00026029793946745185,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__mean12h,10766,-0.001848000943385246,0.0018862115239817792,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__min12h,10766,-0.00102834066671919,0.001426584462455628,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__max12h,10766,0.0005177863025282845,0.000556375379838195,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__std12h,10766,-0.0005412887833095246,0.0005888807627700642,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,EtCO2__slope12h,10766,-0.00019103830713842232,0.00019103830713842232,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Age,10766,0.0027755754416859462,0.013149697289590487,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,Gender,10766,0.0006908762125377359,0.007088551052713533,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,HospAdmTime,10766,0.3185208833078208,0.4020039789112066,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,unit__micu,10766,0.00031292848365174075,0.0025546395739772534,unit,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,unit__sicu,10766,0.02625081111429661,0.0556372100416211,unit,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,unit__unknown,10766,0.006320765386171979,0.0106119944191952,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,score__shock_index,10766,0.006179020374532935,0.032425354402167754,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,score__sirs,10766,0.02641931353044152,0.10376299609561118,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),alerted,feature,score__qsofa_partial,10766,0.0005495671558865625,0.002138326900724575,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,group,last,4070,-0.05134899714476898,0.741573454001632,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,group,measurement,4070,-0.017518520363617132,0.7580564464973507,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,group,unit,4070,-0.010336680775763897,0.057444077006266095,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,group,rolling,4070,-0.026534638654850597,0.804803738423497,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,group,static,4070,-0.08502295946298197,0.20914165195908127,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,group,score,4070,-0.01927568304352977,0.11761633774667367,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__last,4070,-0.003290687074264883,0.005052967621202279,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__last,4070,8.596281186083633e-05,0.0035053196713682525,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__last,4070,-0.010006971081193023,0.05794774530658739,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__last,4070,0.00033475320396859145,0.0013232148557233618,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__last,4070,0.010288382964691254,0.021392387412623778,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__last,4070,0.0009090516293545725,0.004265000549936249,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__last,4070,0.00017885993000053314,0.000996767236370116,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__last,4070,-0.011490791014289927,0.011510830925047247,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,BaseExcess__last,4070,0.05974071737946755,0.06208097768076122,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HCO3__last,4070,0.0003226581797693493,0.0009687748868008335,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,FiO2__last,4070,0.002438065428754948,0.01329193517556248,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,pH__last,4070,0.011330957702836186,0.028268211687248183,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,PaCO2__last,4070,0.009241686283273258,0.051206991261453796,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SaO2__last,4070,0.004413269163354407,0.009877089407400131,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,AST__last,4070,-0.017109259215995747,0.019442582114001447,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,BUN__last,4070,-0.042721443465333506,0.0995206338916603,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Alkalinephos__last,4070,-0.04541625872087109,0.06072142457698907,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Calcium__last,4070,-0.003963161930961531,0.009393576390942742,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Chloride__last,4070,-0.0017782460051867525,0.006121064067637634,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Creatinine__last,4070,-0.024842235455629184,0.048331697841674875,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Bilirubin_direct__last,4070,-0.003466761237367612,0.004153250110192214,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Glucose__last,4070,-0.00018200768987417765,0.010450034574049355,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Lactate__last,4070,-0.0015358089854718721,0.004005892771735112,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Magnesium__last,4070,-7.501648604112111e-06,0.004787726165181255,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Phosphate__last,4070,-0.00036281036225322354,0.005183475447260356,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Potassium__last,4070,0.0015865147807868024,0.005730993141740394,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Bilirubin_total__last,4070,-0.011860185465690922,0.018301359099034294,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,TroponinI__last,4070,0.002571194551127614,0.0034121950532257344,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Hct__last,4070,0.002691161544058687,0.013849886858615911,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Hgb__last,4070,-0.0005935171931033753,0.008946212704439656,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,PTT__last,4070,0.019291819521988,0.02633400418816878,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,WBC__last,4070,0.01277351189091,0.08690178094506369,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Fibrinogen__last,4070,0.0007212087987670849,0.0015559141373148672,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Platelets__last,4070,-0.011641126363647725,0.032741536244619,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__hours_since,4070,-0.00045091705859488264,0.0016967148307002872,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__hours_since,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__hours_since,4070,-3.625871741989533e-05,0.002498871521719837,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__hours_since,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__hours_since,4070,-0.0026971765603171216,0.0066969079317886005,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__hours_since,4070,0.0007065059302989693,0.0008449135493910596,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__hours_since,4070,-0.0014331735344288638,0.002693473547195687,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__hours_since,4070,-0.04373213900943408,0.04373213900943408,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,BaseExcess__hours_since,4070,0.02817802529088832,0.028691901904641506,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HCO3__hours_since,4070,-0.07214870579015811,0.07436007213726513,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,FiO2__hours_since,4070,0.031298717463449706,0.07784653842616103,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,pH__hours_since,4070,0.03982503995332898,0.06547941746864164,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,PaCO2__hours_since,4070,0.039673769395883525,0.10128579444842206,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SaO2__hours_since,4070,0.010415536551312254,0.017805225048340152,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,AST__hours_since,4070,-0.021240945988280437,0.02541422448064374,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,BUN__hours_since,4070,-0.0007210739057732195,0.0048492243287720505,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Alkalinephos__hours_since,4070,-0.010222978649387073,0.011594800548618008,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Calcium__hours_since,4070,0.00032545515131844925,0.0026804731941261184,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Chloride__hours_since,4070,-0.0007535373961972882,0.0011584047007335216,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Creatinine__hours_since,4070,-0.00022901683391286887,0.0005066487632189693,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Bilirubin_direct__hours_since,4070,-0.001946392687609827,0.0020418825778188484,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Glucose__hours_since,4070,0.0004742688358765017,0.0006391588960165435,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Lactate__hours_since,4070,-0.002489031578528365,0.011940438972772386,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Magnesium__hours_since,4070,-0.0008015738153835818,0.0036805776527535985,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Phosphate__hours_since,4070,-0.003573995658570368,0.004286506533284724,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Potassium__hours_since,4070,0.0037653945589194537,0.015314753682369451,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Bilirubin_total__hours_since,4070,-0.0025101510759665863,0.0035655428616898775,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,TroponinI__hours_since,4070,-0.0015194488348997627,0.002418369222739125,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Hct__hours_since,4070,0.0052135338143986226,0.01095614388651053,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Hgb__hours_since,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,PTT__hours_since,4070,-0.00843940014701899,0.009846564773888884,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,WBC__hours_since,4070,-0.0007049076176192808,0.013830674318725748,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Fibrinogen__hours_since,4070,0.0018790899096216274,0.007718764311763138,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Platelets__hours_since,4070,0.0007984030820826362,0.0040567186081465105,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__count24h,4070,-0.00228908977496138,0.04721038409590782,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__count24h,4070,-0.00349532113086953,0.011258812668839156,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__count24h,4070,-0.00784251940531455,0.040876252524039855,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__count24h,4070,-0.0027700508161198688,0.011862887051592262,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__count24h,4070,-0.0023120693032812794,0.010130581395665686,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__count24h,4070,0.007979044277414292,0.01725339113060329,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__count24h,4070,0.001880862851273232,0.006979537608363359,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__count24h,4070,0.0028304299596878797,0.0028304299596878797,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,BaseExcess__count24h,4070,-3.932052519725513e-05,0.00011662021664319957,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HCO3__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,FiO2__count24h,4070,-0.001076415380488494,0.0035139896387906835,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,pH__count24h,4070,-0.00035538140699984994,0.004050574001568208,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,PaCO2__count24h,4070,-0.0011198712251217211,0.005386402590557078,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SaO2__count24h,4070,-0.00014616136359091924,0.000948625545945032,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,AST__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,BUN__count24h,4070,-0.00018528455906980873,0.0010336351894474722,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Alkalinephos__count24h,4070,0.00029884231225063297,0.00034560976952373106,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Calcium__count24h,4070,0.001112642342144742,0.00195333646970908,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Chloride__count24h,4070,-0.00021928990533172138,0.0002521735773194904,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Creatinine__count24h,4070,0.00013216947101403874,0.00024889019786121286,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Bilirubin_direct__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Glucose__count24h,4070,0.0026291167501964023,0.004512316163804952,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Lactate__count24h,4070,0.0003821875232503361,0.0005463361740875549,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Magnesium__count24h,4070,-0.00016975120201864565,0.0008459934054748957,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Phosphate__count24h,4070,-0.00030168492459298364,0.00853302953837925,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Potassium__count24h,4070,0.0003976112180267495,0.002182267623413346,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Bilirubin_total__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,TroponinI__count24h,4070,0.0003405214288763271,0.0006268134218687284,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Hct__count24h,4070,-0.000889192841907644,0.0015707597773344487,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Hgb__count24h,4070,-0.0013220026730455727,0.003504362655103274,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,PTT__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,WBC__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Fibrinogen__count24h,4070,0.000743165440665588,0.0016120728179413553,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Platelets__count24h,4070,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__mean6h,4070,-0.0011096399454651284,0.004758722083656223,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__min6h,4070,0.0005419340441568418,0.0040113369976384665,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__max6h,4070,-0.006567447736540461,0.014353111021772058,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__std6h,4070,-0.00020714835818824565,0.006535314330761141,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__slope6h,4070,6.241681870582515e-05,0.01062508787768928,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__mean12h,4070,0.0001431124262832451,0.005482630168942368,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__min12h,4070,-0.0012980962919901206,0.004690914248580524,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__max12h,4070,-0.021813776701337884,0.06685791445441931,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__std12h,4070,-0.002487518634468859,0.009941643297137395,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HR__slope12h,4070,1.591937308145328e-05,0.008145070388879756,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__mean6h,4070,-0.0005613556299946266,0.0030400309085431183,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__min6h,4070,-0.0012581076251170253,0.008242669272519775,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__max6h,4070,-0.00014813149675811757,0.0036270788081871194,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__std6h,4070,-0.0007499830178817324,0.005278531340283649,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__slope6h,4070,-6.773809649137787e-05,0.0005750078543633647,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__mean12h,4070,-0.0038297041196857532,0.012448330696360449,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__min12h,4070,-0.0019024816333649574,0.006562170192297836,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__max12h,4070,9.03771135954599e-05,0.002703891046286555,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__std12h,4070,-0.0013892060496605778,0.013996926629993422,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,O2Sat__slope12h,4070,-0.000988241630241033,0.004240890031398842,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__mean6h,4070,-0.009428301504982377,0.03357973090254032,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__min6h,4070,-0.0006183432823000334,0.008905715430449363,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__max6h,4070,-0.0033959675024966044,0.012396419527789776,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__std6h,4070,0.00022968943840983154,0.0020106036854116325,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__slope6h,4070,0.0002666418625983062,0.004627239385629933,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__mean12h,4070,-0.0012917252769827916,0.03608979564107756,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__min12h,4070,-0.001100575297765397,0.013100923398906814,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__max12h,4070,-0.003921215118498833,0.02994761144060282,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__std12h,4070,0.0020520924832475706,0.036660378235461186,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Temp__slope12h,4070,0.0006605866568285852,0.01521282958440315,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__mean6h,4070,0.0011304365711928025,0.006745671611042341,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__min6h,4070,0.0010167583296567298,0.018812261145977636,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__max6h,4070,-0.0039452229386086,0.013119020065830213,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__std6h,4070,-0.0015919527404654407,0.009404861596934462,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__slope6h,4070,-1.2096604045534824e-06,0.0009113424010264139,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__mean12h,4070,7.320545235613523e-05,0.004679943412989309,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__min12h,4070,-0.0005997893126352365,0.004382519923455185,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__max12h,4070,-0.0014652442776025404,0.008063566246611503,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__std12h,4070,-0.004648902958210941,0.01139365426689886,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,SBP__slope12h,4070,6.444714507763148e-05,0.003913555496937226,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__mean6h,4070,0.0032911851236567613,0.005522898576702122,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__min6h,4070,0.011752394160603788,0.02422089687575412,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__max6h,4070,0.0011307816826551858,0.0034772252580844137,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__std6h,4070,-0.0007536491494834925,0.005572340960460716,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__slope6h,4070,0.0001463603749931246,0.0005655285948851165,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__mean12h,4070,0.002557285820967939,0.006673466799596223,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__min12h,4070,0.009126769274756792,0.023579928633796807,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__max12h,4070,0.0024194516771129933,0.005648549547575884,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__std12h,4070,-0.0007335120774923919,0.004864185820454491,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,MAP__slope12h,4070,1.8032473207706468e-05,0.0003618241420495173,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__mean6h,4070,0.0019202666316812602,0.009148740078207731,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__min6h,4070,0.03786393519754334,0.04597232405662845,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__max6h,4070,0.004263132048755773,0.006206552875009857,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__std6h,4070,0.0010588999532192512,0.0021530106231845043,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__slope6h,4070,-0.00028260487782147544,0.0009811101888714026,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__mean12h,4070,0.013378009611496346,0.01449333482202954,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__min12h,4070,0.007073046372494915,0.012661781260591759,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__max12h,4070,0.00024431555943771094,0.008228891226435775,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__std12h,4070,-0.0002297872251566721,0.002589332107461236,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,DBP__slope12h,4070,0.006120233518812482,0.007957026202743233,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__mean6h,4070,-0.00841526711000537,0.021655005044739228,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__min6h,4070,-0.0012029863361392166,0.00755319114788251,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__max6h,4070,-9.215611842659593e-05,0.004109371338970091,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__std6h,4070,0.0010115073545594354,0.0019581614925841587,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__slope6h,4070,0.0,0.0,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__mean12h,4070,-0.008862467735707032,0.026111839843235438,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__min12h,4070,-0.01536485614075025,0.03275151005267753,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__max12h,4070,0.0010646165004340178,0.006686322984874708,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__std12h,4070,0.0021628684040971543,0.009308376172714053,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Resp__slope12h,4070,-0.00015910675560167843,0.005001724451910522,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__mean6h,4070,-0.006726174856286584,0.006726210843393906,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__min6h,4070,-0.015201326797746936,0.015201326797746936,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__max6h,4070,-0.0008770078965871143,0.0014519966488904489,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__std6h,4070,-0.0009536330235600102,0.000955365007279051,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__slope6h,4070,-0.0004527761957430289,0.00045484387241622235,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__mean12h,4070,-0.001180932102269479,0.0011926355131564187,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__min12h,4070,-0.0014100347962200785,0.0015073343146084213,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__max12h,4070,0.0005016147871888182,0.0005129402929208084,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__std12h,4070,-0.0005809502760653464,0.00059101231477338,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,EtCO2__slope12h,4070,-0.00012070658851380435,0.00012070658851380435,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Age,4070,9.651421179784438e-06,0.009428978889697829,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,Gender,4070,0.0006442746492823487,0.006484358375257237,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,HospAdmTime,4070,-0.08567688553344412,0.19322831469412616,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,unit__micu,4070,-0.0002685944568871701,0.0018660117400206703,unit,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,unit__sicu,4070,-0.010068086318876726,0.05557806526624542,unit,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,unit__unknown,4070,0.0013853774216154489,0.0077385191495856495,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,score__shock_index,4070,-0.002831306346946907,0.026384447182983762,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,score__sirs,4070,-0.016544553607498524,0.08814797756793324,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),not_alerted,feature,score__qsofa_partial,4070,0.00010017691091566077,0.0030839129957566623,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,group,last,14836,0.17490313275489444,0.882845972858841,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,group,measurement,14836,0.11892935213253295,0.9503108512381812,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,group,unit,14836,0.016440747489495342,0.057986711133528906,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,group,rolling,14836,0.12262256802925721,0.9076109282864342,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,group,static,14836,0.21033110024177906,0.363781770159393,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,group,score,14836,0.018766397467920165,0.1326451539162342,,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__last,14836,-0.0011238143876342137,0.00702565517475909,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__last,14836,0.00032546045651397464,0.003689503046626663,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__last,14836,0.013777941564211317,0.08404598308519827,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__last,14836,0.0003954320666746836,0.0018583348073701632,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__last,14836,0.010449921996256488,0.02175793298488779,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__last,14836,0.00042292153772231414,0.003530805071337661,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__last,14836,0.00022024816947797377,0.0015545939870787633,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__last,14836,-0.010022435385559475,0.010135305783952957,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,BaseExcess__last,14836,0.10021557588553649,0.1024019755366328,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HCO3__last,14836,0.000539752139248391,0.0027952004204135463,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,FiO2__last,14836,0.005019303189540112,0.01605985390320649,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,pH__last,14836,0.021006476543408113,0.03425102435163312,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,PaCO2__last,14836,0.02564430853297569,0.06267494237481702,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SaO2__last,14836,0.004444412343132036,0.010371531250503867,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,AST__last,14836,-0.0106992765690773,0.02045179557229092,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,BUN__last,14836,-0.0015700983635230407,0.10973144476848258,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Alkalinephos__last,14836,-0.01992565177670971,0.0623229490577535,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Calcium__last,14836,-0.0008129418435365109,0.0110643552765802,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Chloride__last,14836,-0.0031545631331484246,0.008195760007199045,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Creatinine__last,14836,-0.010724085170345229,0.052709036574228596,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Bilirubin_direct__last,14836,-0.0024250828264157187,0.005019254410413159,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Glucose__last,14836,0.0013655968148466133,0.010770101547532397,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Lactate__last,14836,3.7447133944319013e-06,0.007180712220983799,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Magnesium__last,14836,-0.00019669638150000073,0.005575928834669485,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Phosphate__last,14836,0.0007680123685087466,0.006574166473968171,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Potassium__last,14836,0.001164156878712438,0.0060852764018905795,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Bilirubin_total__last,14836,-0.004433868092094588,0.020254559457751675,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,TroponinI__last,14836,0.003349122266909527,0.0043371984051688494,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Hct__last,14836,0.002937838519209562,0.01402809526930648,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Hgb__last,14836,0.00013905375076514863,0.008968384987147174,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,PTT__last,14836,0.02063202801135326,0.02663826457243722,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,WBC__last,14836,0.026756637865782886,0.09830528006662154,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Fibrinogen__last,14836,0.001470735727197339,0.004261589195068606,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Platelets__last,14836,-0.0010570346569388806,0.03821917798092879,last,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__hours_since,14836,7.900602376234799e-05,0.002252940179628024,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__hours_since,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__hours_since,14836,0.0005921434850417953,0.0023389913275119515,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__hours_since,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__hours_since,14836,-0.0012028987930709349,0.007971202927025108,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__hours_since,14836,0.000579959232823459,0.0007304580727110024,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__hours_since,14836,-0.0010334976877801462,0.0028107379230400613,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__hours_since,14836,-0.043608418262348375,0.043609805081250314,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,BaseExcess__hours_since,14836,0.03291681232677896,0.03346076944593033,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HCO3__hours_since,14836,-0.0821872138541675,0.08388791600222777,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,FiO2__hours_since,14836,0.061619510059492746,0.10145366863678826,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,pH__hours_since,14836,0.056225352307064554,0.08493825274893259,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,PaCO2__hours_since,14836,0.07885570174124153,0.13953073897645282,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SaO2__hours_since,14836,0.0101410608850021,0.01845218538672732,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,AST__hours_since,14836,-0.012786003664616382,0.024721950663119125,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,BUN__hours_since,14836,-0.0008074886726974975,0.005105454114579644,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Alkalinephos__hours_since,14836,-0.006990166455302663,0.012688142210498894,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Calcium__hours_since,14836,0.0003078936859856886,0.0036476605764450224,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Chloride__hours_since,14836,-0.0013662065042708243,0.0018233744072836278,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Creatinine__hours_since,14836,-0.00017828551132709466,0.000656341329862408,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Bilirubin_direct__hours_since,14836,-0.0018610640713433797,0.002383441783440573,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Glucose__hours_since,14836,0.0006926279554417301,0.0010507007471055804,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Lactate__hours_since,14836,0.0032170170632381968,0.01657537958403913,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Magnesium__hours_since,14836,-0.000547280997922921,0.004758957994133957,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Phosphate__hours_since,14836,-0.002724897114250478,0.004520287346055277,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Potassium__hours_since,14836,0.003286729627533118,0.0172121684765709,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Bilirubin_total__hours_since,14836,0.0001405331680648398,0.0055349408540770395,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,TroponinI__hours_since,14836,-0.0008941646597863478,0.0023453558387524346,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Hct__hours_since,14836,0.005936218391899024,0.014615122345163689,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Hgb__hours_since,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,PTT__hours_since,14836,-0.007005094195191996,0.010359170838738243,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,WBC__hours_since,14836,-0.0006353336461617353,0.016423724447126007,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Fibrinogen__hours_since,14836,0.0010974937916567184,0.010232829155048985,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Platelets__hours_since,14836,0.0006491780868486324,0.004684165772908191,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__count24h,14836,0.010805335737434694,0.0771563907250794,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__count24h,14836,-0.0009152248664658796,0.012054353234779937,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__count24h,14836,-0.0016373333179936663,0.03739129839669812,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__count24h,14836,0.0014464738778847447,0.016091419456093985,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__count24h,14836,0.0009546567390294874,0.010805876957417785,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__count24h,14836,0.014671611259641894,0.023140588926652456,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__count24h,14836,0.0030363360843435588,0.014945265760357122,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__count24h,14836,0.0035816188557430267,0.0035816188557430267,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,BaseExcess__count24h,14836,-0.0004319140721131574,0.0007549312957536731,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HCO3__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,FiO2__count24h,14836,-0.0037329485609504816,0.006473766556991253,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,pH__count24h,14836,-0.0018809723261205243,0.006759496598950327,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,PaCO2__count24h,14836,-0.0024352946982299398,0.00785682189056049,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SaO2__count24h,14836,-6.682881418739081e-05,0.001331632764421154,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,AST__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,BUN__count24h,14836,-0.000449398690136559,0.001469929743736036,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Alkalinephos__count24h,14836,0.0002471882422027791,0.00040074525541609223,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Calcium__count24h,14836,0.0006335332821541926,0.002588654723052984,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Chloride__count24h,14836,-0.0002144291396406862,0.00023890300209601894,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Creatinine__count24h,14836,-1.6112286101025924e-05,0.0007492682198400098,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Bilirubin_direct__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Glucose__count24h,14836,0.0043792523258423454,0.006937660316087637,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Lactate__count24h,14836,0.0007544901420496668,0.0027486244790910145,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Magnesium__count24h,14836,-0.0003314910333054562,0.0011586277231896544,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Phosphate__count24h,14836,-0.0054153975069777096,0.014043890297233526,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Potassium__count24h,14836,9.534472941500234e-05,0.0023925029218768816,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Bilirubin_total__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,TroponinI__count24h,14836,0.0004557707100383237,0.0007059389970257113,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Hct__count24h,14836,-0.0008145909297226322,0.001481309715506547,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Hgb__count24h,14836,-0.0014888438631157322,0.0038938809478366704,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,PTT__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,WBC__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Fibrinogen__count24h,14836,0.0002224694507604564,0.0025569121055826704,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Platelets__count24h,14836,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__mean6h,14836,0.00030472153715594737,0.006233191771542333,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__min6h,14836,0.0013620970773293006,0.004320963464596797,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__max6h,14836,-0.0009564851980412938,0.018113572539783164,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__std6h,14836,0.00043439910561919245,0.007187616392335395,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__slope6h,14836,-1.3381070216698828e-05,0.010846298063731366,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__mean12h,14836,0.0012142545802693824,0.006402754800278035,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__min12h,14836,0.0001274609847600488,0.007785338556560033,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__max12h,14836,-0.0008199280194033845,0.07012907581250447,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__std12h,14836,-0.0004952265188183064,0.010769810888826038,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HR__slope12h,14836,-7.693902369108963e-05,0.009412420490532532,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__mean6h,14836,-0.0001204066793101027,0.0032356745447782867,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__min6h,14836,-0.0004209082212182949,0.008746917349037157,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__max6h,14836,0.00015154758328092928,0.0032587978904456403,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__std6h,14836,-0.0004016044430666337,0.005403786290680924,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__slope6h,14836,-1.0365590143440986e-05,0.0006252816290955935,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__mean12h,14836,-0.0014230769935666067,0.012959325943690397,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__min12h,14836,-0.00030773829413697557,0.008716434205907746,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__max12h,14836,0.0002378773185439731,0.004048753170948906,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__std12h,14836,-0.0009321167863701906,0.015795942895002472,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,O2Sat__slope12h,14836,-0.0005070466444309856,0.004166624886764223,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__mean6h,14836,0.008862620063548769,0.0494678977254968,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__min6h,14836,0.0021058091984537427,0.01049241467569355,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__max6h,14836,0.0016917904657906364,0.01619669270045032,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__std6h,14836,0.0003762791732316677,0.0018831856974670222,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__slope6h,14836,0.001420875154192373,0.004904196216704597,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__mean12h,14836,0.011313495006474683,0.04290055973116233,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__min12h,14836,0.0028526547488549455,0.015329180299892081,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__max12h,14836,0.01059101033705127,0.04052990176117678,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__std12h,14836,0.004394806138157133,0.03722421033282175,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Temp__slope12h,14836,0.00020409686927233797,0.016820836598601504,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__mean6h,14836,0.001626716649880026,0.008429847761243883,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__min6h,14836,0.0037043270551170835,0.021631546094726957,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__max6h,14836,-0.0031757025953283065,0.014124487314759805,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__std6h,14836,-0.0011575383885589778,0.009547587308055563,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__slope6h,14836,4.930890799072111e-06,0.0008772207567400571,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__mean12h,14836,0.000867299156753568,0.0078179035469941,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__min12h,14836,0.0003961868310365902,0.007144944893963209,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__max12h,14836,-0.0005922235961779517,0.008372969067826823,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__std12h,14836,-0.003333328639027031,0.010767797122940579,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,SBP__slope12h,14836,-9.91505554282096e-05,0.00406971161855708,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__mean6h,14836,0.0036522575088527953,0.005834187965323466,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__min6h,14836,0.015669771494409193,0.029628142351356627,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__max6h,14836,0.001204430357103488,0.003754709010982604,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__std6h,14836,-0.00019452592533146813,0.006650299708715124,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__slope6h,14836,0.00027003270344193504,0.0010711407957442343,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__mean12h,14836,0.0035040914634881497,0.006916277622380713,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__min12h,14836,0.013861355578640929,0.02674102099433767,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__max12h,14836,0.002458608015822709,0.006528380803395528,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__std12h,14836,-0.00019839976875449892,0.0061653431266721894,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,MAP__slope12h,14836,8.165886192499736e-06,0.0005249049985094966,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__mean6h,14836,0.0026762970377837486,0.00865876283502505,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__min6h,14836,0.03560509050042068,0.04270874507890169,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__max6h,14836,0.004010358320382725,0.006070927827933281,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__std6h,14836,0.001442294378828177,0.0027225220784724584,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__slope6h,14836,-0.0004093886598522455,0.0010277077398295976,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__mean12h,14836,0.01406672508975039,0.01576098139622343,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__min12h,14836,0.009403586390488885,0.01438391490562547,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__max12h,14836,0.0003185660464777365,0.009815808111535353,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__std12h,14836,-0.00011262473170839927,0.002242106914764803,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,DBP__slope12h,14836,0.006746626490242742,0.008610267399711855,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__mean6h,14836,-0.002953763668826821,0.023933813540639316,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__min6h,14836,0.00018488313984835325,0.007436849274262465,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__max6h,14836,0.00020036339769024397,0.0033997968942853746,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__std6h,14836,0.0007134747147284706,0.0016059149793024214,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__slope6h,14836,0.0,0.0,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__mean12h,14836,-0.0002731506062381082,0.027518594859231638,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__min12h,14836,-0.0051089132608578836,0.036176561351648394,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__max12h,14836,0.0017662947362525596,0.007358968208214362,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__std12h,14836,0.003066876557050381,0.01177352362685795,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Resp__slope12h,14836,-4.865922628804983e-05,0.005648388635328479,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__mean6h,14836,-0.0071099854301211575,0.0071100119961280865,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__min6h,14836,-0.015460079611219714,0.01546046858791598,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__max6h,14836,-0.0009638600749078195,0.0014516149843589708,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__std6h,14836,-0.0014549631800808258,0.0014645816412932257,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__slope6h,14836,-0.0003127389918911027,0.00031366825135080965,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__mean12h,14836,-0.0016650021442924199,0.0016959409413409583,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__min12h,14836,-0.0011330518494550095,0.0014487367877631142,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__max12h,14836,0.0005133499269936642,0.0005444597149855553,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__std12h,14836,-0.0005521692278711446,0.000589465517195347,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,EtCO2__slope12h,14836,-0.0001717440165747802,0.0001717440165747802,rolling,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Age,14836,0.0020167920254376263,0.01212898254925865,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,Gender,14836,0.0006780918796684027,0.006922801241629203,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,HospAdmTime,14836,0.20763621633667304,0.3447299863685052,static,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,unit__micu,14836,0.00015339772280020613,0.0023657264380778672,unit,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,unit__sicu,14836,0.016287349766695138,0.05562098469545104,unit,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,unit__unknown,14836,0.004966827059416446,0.009823706177936717,measurement,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,score__shock_index,14836,0.0037071930790069873,0.03076813598870868,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,score__sirs,14836,0.014632919674185388,0.09947928583626572,score,explore80,True
+B->A,lgbm_B,A80 non-septic (imported),all,feature,score__qsofa_partial,14836,0.0004262847147277886,0.0023977320912597997,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,group,last,5221,0.14788039691573718,0.9285502740617613,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,group,measurement,5221,0.040052192748442676,0.7258436614513187,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,group,unit,5221,0.005300876046047211,0.04240351762900043,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,group,rolling,5221,0.1343403601559889,1.0364966622030578,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,group,static,5221,0.17876163176785392,0.34628078484538066,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,group,score,5221,0.03370398427811848,0.14180514821063783,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__last,5221,0.0015191092021965668,0.009353239527491893,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__last,5221,0.0001541694523185513,0.0030551053530611786,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__last,5221,0.013613285954740165,0.08671512939301403,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__last,5221,0.00045900847020668463,0.007074294874805864,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__last,5221,0.0008653930806528302,0.01128318708023162,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__last,5221,0.0004186452880626428,0.003420566737671002,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__last,5221,0.00011331796210904074,0.0010746977529903813,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__last,5221,0.003623286417475171,0.028507453316660297,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,BaseExcess__last,5221,0.0019388061834098441,0.007015649634408304,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HCO3__last,5221,0.00019891841992127844,0.00042656000109155825,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,FiO2__last,5221,0.005873036424273704,0.031715893172366894,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,pH__last,5221,0.008349269504507385,0.031958548534294716,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,PaCO2__last,5221,0.008191259557528953,0.05441371592079838,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SaO2__last,5221,0.002147629144526062,0.02160160295361149,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,AST__last,5221,0.005079519092287586,0.02486928031151472,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,BUN__last,5221,0.01560014325313925,0.11163350244030919,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Alkalinephos__last,5221,0.016327718539104395,0.06744975925995639,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Calcium__last,5221,0.0011007904676625688,0.01550996509893436,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Chloride__last,5221,0.0005273442990188864,0.0035752780001502464,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Creatinine__last,5221,0.008487582086053564,0.05260058396431612,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Bilirubin_direct__last,5221,0.0019983696763485473,0.008495694116720028,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Glucose__last,5221,0.0027654338168912533,0.017594757597551035,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Lactate__last,5221,0.0002661844225389347,0.013772835153632366,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Magnesium__last,5221,0.000494993939843197,0.014603262884633214,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Phosphate__last,5221,0.0015410632014876034,0.013461039919264662,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Potassium__last,5221,0.0013276054231749139,0.014143083088924672,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Bilirubin_total__last,5221,0.012426564154029424,0.04328872325262375,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,TroponinI__last,5221,0.0018793565288867456,0.00980045684689286,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Hct__last,5221,0.00046692557386874596,0.01638801553701693,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Hgb__last,5221,0.0004963095886096937,0.022202207221121813,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,PTT__last,5221,0.005116746940767798,0.014090793077465748,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,WBC__last,5221,0.014709182266610466,0.10483623307041141,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Fibrinogen__last,5221,0.0019380833379237703,0.006510717979532862,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Platelets__last,5221,0.007865345245560956,0.05610844098829121,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__hours_since,5221,-0.00033798224463047177,0.0026241774554727633,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__hours_since,5221,-8.193216174294461e-05,0.0005236656557893822,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__hours_since,5221,0.0003446048595237623,0.0013758126951749512,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__hours_since,5221,-1.0037115744098456e-05,0.00011363363417589364,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__hours_since,5221,-0.0015116737098710541,0.007896760764881801,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__hours_since,5221,-0.00014270753583685031,0.0007809135780846431,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__hours_since,5221,5.487879500817325e-05,0.003267478193632937,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__hours_since,5221,0.005470947463486905,0.08442752640244335,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,BaseExcess__hours_since,5221,0.0012378348580484695,0.002828417648985588,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HCO3__hours_since,5221,-0.0013685347111950285,0.002830170860038879,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,FiO2__hours_since,5221,0.0019339927040452059,0.03500199832934949,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,pH__hours_since,5221,0.0032008528923477,0.04504512191553614,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,PaCO2__hours_since,5221,0.0065207939925684,0.0845141228252454,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SaO2__hours_since,5221,0.0025877314684665522,0.021420701177350853,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,AST__hours_since,5221,0.002314091260720528,0.022427084173282118,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,BUN__hours_since,5221,0.00041219273480428586,0.00391663858057793,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Alkalinephos__hours_since,5221,-0.00038608445989205713,0.018132309975115297,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Calcium__hours_since,5221,0.0002054976273705185,0.0053493233248187244,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Chloride__hours_since,5221,0.00032463060380323415,0.0023611861931560293,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Creatinine__hours_since,5221,0.00010038120355391186,0.004994003057888464,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Bilirubin_direct__hours_since,5221,-7.196134649960842e-05,0.0038879646767684423,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Glucose__hours_since,5221,0.0009852000007532517,0.004073439344763568,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Lactate__hours_since,5221,-0.0006049160753866078,0.011983827148338339,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Magnesium__hours_since,5221,0.0006187454003771672,0.005913748271155666,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Phosphate__hours_since,5221,-0.0008416630838119489,0.006414107423324437,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Potassium__hours_since,5221,0.00037917479215328847,0.013399725646536974,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Bilirubin_total__hours_since,5221,0.000953095668219052,0.01844801652508108,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,TroponinI__hours_since,5221,-0.0024938860446758874,0.010201286064109978,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Hct__hours_since,5221,0.0006673637606578101,0.0180156546000798,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Hgb__hours_since,5221,0.00010169815385111273,0.0017113422530992879,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,PTT__hours_since,5221,-0.0017457612034254995,0.016010408464984627,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,WBC__hours_since,5221,0.001403130926707188,0.020758339083627966,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Fibrinogen__hours_since,5221,5.7736960552239356e-05,0.006512975804504491,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Platelets__hours_since,5221,0.0002682003236372076,0.00827790759766529,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__count24h,5221,0.0059692641898950365,0.04937031708935018,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__count24h,5221,0.0002288019236811322,0.010240534334304056,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__count24h,5221,0.0008347999021483212,0.027029564428156908,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__count24h,5221,0.0009993944340238353,0.017062849171879835,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__count24h,5221,0.0013155582185261593,0.008391497393863958,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__count24h,5221,-0.00020052802972525319,0.012385998084552666,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__count24h,5221,0.004879270344062611,0.03539998752275339,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__count24h,5221,0.0019977785359483946,0.004942188063050954,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,BaseExcess__count24h,5221,9.423323615224046e-06,1.995692290093684e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HCO3__count24h,5221,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,FiO2__count24h,5221,0.0005110684316492228,0.0044243794722004706,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,pH__count24h,5221,0.0018162666228095762,0.005302295112670017,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,PaCO2__count24h,5221,0.0005764334923323476,0.0038258202704881373,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SaO2__count24h,5221,0.0002072411746502067,0.002503794008196533,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,AST__count24h,5221,5.304923699274185e-06,7.960578060820753e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,BUN__count24h,5221,-6.613531381466184e-05,0.0021022163888685043,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Alkalinephos__count24h,5221,-7.680004633518516e-05,0.0009418929191271628,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Calcium__count24h,5221,-0.00045048640931843917,0.0044468876612408096,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Chloride__count24h,5221,-0.0002045561132632417,0.0015733898225953709,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Creatinine__count24h,5221,-0.00025753679217362135,0.0045296623785125775,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Bilirubin_direct__count24h,5221,2.78151362629106e-05,0.00013147993414742838,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Glucose__count24h,5221,0.0013045003626227342,0.007826435929884475,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Lactate__count24h,5221,0.0001509870950365645,0.0019796844374771454,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Magnesium__count24h,5221,-3.642577708287387e-05,0.0009203516442946149,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Phosphate__count24h,5221,-0.00032547213472945127,0.004989224578671087,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Potassium__count24h,5221,0.00011668876540501292,0.0015064889813681483,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Bilirubin_total__count24h,5221,-7.274467703672091e-05,0.0007320516852001239,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,TroponinI__count24h,5221,-8.601213602657714e-05,0.0016647915565520695,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Hct__count24h,5221,-3.265465425917676e-05,0.0007374829366650351,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Hgb__count24h,5221,0.00014503390940219814,0.0028546578399149705,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,PTT__count24h,5221,7.16643298156461e-05,0.0005095256522430208,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,WBC__count24h,5221,5.9380739296081016e-05,0.00019588182841230614,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Fibrinogen__count24h,5221,6.985930650831779e-05,0.003304850110836926,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Platelets__count24h,5221,7.012471890355071e-05,0.0009564754522845682,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__mean6h,5221,0.0008298697828149588,0.006374129867409297,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__min6h,5221,0.0013020207359891146,0.006038737954231005,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__max6h,5221,0.0043400307727375935,0.023750420469277177,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__std6h,5221,0.0005483380994076852,0.010533373785604441,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__slope6h,5221,-0.00011183317505828814,0.010907211413577521,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__mean12h,5221,0.001695591259953212,0.010645636376939773,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__min12h,5221,0.0011839446557185052,0.008676524491263856,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__max12h,5221,0.009059213676521276,0.06230524484326328,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__std12h,5221,0.0013374632663660244,0.012909985214835244,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HR__slope12h,5221,1.593938648991921e-05,0.011232607195990592,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__mean6h,5221,0.0009186197795309063,0.005656385120554201,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__min6h,5221,0.0008962218198356068,0.008512110788295797,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__max6h,5221,0.0002449520469005472,0.003944049909761606,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__std6h,5221,0.00029722463687477147,0.005896962208482119,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__slope6h,5221,3.479068034614477e-05,0.0010074380470583507,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__mean12h,5221,0.0023470044449289324,0.019483535674865517,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__min12h,5221,0.001279078489497275,0.011804589343201959,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__max12h,5221,7.105228427705464e-05,0.005367581976378094,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__std12h,5221,0.0006786078719395549,0.017157843852789702,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,O2Sat__slope12h,5221,0.00011813047393439235,0.01040707628663247,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__mean6h,5221,0.00941415298351171,0.03813729035878007,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__min6h,5221,0.002481445080043823,0.012815961912085774,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__max6h,5221,0.006071679782426941,0.02382192062097121,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__std6h,5221,0.00019768489597735608,0.0011359098471698153,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__slope6h,5221,0.00023732806639559717,0.0010487569151435105,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__mean12h,5221,0.009825333669182245,0.042830693770650866,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__min12h,5221,0.0031668502950616497,0.016550833267755766,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__max12h,5221,0.010576864100467168,0.05565617083907147,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__std12h,5221,0.0014411876582998092,0.026413843646685472,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Temp__slope12h,5221,0.0011299576394868491,0.03555394224922572,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__mean6h,5221,0.0014510908373762434,0.011969447263225906,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__min6h,5221,0.004767405040584154,0.024576481410657564,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__max6h,5221,0.0006027074892661222,0.012611127552702774,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__std6h,5221,0.00012102229399439578,0.007914480943401516,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__slope6h,5221,-2.0813534747638957e-05,0.0021846572947608785,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__mean12h,5221,0.001583073349062299,0.0077607000242109715,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__min12h,5221,0.00145134113941007,0.009467437469058619,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__max12h,5221,0.0006348008824152813,0.018571304803144322,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__std12h,5221,0.0013117380227583957,0.014809941366619133,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,SBP__slope12h,5221,0.0005013437490345898,0.008421820532135265,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__mean6h,5221,0.000731673673202041,0.006267349220057408,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__min6h,5221,0.003731282668053951,0.029834885444081836,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__max6h,5221,0.0009032759209200536,0.006728674826568002,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__std6h,5221,0.0003619998924476946,0.008006005487298263,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__slope6h,5221,2.7847957120831677e-06,0.0002150752134242905,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__mean12h,5221,0.0014862295906005183,0.007214227049068331,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__min12h,5221,0.003538055527522583,0.01637390563505377,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__max12h,5221,0.00043708979980921125,0.014399673260687071,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__std12h,5221,-0.00010942125666055434,0.008881215475611628,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,MAP__slope12h,5221,6.735923480504099e-05,0.002406489783151247,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__mean6h,5221,0.0009669777924734408,0.009850727150092926,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__min6h,5221,0.0047006428295060555,0.03286617238353598,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__max6h,5221,0.0012292533779906007,0.0079814899100739,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__std6h,5221,0.00010986580424663882,0.0027426075238185434,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__slope6h,5221,-4.377374873285138e-05,0.0009172206728529176,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__mean12h,5221,0.0013507223203011347,0.0077466707884843305,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__min12h,5221,0.0029454628829838968,0.012718270217150236,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__max12h,5221,0.001192847179705794,0.015030517141152059,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__std12h,5221,0.0002877006809950882,0.004135463223624109,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,DBP__slope12h,5221,0.0002983399996777863,0.0024542794502463673,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__mean6h,5221,0.0015208198733355415,0.01685509330097099,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__min6h,5221,0.0014000674031483837,0.011548317512408236,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__max6h,5221,0.001244026366519356,0.009400851146817176,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__std6h,5221,0.00014976660531613222,0.004072492166013801,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__slope6h,5221,-6.160929186625316e-05,0.0024266504535851593,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__mean12h,5221,0.005308763452038147,0.029942254314463117,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__min12h,5221,0.006642883538416841,0.042729970246672855,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__max12h,5221,0.0010805840623006396,0.009284475006519369,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__std12h,5221,0.000627529009431331,0.015602701075444687,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Resp__slope12h,5221,0.0017860282341264412,0.014238961814434866,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__mean6h,5221,0.0018065094071248661,0.01504136614562438,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__min6h,5221,0.0023826518535198862,0.0223403148817013,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__max6h,5221,0.0007423664529656495,0.007502198616114028,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__std6h,5221,0.000258782077183091,0.00394008337817837,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__slope6h,5221,-9.900493849476293e-05,0.0013534778469273569,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__mean12h,5221,0.00022282456172404658,0.0010032452086271195,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__min12h,5221,0.0001068420852219877,0.003209375376476085,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__max12h,5221,0.0006028246172560872,0.002260741260141999,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__std12h,5221,0.0003275682995042521,0.0015930891029392025,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,EtCO2__slope12h,5221,6.931309264478954e-05,0.0005159165850958905,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Age,5221,0.0018580512495241426,0.019459363933291653,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,Gender,5221,0.0002256685029217239,0.01157601790171162,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,HospAdmTime,5221,0.17667791201540806,0.31524540301037746,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,unit__micu,5221,0.0016359403182620016,0.00635995604479355,unit,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,unit__sicu,5221,0.003664935727785209,0.03604356158420687,unit,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,unit__unknown,5221,-5.0751806030385214e-05,0.007521652713005601,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,score__shock_index,5221,0.007585774567132036,0.03362695213619013,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,score__sirs,5221,0.026118209710986436,0.10817819607444769,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),alerted,feature,score__qsofa_partial,5221,0.0,0.0,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,group,last,9865,-0.20306330803331002,0.6682064217440884,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,group,measurement,9865,-0.09198383571770165,0.4821886175496569,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,group,unit,9865,0.0016292720993306782,0.037198376869274644,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,group,rolling,9865,-0.10808197739668389,0.8532064957978925,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,group,static,9865,-0.15703996898506395,0.2262186219189216,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,group,score,9865,-0.041738554028425155,0.12303420657154074,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__last,9865,-0.0015623029141443002,0.005739459963787106,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__last,9865,-8.168648661371035e-05,0.0024990875234801786,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__last,9865,-0.01573827325904085,0.05852937559872501,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__last,9865,-0.0008532364547085955,0.006096424363140001,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__last,9865,-0.001555095363527185,0.009564844521925367,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__last,9865,-0.00027276737333233926,0.003243686727001349,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__last,9865,-5.539783473244291e-05,0.0006022064846760215,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__last,9865,-0.010145826104630974,0.020785122313627943,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,BaseExcess__last,9865,-0.0022132059168227507,0.0030088882664316167,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HCO3__last,9865,9.936907767638463e-05,0.00014704093300067328,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,FiO2__last,9865,-0.010287563335893379,0.02003993573926149,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,pH__last,9865,-0.011023093500787222,0.021413116621379506,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,PaCO2__last,9865,-0.02298671071010627,0.042036545673762825,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SaO2__last,9865,-0.008113426305661465,0.01564386605037851,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,AST__last,9865,-0.006996621959415193,0.018460749833276988,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,BUN__last,9865,-0.03081484585970173,0.0884159382942485,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Alkalinephos__last,9865,-0.017854176679992,0.04579769719118688,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Calcium__last,9865,-5.861719554796171e-05,0.011833821062803094,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Chloride__last,9865,0.000647842090640802,0.0019092494788697395,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Creatinine__last,9865,-0.009063825119070256,0.039711949865437045,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Bilirubin_direct__last,9865,-0.0024754018732002256,0.004890097955427012,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Glucose__last,9865,-0.00012679075024148357,0.017782534837244193,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Lactate__last,9865,-0.0026864078203710706,0.007863778584073274,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Magnesium__last,9865,-0.0012700522759625515,0.011345912744233126,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Phosphate__last,9865,-0.00041286341980127937,0.008328678694406021,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Potassium__last,9865,0.0015085583645549551,0.01238615485595954,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Bilirubin_total__last,9865,-0.011480664148862832,0.030232514040938515,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,TroponinI__last,9865,0.0004896332332747305,0.006739171117454839,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Hct__last,9865,-0.0017228779823689729,0.011463046682255564,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Hgb__last,9865,-0.002611640690201763,0.019521185258978495,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,PTT__last,9865,-0.0014176516488060133,0.00817418264043471,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,WBC__last,9865,-0.01993364203005989,0.07224625868207882,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Fibrinogen__last,9865,0.0013546093712131352,0.0030240352444283825,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Platelets__last,9865,-0.013348655157065327,0.038729863899776076,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__hours_since,9865,0.000739716551462759,0.0036417601722717094,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__hours_since,9865,6.26970890355346e-05,0.0006525020684556812,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__hours_since,9865,0.0001300573745747613,0.0011439377505550001,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__hours_since,9865,-1.0330728068259496e-05,0.00017544337597856472,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__hours_since,9865,0.0012515391801294158,0.009137185570529217,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__hours_since,9865,4.949423023711955e-05,0.0009273573909084387,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__hours_since,9865,-5.9080225293969255e-05,0.002996150702690205,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__hours_since,9865,-0.03440551382043319,0.05091896988876231,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,BaseExcess__hours_since,9865,-0.0006746526777077988,0.0010636622440141925,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HCO3__hours_since,9865,0.00040812209649282124,0.0008967689357846985,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,FiO2__hours_since,9865,-0.011704584524030625,0.0233537360625412,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,pH__hours_since,9865,-0.012058325085850296,0.02573547987253563,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,PaCO2__hours_since,9865,-0.024543539160372017,0.05353014388072345,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SaO2__hours_since,9865,-0.005560928255931294,0.013431846107799558,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,AST__hours_since,9865,-0.007681622357808173,0.015681068352192355,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,BUN__hours_since,9865,0.00025626262606325906,0.0030747585292619215,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Alkalinephos__hours_since,9865,-0.008355559730636434,0.012302494286181439,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Calcium__hours_since,9865,0.0002401384351370965,0.003922832316130467,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Chloride__hours_since,9865,0.0006001805307960616,0.0012869761984173225,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Creatinine__hours_since,9865,0.0007207911101526078,0.004072243447258191,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Bilirubin_direct__hours_since,9865,-0.0017195293097639003,0.0023267770476102,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Glucose__hours_since,9865,-0.00048774617645832343,0.005127207334137954,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Lactate__hours_since,9865,-0.003910339494334512,0.008117852924523486,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Magnesium__hours_since,9865,-0.00013500914558394787,0.0041416163626478075,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Phosphate__hours_since,9865,-0.0022547391670818544,0.004453518746341756,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Potassium__hours_since,9865,0.0018556214123728572,0.01121311842538982,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Bilirubin_total__hours_since,9865,-0.004249513897099449,0.010783902162275589,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,TroponinI__hours_since,9865,-0.003697901103603214,0.006784492962121979,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Hct__hours_since,9865,0.00039589074919107726,0.015398222093517704,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Hgb__hours_since,9865,7.417468535670464e-05,0.0011746415850197218,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,PTT__hours_since,9865,-0.006033782591323213,0.00925952401207164,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,WBC__hours_since,9865,-0.00024408872026662702,0.015624860573353322,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Fibrinogen__hours_since,9865,0.000716342662731712,0.0028189008001180587,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Platelets__hours_since,9865,-0.00014945091616489414,0.0067884865910030606,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__count24h,9865,0.0025278635655429714,0.02314128917246648,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__count24h,9865,0.0012317595364043194,0.009553375377489227,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__count24h,9865,0.0024104348998107202,0.02535243906510332,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__count24h,9865,0.0007050429806208675,0.013767034107769634,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__count24h,9865,-0.0009807298945776542,0.006282400454433861,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__count24h,9865,0.0007567740448627911,0.010938613853204694,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__count24h,9865,0.005842631930766453,0.01635749204167743,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__count24h,9865,0.00231365356941961,0.002784657688303036,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,BaseExcess__count24h,9865,-3.6618523177099557e-06,5.237618425563321e-06,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HCO3__count24h,9865,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,FiO2__count24h,9865,0.001064367189021457,0.002519652342663037,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,pH__count24h,9865,0.0020254714615937698,0.0025932026101794835,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,PaCO2__count24h,9865,0.0011667633584594062,0.0018198453931348635,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SaO2__count24h,9865,0.00070959790705473,0.0013444116129357883,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,AST__count24h,9865,1.3837964025594385e-05,4.150033100898769e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,BUN__count24h,9865,0.00034115455435645146,0.001091706537636754,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Alkalinephos__count24h,9865,0.00017822199843132,0.0005640043519121414,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Calcium__count24h,9865,0.0008666436175881546,0.0033757469139378445,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Chloride__count24h,9865,0.00024013861512538223,0.0005886732454957283,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Creatinine__count24h,9865,0.0008394161322426885,0.002850468741618473,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Bilirubin_direct__count24h,9865,-2.939854086510822e-06,3.907027550455282e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Glucose__count24h,9865,0.0016673912811164936,0.005172682172807682,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Lactate__count24h,9865,0.0004941276875146484,0.0010596188413397696,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Magnesium__count24h,9865,0.0002493119614421613,0.0008317687115234705,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Phosphate__count24h,9865,0.000787206967044023,0.0033381883333390033,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Potassium__count24h,9865,0.00037220251681080067,0.0009970070212598563,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Bilirubin_total__count24h,9865,0.00013958425879555275,0.00042124171105683086,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,TroponinI__count24h,9865,0.00010258786133450116,0.001304696018881863,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Hct__count24h,9865,0.00010466214225068947,0.0004587704996415201,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Hgb__count24h,9865,0.000704381192408471,0.0016224110107479035,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,PTT__count24h,9865,0.00010847484988638774,0.00025014706957005814,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,WBC__count24h,9865,3.3334564356783036e-05,0.00010336973130190418,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Fibrinogen__count24h,9865,0.0006840858412187553,0.0015713707878412765,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Platelets__count24h,9865,0.0001687118351994508,0.0005080343760492836,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__mean6h,9865,-0.000463268012111217,0.004320112175281323,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__min6h,9865,-0.00026486960235778294,0.0042123050894226416,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__max6h,9865,-0.004177196106914716,0.01941370947993719,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__std6h,9865,0.0004872386854012599,0.009526335359493678,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__slope6h,9865,0.0006909808517873655,0.01088726295236633,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__mean12h,9865,3.2063773936569137e-05,0.009993010898909358,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__min12h,9865,-0.0004353312955729294,0.005400255632458288,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__max12h,9865,-0.01276948575510906,0.05707747919557141,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__std12h,9865,-0.00027741546027445986,0.011646086630573016,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HR__slope12h,9865,-0.000324915577138512,0.010488711563482746,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__mean6h,9865,0.0004338445586066486,0.004269883244614329,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__min6h,9865,-0.0002718245356165277,0.007567071207024,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__max6h,9865,-0.00018320557622852882,0.0029703202422705593,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__std6h,9865,-3.0021900773905782e-05,0.004667057682397545,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__slope6h,9865,6.284891064019986e-05,0.0010816755285516972,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__mean12h,9865,-0.0014060362483022898,0.018976261470329426,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__min12h,9865,-0.0007650116718596714,0.0085227104055211,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__max12h,9865,2.049057281711853e-05,0.0030306339425442376,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__std12h,9865,-0.0008674961691369774,0.012607683329644126,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,O2Sat__slope12h,9865,-0.0001399989491946862,0.01110361890193853,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__mean6h,9865,-0.008177043687530063,0.02271904183136127,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__min6h,9865,-0.0024022164451246867,0.00866283135175544,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__max6h,9865,-0.005505366363276418,0.015101898312162512,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__std6h,9865,8.11630286951295e-05,0.0009222935493373232,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__slope6h,9865,0.00010931521574709545,0.0006656211163546006,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__mean12h,9865,-0.006636994154234352,0.03425142825258475,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__min12h,9865,-0.002652978669494329,0.012468437374231837,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__max12h,9865,-0.010841838087804204,0.04026815912795344,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__std12h,9865,-0.001457282781089626,0.026015029418796225,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Temp__slope12h,9865,0.0025540232034242183,0.03259272949913482,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__mean6h,9865,-0.0012013027333838393,0.010064695174946186,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__min6h,9865,-0.0026139768517794786,0.02096630242805362,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__max6h,9865,-0.0007934500076530724,0.010454297005205665,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__std6h,9865,-7.469917072620779e-05,0.006986488441390378,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__slope6h,9865,-0.00011106586576596541,0.002168611096783867,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__mean12h,9865,0.0003615921740355708,0.005599573105128894,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__min12h,9865,-0.0012625566826327513,0.007086212673970262,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__max12h,9865,-0.0005467029099192804,0.017401608303562858,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__std12h,9865,-0.0005327258230425538,0.012949078276180762,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,SBP__slope12h,9865,0.0012010203756423568,0.009355786568034706,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__mean6h,9865,-0.0005368573176488527,0.005532508190146835,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__min6h,9865,-0.0016026554387873564,0.024700239780819956,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__max6h,9865,-0.00043435524434684873,0.005768711898502695,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__std6h,9865,8.325792797042822e-05,0.006632339455208103,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__slope6h,9865,1.2639332478263373e-05,0.00022210212092777732,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__mean12h,9865,-0.0009144987380534643,0.005667089822996485,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__min12h,9865,-0.001193377233200421,0.011940161287390245,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__max12h,9865,-0.0023350607646061314,0.014476895858877264,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__std12h,9865,-0.0005311384499779401,0.007235271033812478,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,MAP__slope12h,9865,0.00034334735934038284,0.002258966975846433,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__mean6h,9865,-0.0008541570974041077,0.009971731127474065,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__min6h,9865,-0.003756700673449817,0.029826479717658862,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__max6h,9865,-0.00014141844010060812,0.007396382184292272,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__std6h,9865,6.45598734168738e-05,0.002656836645349168,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__slope6h,9865,-2.0066521217673877e-05,0.0009625398052021948,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__mean12h,9865,-0.00038801151613897185,0.006568896843674831,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__min12h,9865,-0.0004590413896160694,0.01060015513927873,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__max12h,9865,-0.00010351264487576614,0.012600241200009929,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__std12h,9865,0.0001086199984104303,0.003536019062239877,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,DBP__slope12h,9865,0.0004903071085002377,0.0022732154440813423,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__mean6h,9865,-0.0031127814383038344,0.012799367787684668,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__min6h,9865,-0.0014630950323336737,0.010353823994103267,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__max6h,9865,-0.0008571707191945929,0.007605449861369992,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__std6h,9865,0.00031078902101873575,0.0035833357148868953,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__slope6h,9865,1.5050939056578803e-05,0.002454133082990953,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__mean12h,9865,-0.0063820480048793135,0.023733870617502793,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__min12h,9865,-0.003915516355988106,0.03856840279922476,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__max12h,9865,-0.0010710094653435076,0.006619676978359945,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__std12h,9865,-0.0003299527092907915,0.01293248101363426,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Resp__slope12h,9865,0.0014340486825416233,0.014382542327575803,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__mean6h,9865,-0.005463277503931399,0.00902922251535859,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__min6h,9865,-0.00781756132235601,0.01335340585944025,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__max6h,9865,-0.002921973216890587,0.004951766135400924,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__std6h,9865,-0.0012522695796758918,0.0020721438423319666,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__slope6h,9865,-0.0005481374072815063,0.0007551551048131204,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__mean12h,9865,-4.74659544172299e-05,0.0005340284910767544,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__min12h,9865,-0.0009124694607375387,0.002034176500351331,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__max12h,9865,-0.0002964539359781884,0.0011236719122114443,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__std12h,9865,-3.401140697863333e-05,0.0007637148868045056,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,EtCO2__slope12h,9865,-9.685691309805503e-05,0.0002670349397197693,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Age,9865,-2.0425478356464007e-05,0.015335681128832327,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,Gender,9865,-0.0006508330261122933,0.01187849792990991,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,HospAdmTime,9865,-0.15636871048059517,0.19900444286017938,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,unit__micu,9865,0.00036050790660205307,0.0044634288440022155,unit,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,unit__sicu,9865,0.0012687641927286249,0.03273494802527242,unit,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,unit__unknown,9865,0.0005888679526530419,0.007580050756271968,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,score__shock_index,9865,-0.006813869543466175,0.026350068573173912,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,score__sirs,9865,-0.03492468448495898,0.09668413799836682,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),not_alerted,feature,score__qsofa_partial,9865,0.0,0.0,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,group,last,15086,-0.08160784710669093,0.7583068627457171,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,group,measurement,15086,-0.046288482103639624,0.5665133546708672,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,group,unit,15086,0.0028999498274101566,0.03899978479095888,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,group,rolling,15086,-0.02418385832187913,0.9166400075837446,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,group,static,15086,-0.04082492473668901,0.26777003068460126,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,group,score,15086,-0.015629214740445284,0.12953050024101745,,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__last,15086,-0.0004958802269233228,0.006990125687113547,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__last,15086,-6.08829304716987e-08,0.0026915155420565015,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__last,15086,-0.005580213425078853,0.06828397062457565,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__last,15086,-0.0003990915022372527,0.0064348481959258606,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__last,15086,-0.0007174067670096281,0.01015953274258803,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__last,15086,-3.348157821479974e-05,0.0033049017963176857,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__last,15086,2.9917433737075742e-06,0.0007657274254071147,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__last,15086,-0.005380577763260419,0.023457685628411978,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,BaseExcess__last,15086,-0.0007762673529016065,0.004395558099535572,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HCO3__last,15086,0.0001338213589875732,0.00024377757985885378,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,FiO2__last,15086,-0.004694663206778149,0.024080779817098115,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,pH__last,15086,-0.004318658445063827,0.025062705645463444,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,PaCO2__last,15086,-0.012196562044633413,0.04632006720762022,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SaO2__last,15086,-0.004562254987523517,0.017705734297215267,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,AST__last,15086,-0.002817281350178801,0.020678629829755785,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,BUN__last,15086,-0.014751432220689217,0.09645113002211426,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Alkalinephos__last,15086,-0.006024422275981508,0.05329109610813276,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Calcium__last,15086,0.0003426334613274314,0.013106070036198384,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Chloride__last,15086,0.0006061399184243084,0.0024858327288767345,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Creatinine__last,15086,-0.0029895909272399847,0.04417248006762766,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Bilirubin_direct__last,15086,-0.0009271080073514822,0.0061379315467110385,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Glucose__last,15086,0.0008741574444423305,0.017717548428094122,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Lactate__last,15086,-0.0016645674319160039,0.009908799421251321,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Magnesium__last,15086,-0.0006592007385953359,0.012473224495726491,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Phosphate__last,15086,0.00026335631304700755,0.010104898895585059,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Potassium__last,15086,0.001445933725356679,0.012994196901850495,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Bilirubin_total__last,15086,-0.0032067917526411383,0.03475103905049762,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,TroponinI__last,15086,0.0009705920909169372,0.007798628415174309,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Hct__last,15086,-0.0009650253794843691,0.01316749202169008,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Hgb__last,15086,-0.0015360336104142372,0.020449039936451002,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,PTT__last,15086,0.0008437890933499501,0.010221817738654188,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,WBC__last,15086,-0.0079443681567392,0.0835250772079627,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Fibrinogen__last,15086,0.0015565394772847395,0.004230714984583527,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Platelets__last,15086,-0.006006861699415069,0.04474428461959163,last,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__hours_since,15086,0.00036674390036884686,0.003289592641819151,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__hours_since,15086,1.2643442057247457e-05,0.0006079140457504745,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__hours_since,15086,0.00020430849607275508,0.0012241856019311612,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__hours_since,15086,-1.0229113992663261e-05,0.00015405210844895146,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__hours_since,15086,0.00029523966410843907,0.008707896301651771,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__hours_since,15086,-1.7023429889633503e-05,0.0008766757558326707,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__hours_since,15086,-1.9641007144858446e-05,0.0030900523883730904,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__hours_since,15086,-0.020604969980890116,0.06251569357681273,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,BaseExcess__hours_since,15086,-1.2774285543972983e-05,0.0016744131368522978,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HCO3__hours_since,15086,-0.00020674766308150357,0.0015658854309809783,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,FiO2__hours_since,15086,-0.006984512158407934,0.027384995329080116,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,pH__hours_since,15086,-0.006777391225040821,0.032418208303299625,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,PaCO2__hours_since,15086,-0.013792718307163618,0.06425315555176608,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SaO2__hours_since,15086,-0.0027408200482499237,0.01619664872732278,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,AST__hours_since,15086,-0.004222281193660066,0.01801574610652814,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,BUN__hours_since,15086,0.0003102273017716576,0.0033661184489172896,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Alkalinephos__hours_since,15086,-0.0055974641195694575,0.014320091244415805,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Calcium__hours_since,15086,0.000228149859149472,0.004416515834383242,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Chloride__hours_since,15086,0.0005048175340554046,0.0016587414365540581,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Creatinine__hours_since,15086,0.0005060781231214669,0.004391248281349445,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Bilirubin_direct__hours_since,15086,-0.0011493349350984578,0.002867076703704273,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Glucose__hours_since,15086,2.2014660822707518e-05,0.004762516715516473,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Lactate__hours_since,15086,-0.0027663904243141616,0.009455798796360776,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Magnesium__hours_since,15086,0.00012585208234015268,0.004754920133980137,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Phosphate__hours_since,15086,-0.0017656983192260824,0.0051320440998169365,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Potassium__hours_since,15086,0.0013446491331625713,0.01196986483276151,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Bilirubin_total__hours_since,15086,-0.0024489819774038447,0.013436317718964403,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,TroponinI__hours_since,15086,-0.0032812126094590027,0.00796698512608057,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Hct__hours_since,15086,0.0004898427969749705,0.016304069575737025,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Hgb__hours_since,15086,8.370007505638014e-05,0.0013603842728126033,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,PTT__hours_since,15086,-0.004549773598467986,0.011595886714488366,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,WBC__hours_since,15086,0.0003259851082399545,0.01740146744741828,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Fibrinogen__hours_since,15086,0.0004884107807829498,0.00409735536712731,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Platelets__hours_since,15086,-4.909147438474057e-06,0.007303949077797672,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__count24h,15086,0.003718871961389593,0.03221869569202433,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__count24h,15086,0.0008846534979562376,0.009791189040059172,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__count24h,15086,0.0018651352628761197,0.02593286273741558,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__count24h,15086,0.0008069128558838196,0.014907657894705825,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__count24h,15086,-0.000186024854241249,0.007012321912790253,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__count24h,15086,0.0004254685873906859,0.011439528149364562,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__count24h,15086,0.005509229382431522,0.02294776573296058,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__count24h,15086,0.002204334760606591,0.0035313411091275676,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,BaseExcess__count24h,15086,8.66697566013259e-07,1.0331711536124447e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HCO3__count24h,15086,0.0,0.0,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,FiO2__count24h,15086,0.000872880193645583,0.003178844994347708,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,pH__count24h,15086,0.001953069336226391,0.0035307720093245903,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,PaCO2__count24h,15086,0.0009624605458484177,0.002514078114509744,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SaO2__count24h,15086,0.0005357410530255628,0.0017456535250169462,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,AST__count24h,15086,1.08848284334084e-05,5.468795876701015e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,BUN__count24h,15086,0.00020019867461885485,0.0014414262733706109,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Alkalinephos__count24h,15086,8.996334168162335e-05,0.0006947849570712046,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Calcium__count24h,15086,0.000410808016999574,0.0037464499393699527,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Chloride__count24h,15086,8.623756932682694e-05,0.0009294663814520609,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Creatinine__count24h,15086,0.0004597799650427976,0.0034316082072305713,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Bilirubin_direct__count24h,15086,7.703908648099365e-06,7.105163754713888e-05,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Glucose__count24h,15086,0.0015418010991294913,0.006091099802775727,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Lactate__count24h,15086,0.00037537274695200254,0.001378037406727098,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Magnesium__count24h,15086,0.00015042314181872176,0.0008624257108604812,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Phosphate__count24h,15086,0.00040212824568917026,0.003909583019596381,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Potassium__count24h,15086,0.0002837736890175077,0.0011733297916247903,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Bilirubin_total__count24h,15086,6.610093823474798e-05,0.0005288075916747636,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,TroponinI__count24h,15086,3.731671018627168e-05,0.0014293187685952492,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Hct__count24h,15086,5.713920743841242e-05,0.0005552279856351415,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Hgb__count24h,15086,0.0005108009083984119,0.0020488700254026335,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,PTT__count24h,15086,9.573537452583213e-05,0.00033991344767794214,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,WBC__count24h,15086,4.2348688667937396e-05,0.0001353865455013877,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Fibrinogen__count24h,15086,0.00047151281074525706,0.002171297577272556,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Platelets__count24h,15086,0.00013459256341230417,0.0006632319671287228,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__mean6h,15086,-1.573570220073291e-05,0.005030971672205635,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__min6h,15086,0.0002774036613641548,0.004844401469322182,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__max6h,15086,-0.0012295332712614808,0.020914569089863215,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__std6h,15086,0.0005083841209393447,0.009874853695880014,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__slope6h,15086,0.00041314099800497396,0.010894166764906673,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__mean12h,15086,0.0006077814595055002,0.010218873130169918,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__min12h,15086,0.0001250717099747692,0.006534114820568051,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__max12h,15086,-0.005214955744997567,0.05888671719415282,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__std12h,15086,0.0002814657429464051,0.012083499762512105,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HR__slope12h,15086,-0.00020695165263207962,0.010746160794380498,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__mean6h,15086,0.000601616759882371,0.004749727225409906,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__min6h,15086,0.0001324158211258557,0.007894132830636625,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__max6h,15086,-3.5027732508728596e-05,0.0033073110015156048,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__std6h,15086,8.32323861851121e-05,0.00509270606703811,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__slope6h,15086,5.313844926108931e-05,0.0010559832382907425,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__mean12h,15086,-0.0001071746906090504,0.01915182017521362,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__min12h,15086,-5.758791921187751e-05,0.009658511143531957,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__max12h,15086,3.798909432927062e-05,0.0038394106682930486,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__std12h,15086,-0.000332416678320288,0.014182414079434862,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,O2Sat__slope12h,15086,-5.066488329538099e-05,0.010862557719748886,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__mean6h,15086,-0.00208903905943056,0.02805502721924763,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__min6h,15086,-0.0007120668479548083,0.010100156995099249,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__max6h,15086,-0.0014987537471609976,0.018119745088928402,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__std6h,15086,0.00012148920323314521,0.0009962224033067942,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__slope6h,15086,0.00015361821808275946,0.0007982176963278804,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__mean12h,15086,-0.0009396712345698927,0.03722056157287,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__min12h,15086,-0.0006388379414055868,0.01388128299004043,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__max12h,15086,-0.003429200932496976,0.045593680084054934,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__std12h,15086,-0.0004541729995668737,0.026153052028090252,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Temp__slope12h,15086,0.0020611790890587797,0.03361755329392632,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__mean6h,15086,-0.0002833558400431,0.010723896464413801,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__min6h,15086,-5.941004414123618e-05,0.02221572205341324,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__max6h,15086,-0.00031026438579074216,0.011200738228093272,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__std6h,15086,-6.963404631399916e-06,0.00730765036986712,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__slope6h,15086,-7.983111697591619e-05,0.0021741644044623756,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__mean12h,15086,0.0007843253846158802,0.0063475012268661025,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__min12h,15086,-0.00032332424667321457,0.007910312810199634,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__max12h,15086,-0.0001378051703078032,0.017806419746245798,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__std12h,15086,0.00010561076312520154,0.013593090353283953,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,SBP__slope12h,15086,0.0009588745671099989,0.009032557304251664,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__mean6h,15086,-9.784099103924669e-05,0.0057868237818983325,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__min6h,15086,0.0002433269857001464,0.02647725058606258,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__max6h,15086,2.8575440649737338e-05,0.0061009382306933995,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__std6h,15086,0.0001797256328978979,0.007107741175580815,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__slope6h,15086,9.228850146550072e-06,0.00021967023148884688,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__mean12h,15086,-8.36487709380961e-05,0.006202526881018566,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__min12h,15086,0.00044408865860223084,0.013474602440721234,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__max12h,15086,-0.0013756680762319763,0.014450170472084807,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__std12h,15086,-0.00038518952605443013,0.007804903536174494,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,MAP__slope12h,15086,0.00024783271011600134,0.0023100220319871223,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__mean6h,15086,-0.00022389425370460613,0.00992985377324452,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__min6h,15086,-0.0008297624241502937,0.03087846403481016,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__max6h,15086,0.0003329470353239047,0.007598877705723128,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__std6h,15086,8.023946143637553e-05,0.002686520442014196,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__slope6h,15086,-2.8271176849169424e-05,0.0009468556483683371,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__mean12h,15086,0.00021373376823420834,0.006976503748477323,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__min12h,15086,0.0007191978260305184,0.01133319761717659,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__max12h,15086,0.0003451347529858489,0.013441317077558853,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__std12h,15086,0.0001705966816779962,0.003743476172579733,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,DBP__slope12h,15086,0.00042387065913247816,0.002335878520853687,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__mean6h,15086,-0.0015091732951201422,0.014202983252676573,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__min6h,15086,-0.00047220473168062965,0.010767217250040574,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__max6h,15086,-0.0001299832616503448,0.00822680675592917,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__std6h,15086,0.0002550619871871506,0.003752624183091428,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__slope6h,15086,-1.147982228825121e-05,0.002444621826983552,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__mean12h,15086,-0.002336063209932605,0.025882483323444054,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__min12h,15086,-0.0002614393409617091,0.04000864830122174,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__max12h,15086,-0.0003263806831726146,0.007541916836839353,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__std12h,15086,1.414919865260498e-06,0.013856597342860844,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Resp__slope12h,15086,0.001555862631820712,0.014332851630299601,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__mean6h,15086,-0.002947331762010097,0.011109919976157852,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__min6h,15086,-0.004287446448217864,0.016463617446688356,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__max6h,15086,-0.001653809527621105,0.00583442608381688,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__std6h,15086,-0.0007293211042376875,0.0027186049530739838,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__slope6h,15086,-0.00039270053736664576,0.0009622241116126981,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__mean12h,15086,4.607685247482925e-05,0.0006964161672222177,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__min12h,15086,-0.0005597036128351996,0.0024408922190472973,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__max12h,15086,1.477059845348024e-05,0.0015171916699699905,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__std12h,15086,9.112498752933067e-05,0.0010507467562489742,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,EtCO2__slope12h,15086,-3.934838863939193e-05,0.00035316851193962405,rolling,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Age,15086,0.0006296823697321379,0.016762815420366343,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,Gender,15086,-0.00034749122026007245,0.011773814897480951,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,HospAdmTime,15086,-0.04110711588616107,0.23923340036675395,static,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,unit__micu,15086,0.0008019126939066129,0.005119783644170024,unit,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,unit__sicu,15086,0.0020980371335035434,0.03388000114678885,unit,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,unit__unknown,15086,0.0003675067727454339,0.007559840217766486,measurement,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,score__shock_index,15086,-0.0018304052784898226,0.02886847034186725,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,score__sirs,15086,-0.01379880946195546,0.1006620298991502,score,explore80,True
+B->A,lgbm_B OOF folds,B80 non-septic (own),all,feature,score__qsofa_partial,15086,0.0,0.0,score,explore80,True

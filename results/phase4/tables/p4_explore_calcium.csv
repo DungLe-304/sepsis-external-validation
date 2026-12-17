@@ -1,0 +1,15 @@
+direction,comparison,metric,diff,ci_low,ci_high,n_valid,stage,post_phase3
+A->B,uncorrected_vs_corrected_calcium,auroc,-0.002161272981954565,-0.0033377256306619863,-0.0012175715199243097,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,auprc,-0.0014815093594430853,-0.0022512731743324346,-0.0008499825008202536,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,prevalence,0.0,0.0,0.0,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,brier,1.6946650332035074e-05,8.018749317345282e-06,2.6115058244768075e-05,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,cal_intercept,0.0163312943779515,0.013403226193742913,0.01908970639094787,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,cal_slope,-0.005328725528871203,-0.010202852306385018,-0.0009657471622653097,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,cal_intercept_dist,0.0163312943779515,0.013339277494911676,0.019040447149759707,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,cal_slope_dist,0.005328725528871203,0.0009657471622653097,0.01020285230638502,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,utility,-0.006531267030495558,-0.010576039569511387,-0.0026421299408109352,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,patient_sensitivity,-0.012035010940919078,-0.01934196454955225,-0.006322920367363138,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,median_lead_h,0.0,-1.0,0.5,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,alerts_per_100_pd,-0.7153701401752102,-0.9108323202036939,-0.4534602879662847,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,false_alarm_patient_pct,-0.23200318175792134,-0.35094609418837325,-0.11891913818789016,200,explore80,True
+A->B,uncorrected_vs_corrected_calcium,alert_precision,8.783759314714978e-05,-0.0005893826505868364,0.0007383496281456197,200,explore80,True

@@ -1,7 +1,7 @@
 ---
 title: Handoff
 type: handoff
-updated: 2026-12-15
+updated: 2026-12-17
 last_agent: claude-code
 tags: [handoff]
 ---
@@ -9,70 +9,57 @@ tags: [handoff]
 # Handoff
 
 ## Last agent
-Claude Code, 2026-12-15 (session 4). Phase 3 is complete, with no unfinished work in progress. Tests: 178 passed (`pytest -q`, about 80 s).
+Claude Code, 2026-12-16 to 2026-12-17 (session 5). Phase 4 Tasks 1–11 of [[superpowers/plans/2026-12-16-phase4-mitigation]] are done, and the agent stopped at the Task 11 checkpoint for Tony's review. Tests: 276 passed (`pytest -q`, about 112 s).
 
 ## Current objective
-Plan [[roadmap]] Phase 4 (explanation and mitigation) with `superpowers:writing-plans`, and wait for Tony's confirmation before writing code. Start from the Phase 4 planning items under Blockers below.
+**Tony reviews the 80% exploration results and the freeze** (Task 11 checkpoint). Exploration cannot add or remove test20 comparisons. After his go-ahead:
+- **Task 12:** short final-diff check since `b80dc51` (read the diff, plus `/code-review` at low effort; bug fixes only). Then `pytest -q`, then **one** run of `python -m src.phase4_eval --n-boot 1000` (no `--force`).
+- **Task 13:** results docs.
 
 ## Done
-- **Phase 3** (plan: [[superpowers/plans/2026-12-15-phase3-models-evaluation]], Tasks 1–10; decisions 0013–0017). Details and all numbers are in [[devlog/2026-12-15]] (session 4).
-  - Code: `src/utility.py` (checked against the official 2019 scoring code, vendored in `tests/reference/` at commit `467c49b`), `src/evaluate.py`, `src/bootstrap.py`, `src/models.py`, `src/train.py`, `src/final_eval.py`.
-  - Frozen models (training 80% only), committed at `4dcd9f0`:
-    - LR: C = 1e-3 at both hospitals.
-    - LightGBM A: 15 leaves, 186 trees. LightGBM B: 31 leaves, 109 trees. Both use λ 10 and colsample 0.5.
-    - `LGBM_THREADS = 4`.
-  - Final evaluation: run once (`--n-boot 1000`, no `--force`), logged in `results/frozen/final_eval_run.json`. Tables are in `results/tables/` (`metrics_*.csv`, `differences.csv`, `h1_verdict.csv`, `reliability_*.csv`).
-  - Headline, LightGBM, test20, cohort all, AUROC [95% CI]: A→A 0.820 [0.801, 0.838], A→B 0.751 [0.721, 0.778], B→A 0.744 [0.724, 0.764], B→B 0.846 [0.823, 0.868].
-  - Imported-vs-local AUROC loss: A→B 0.096 [0.075, 0.120], B→A 0.076 [0.060, 0.092].
-  - **H1 is not supported** in either direction, for LightGBM (primary) and LR. Criterion (c), AUROC loss < 0.05, fails everywhere.
-  - Docs: artifact contracts in [[data]], output format as built in [[evaluation]] §7, Phase 3 ticked in [[roadmap]].
-- Commits: `origin/main` is at `4dcd9f0` (Task 9). Local `main` is **1 commit ahead** (`4b435d0` Phase 3 Task 10), plus the uncommitted wrap-up docs. Tony pushes manually.
+- **Phase 4 code** (Tasks 1–10; decisions 0018–0023):
+  - `src/guards.py`, `arms.py`, `label_fixes.py`, `phase4_train.py`, `explore.py`, `explain.py`, `phase4_eval.py`, with tests.
+  - Dev run, code review, and amendments A–C (made before any Phase 4 metric was seen).
+  - Details are in [[devlog/2026-12-17]].
+- **Full 80% runs** (Task 11), with no errors:
+  - Runtimes: `phase4_train` 85 min, `explain` 3 min, `explore` 61 min.
+  - The Phase 3 manifest matches, and no patient IDs appear in committed files.
+- **Frozen for test20:** `results/phase4/frozen/`:
+  - retrained-arm and pooled records;
+  - `label_fixes_{lgbm,logreg}_{A2B,B2A}.json` (n = 1,000 × 50 draws with seeds 2027 + d, plus n = all; 0 fallbacks);
+  - `test20_plan.json`, `h2_gaps.json`.
+- **Key 80% results** (LightGBM, AUROC gain vs imported; full numbers in [[devlog/2026-12-17]]):
+  - **`pooled`:** A→B +0.077, B→A +0.058, about equal to local. This is mildly optimistic (0019).
+  - **`iculos`:** +0.024 / +0.034.
+  - **`no_unit`:** about 0 / −0.011.
+  - **`no_missing`:** −0.077 / −0.049.
+  - **`vitals_only`:** −0.100 / −0.071.
+  - **Threshold fix:** hurts at n = 250; small gains from n = 1,000.
+  - **Recalibration:** improves Brier for B→A only; A→B has little miscalibration.
+  - **H2 is not supported** in either direction (80%).
+  - **Missingness stays detectable** after donor imputation (median AUROC about 0.87).
+- Commits: Phase 4 Tasks 1–10 (`46fd512` … `507497e`) and the Task 11 commit, all local. **Nothing has been pushed.**
 
 ## Modified files (last session)
-- `src/config.py`, `src/utility.py`, `src/evaluate.py`, `src/bootstrap.py`, `src/models.py`, `src/train.py`, `src/final_eval.py`, `.gitignore`
-- `tests/reference/` (vendored official code + licence + README), `tests/conftest.py`, `tests/test_utility.py`, `test_evaluate.py`, `test_bootstrap.py`, `test_models.py`, `test_train.py`, `test_final_eval.py`
-- `results/frozen/*.json`, `results/tables/cv_summary.csv`, `oof_reliability_*.csv`, `metrics_*.csv`, `differences.csv`, `h1_verdict.csv`, `reliability_*.csv`
-- `docs/decisions/0013`–`0017` (new), `0005` and `0012` (links), `docs/data.md`, `docs/evaluation.md`, `docs/project-brief.md`, `docs/roadmap.md`, `docs/devlog/2026-12-15.md`, `docs/superpowers/plans/2026-12-15-phase3-models-evaluation.md`, `docs/handoff.md`
-- Gitignored outputs (not committed): `models/`, `data/processed/predictions/`, `results/dev/`
+- `src/config.py`, `src/train.py`, `src/evaluate.py`; new `src/guards.py`, `arms.py`, `label_fixes.py`, `phase4_train.py`, `explore.py`, `explain.py`, `phase4_eval.py`
+- `tests/test_guards.py`, `test_arms.py`, `test_label_fixes.py`, `test_phase4_train.py`, `test_explore.py`, `test_explain.py`, `test_phase4_eval.py`; extended `test_train.py`, `test_no_leakage.py`
+- `results/phase4/phase3_manifest.json`, `results/phase4/frozen/*`, `results/phase4/tables/*`, `results/phase4/figures/*`
+- `docs/decisions/0018`–`0023` (new), links in 0006, 0008, 0009, 0012 and 0015; `docs/project-brief.md`, `docs/evaluation.md`, `docs/roadmap.md`, `docs/devlog/2026-12-17.md`, `docs/handoff.md`, `docs/superpowers/plans/2026-12-16-phase4-mitigation.md`
+- Gitignored outputs (not committed): `models/phase4/`, `data/processed/predictions/phase4/`, `results/phase4/dev/`
 
 ## Blockers / open questions
-**Phase 4 planning items (from Tony, 2026-12-15):**
-1. **A→B and B→A fail differently: missed cases vs excess alerts.** Investigate why with SHAP and with the missingness and unit-flag ablations. Supporting numbers (LightGBM, test20, all; `metrics_lgbm.csv`):
-   - A→B: patient sensitivity 0.583 [0.522, 0.645] vs 0.860 for the local B→B model.
-   - B→A: 71.4% of non-septic patients alerted and 102 episodes per 100 patient-days, vs 39.9% and 63 for the local A→A model.
-2. **Early-septic patients account for much of the A→B loss but not B→A.** LightGBM imported-vs-local AUROC loss (`differences.csv`):
-   - A→B: 0.096 (all) → 0.064 (S1) → 0.054 (S2).
-   - B→A: 0.076 → 0.075 → 0.074.
-
-   Prevalence also falls in S1/S2 ([[decisions/0016-early-septic-sensitivity-cohorts]]).
-3. **Monotone recalibration cannot recover AUROC**, because it keeps the ranking. Evaluate recalibration on calibration and utility (the threshold must be re-chosen on the recalibration sample only), and evaluate pooled A+B training on AUROC.
-4. **The test sets have been seen.** Phase 4 analyses must be pre-specified in the plan, tuned on the 80% only, and labelled as post-Phase 3 in tables and the report. Reuse the same test20 sets. The Phase 3 run log refuses a rerun without `--force` + reason, and `src.train` refuses to refreeze the Phase 3 records. Phase 4 outputs therefore need their own frozen and output locations, so the Phase 3 artifacts stay intact.
-
-**Carried over for Phase 4:**
-- **Missingness ablation:** dropping the `measurement` group still leaves two missingness signals. One is the NaN pattern of the `__last` and rolling columns ([[decisions/0012-missingness-encoding]]). The other is `unit__micu = unit__sicu = 0`, which reveals "unit unknown" ([[decisions/0009-icu-unit-encoding]]). Decide in the plan how that arm removes them (e.g. impute).
-- **Planned sensitivity analyses:** A→B with uncorrected Calcium (`build_features(df, skip=("Calcium",))`); an ablation with ICULOS.
-
-**Noted in Phase 3, for the write-up:**
-- Both LightGBM fits chose the grid's largest `reg_lambda` (10) and smallest `colsample_bytree` (0.5). The top 3 configurations are within fold noise (gaps ≤ 0.00023 log-loss vs fold SD 0.0012–0.0016).
-- Percentile CIs for the distances |intercept| and |slope − 1| behave poorly near 0. For LR A→B, the `cal_intercept_dist` point estimate (0.0011) lies outside its own CI [0.0031, 0.162]. H1 (b) uses these only as point estimates; describe the CIs with care.
-- Whole-hospital external results agree with test20 for 90 of 92 metric comparisons (the two exceptions are in the devlog). The two sets are not independent.
-- Under perfect separation the calibration slope fit stops at a large finite value. This cannot happen at the cohort sizes used.
-
-**Other:**
-- **Memory:** full tuning peaked at a 13.5 GB footprint (8.4 GB RSS) on the 16 GB machine. Close other apps before full runs; Phase 4 pooled training (about twice the rows) may need a memory plan.
-- **Runtimes:** tuning took 28 min; the final evaluation took 59.5 min at B = 1,000.
-- **`.agents/skills/source-command-session-wrap/SKILL.md`:** untracked and not created by the agent. It wraps the `/session-wrap` command text as a skill, apparently migrated by a tool. Tony decides whether to keep or commit it.
-- **Push:** 1 local commit (`4b435d0`) plus the wrap-up docs commit, if made. Tony pushes manually.
+- **Tony's review of the Task 11 results is required before test20.**
+- **Memory:** the full `phase4_train` run peaked at an 18.8 GB footprint (11.0 GB RSS) on the 16 GB machine, using swap. Run any refreeze per arm (`--arms`). The test20 run peaked at 3.6 GB in dev.
+- **`shap_top_features.png` title:** it says "Top-15", but it shows the union of both models' top 15 (24 features). Retitle in Task 13. This is cosmetic; no table changes.
+- **H3 (i) for A→B** may fail for lack of room, as stated in advance in 0021. The 80% recalibration gains for A→B are about 0.
+- **Write-up caveats** (already in the decision notes):
+  - `pooled` and `local_n` are optimistic on the 80%.
+  - `local_n` at n = 250 is flattered by fallbacks (3 of 10 A→B draws).
+  - The detectability AUROC partly reflects physiology.
+  - SHAP understates missingness, because NaN routing in `__last` is credited to `__last`.
+- Carried over: `.agents/skills/source-command-session-wrap/SKILL.md` is untracked. Tony decides whether to keep it.
 
 ## Next steps
-1. Tony: review and push `4b435d0`, plus the wrap-up commit if made. Decide on `.agents/`.
-2. Plan Phase 4 with `superpowers:writing-plans`:
-   - Pre-specify every analysis and its comparison before running anything, covering the four planning items above.
-   - Tune on the 80% only, label results as post-Phase 3, and write outputs to locations separate from the Phase 3 artifacts.
-   - Settle the missingness-ablation design, then wait for Tony's confirmation.
-3. Setup on a new machine:
-   - `brew install libomp` (macOS)
-   - `pip install -r requirements-lock.txt`
-   - `bash scripts/download_data.sh`
-   - `python -m src.load`, `python -m src.features`, `python -m src.splits`
-   - `python -m src.train` (about 28 min) regenerates the models; `models/` and predictions are gitignored.
+1. Tony: review `results/phase4/tables/` and `figures/`, and [[devlog/2026-12-17]]. Then push the local commits when ready.
+2. On go-ahead, Task 12: final-diff check (only bug fixes; refreeze and log if a fix changes a frozen artifact). Then `pytest -q` and `python -m src.phase4_eval --n-boot 1000` **once**, about 1 h. Check that the run log shows `completed` and the manifest still matches. Commit `p4_test20_*.csv`, `h3_verdict.csv` and the run log.
+3. Task 13: RQ3 results table (headline first), budget-curve figure (spread, not CI), H2/H3 summaries, SHAP figure titles; update [[data]], [[evaluation]] and [[roadmap]].

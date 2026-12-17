@@ -1,0 +1,22 @@
+{
+  "A->B": {
+    "gap_diff": -0.00739649284125643,
+    "gap_diff_ci_low": -0.020888704845761233,
+    "gap_diff_ci_high": 0.006311117429824022,
+    "gap_diff_n_valid": 1000,
+    "imported_auroc_diff": -0.07719213695600158,
+    "imported_auroc_diff_ci_low": -0.09122651949564149,
+    "imported_auroc_diff_ci_high": -0.06502837942043849,
+    "imported_auroc_diff_n_valid": 1000
+  },
+  "B->A": {
+    "gap_diff": 0.02547060300019055,
+    "gap_diff_ci_low": 0.016054775736734327,
+    "gap_diff_ci_high": 0.03587243609279566,
+    "gap_diff_n_valid": 1000,
+    "imported_auroc_diff": -0.048719459217206884,
+    "imported_auroc_diff_ci_low": -0.05755099246292046,
+    "imported_auroc_diff_ci_high": -0.03960104697059022,
+    "imported_auroc_diff_n_valid": 1000
+  }
+}
