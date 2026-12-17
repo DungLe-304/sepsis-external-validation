@@ -2,7 +2,7 @@
 title: Project Brief
 type: brief
 tags: [project, sepsis]
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Project Brief — Does a Sepsis Early-Warning Model Survive a Change of Hospital?
@@ -87,15 +87,17 @@ See [[evaluation]]: AUROC, AUPRC, normalized utility score, calibration (slope, 
 - Imaging or clinical-text models.
 
 ## 8. Deadlines
-- Purpose: supporting material for **summer 2027** lab research applications.
+- Purpose: an **independent project** ([[decisions/0024-phase5-scope]]).
 - No fixed completion date. Quality over speed.
 - Phase timing: see [[roadmap]].
 
 ## 9. Expected deliverables
 1. Clean, reproducible repository with tests.
-2. 4–6 page report (`reports/`): Introduction, Data, Methods, Results, Discussion, Limitations. Follow TRIPOD+AI reporting items where reasonable.
-3. 3–5 key figures: validation-matrix heatmap, calibration curves internal vs external, SHAP comparison, alert-burden plot, dataset-shift plot.
-4. README written as a research summary.
+2. README written as a project summary that a professor can read in 3 minutes: main result, figure, key numbers with CIs, limitations, how to run it.
+3. One main figure: AUROC of the imported, pooled and local models at each hospital. The other figures stay in `results/`.
+4. *(Optional)* 1-page PDF summary (`reports/`) with the same figure.
+
+*Until 2026-12-17 the plan was a 4–6 page report with 3–5 figures; see [[decisions/0024-phase5-scope]].*
 
 ## 10. Limitations to acknowledge
 - Only two hospitals, both in the US; the third (hidden) hospital is not available.

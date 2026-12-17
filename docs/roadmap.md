@@ -7,7 +7,7 @@ updated: 2026-12-17
 
 # Roadmap (≈ 5 weeks, winter break 2026–27)
 
-Goal: a finished repo + 4–6 page report ready to send to PIs. No fixed deadline; the week labels are a pacing guide only.
+Goal: a finished independent project: a reproducible repo with a README that summarises it in 3 minutes. No fixed deadline; the week labels are a pacing guide only.
 Update checkboxes as work is done. One phase at a time.
 
 ## Phase 0 — Setup (½ day)
@@ -63,13 +63,16 @@ Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023.
 - [x] RQ3 results table, label-budget figure and H2/H3 summaries — [[results-phase4]]
 - **Done when:** a results table answers RQ2 and RQ3. ✅ 2026-12-17 (the optional GRU/LSTM was not done)
 
-## Phase 5 — Write-up & polish (Week 5)
-- [ ] `notebooks/02_results_figures.ipynb` produces all final figures
-- [ ] `reports/report.md` → PDF (4–6 pages): Intro, Data, Methods, Results, Discussion, Limitations, References
-- [ ] README as a research summary with key figure and headline numbers (with CIs)
-- [ ] Reproducibility check: fresh clone → instructions → same numbers
-- [ ] Ask one person (professor/TA/friend) to read the report
-- **Done when:** report PDF + clean repo link ready to attach to PI emails.
+## Phase 5 — README summary & polish (Week 5)
+Scope reduced on 2026-12-17: [[decisions/0024-phase5-scope]]. Plan: [[superpowers/plans/2026-12-17-phase5-summary]]. Committed results only; no new experiments and no test20 rerun.
+- [x] Scope update: brief, roadmap, AGENTS
+- [ ] `src/summary.py`: main figure and summary table from the committed CSVs; `src.phase4_report` works on a fresh clone
+- [ ] README as a project summary; MIT `LICENSE` for the code
+- [ ] Tony writes the one-line answer, the plain-words lines and the AI note
+- [ ] Light fresh-clone check: install, tests that need no patient data, rebuild the summary from the committed CSVs
+- [ ] Pre-publication check of the full git history: patient-level data, secrets, credentials, local paths
+- [ ] *(Optional)* 1-page PDF summary with the same figure
+- **Done when:** the README is approved by Tony and the fresh-clone and pre-publication checks pass.
 
 ## Related notes
 [[project-brief]] · [[handoff]] · [[data]] · [[evaluation]]

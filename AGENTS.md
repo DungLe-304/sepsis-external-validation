@@ -4,10 +4,10 @@ Single source of truth for every agent (Claude Code, OpenAI Codex, Google Antigr
 Static rules only. Session state lives in `docs/handoff.md`, never here.
 
 ## Project overview
-Research project for Tony Le (Data Science, Truman State University), built to support applications for a summer 2027 research position in a lab.
+Independent project by Tony Le (Data Science, Truman State University).
 Using the open PhysioNet/CinC Challenge 2019 ICU dataset (hospitals A and B), we build sepsis early-warning models and ask:
 **how much does a model degrade when moved to another hospital, and which inexpensive fixes recover the loss?**
-Deliverables: a reproducible repo and a 4–6 page research write-up.
+Deliverables: a reproducible repo, a README that summarises the project in 3 minutes, and an optional 1-page PDF summary.
 Full brief: `docs/project-brief.md`. Plan: `docs/roadmap.md`.
 
 ## Language
@@ -26,17 +26,16 @@ python -m venv .venv && source .venv/bin/activate
 brew install libomp                # macOS only: OpenMP runtime for xgboost/lightgbm
 pip install -r requirements-lock.txt   # exact pinned env; requirements.txt lists direct deps
 bash scripts/download_data.sh      # needs curl + python3; ~13 min, verifies MD5s
-python -m src.load                 # raw .psv -> data/processed/hourly.parquet (to be built in Phase 1)
+python -m src.load                 # raw .psv -> data/processed/hourly.parquet
 pytest -q                          # run before declaring any phase done
 jupyter lab                        # notebooks/ for EDA and figures only
 ```
-Commands marked "to be built" do not exist yet; do not pretend they run.
 
 ## Directory map
 ```
 AGENTS.md            rules for all agents (this file)
 CLAUDE.md            Claude-specific notes; imports AGENTS.md
-README.md            public research summary
+README.md            public project summary
 requirements.txt     Python dependencies
 scripts/             data download and utility shell scripts
 setup/               files to install manually (e.g. Claude slash command)
@@ -47,7 +46,7 @@ data/raw/            original .psv files (gitignored)
 data/processed/      parquet outputs (gitignored)
 results/tables/      metric CSVs
 results/figures/     PNG figures, 300 dpi
-reports/             final write-up
+reports/             optional 1-page PDF summary
 docs/                Obsidian vault: brief, roadmap, data, evaluation, references,
                      handoff, devlog/, decisions/, ideas, personal-notes
 ```
@@ -68,7 +67,7 @@ docs/                Obsidian vault: brief, roadmap, data, evaluation, reference
 5. **Fit preprocessing on training data only.**
 6. **Report uncertainty:** 95% patient-level bootstrap CIs for headline metrics.
 7. **Reproducible:** fixed seeds, pinned dependencies, results regenerated from scripts.
-8. **Not a diagnostic tool**; say so in README and report.
+8. **Not a diagnostic tool**; say so in the README and the PDF summary.
 9. Never commit patient data (`data/` is gitignored).
 
 ## Working with Tony

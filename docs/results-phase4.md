@@ -10,7 +10,7 @@ updated: 2026-12-17
 
 > **Everything here is post-Phase 3:** the analyses were designed after the Phase 3 test results were seen ([[decisions/0018-phase4-fix-arms]]).
 > Each table is labelled **test20** (pre-specified, scored once) or **explore80** (80% training splits, exploratory).
-> This is a research project, not a diagnostic tool.
+> This is an independent project, not a diagnostic tool.
 
 **How to read the numbers**
 - **Gain** = arm − imported model, on the same target patients. Higher is better for AUROC and utility; **lower is better for Brier and log-loss**.
