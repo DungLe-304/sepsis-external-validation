@@ -2,7 +2,7 @@
 title: Project Brief
 type: brief
 tags: [project, sepsis]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Project Brief — Does a Sepsis Early-Warning Model Survive a Change of Hospital?
@@ -29,16 +29,17 @@ This project asks a focused, answerable version of that question with open data.
   - **Secondary — same-model drop:** one model's internal vs external performance (A→A vs A→B; B→B vs B→A), with an unpaired bootstrap. This mixes the move with how hard each test set is.
   - **AUROC is the primary metric for both contrasts**; the other metrics are secondary ([[decisions/0017-evaluation-metrics-and-bootstrap]]).
 - **RQ2 (mechanism):** Which features drive the gap? In particular, does the model rely on *measurement patterns* (whether/when a lab was ordered — hospital practice) rather than *physiology* (the measured values)?
-- **RQ3 (mitigation):** Which inexpensive fixes recover performance?
-  1. Recalibration on a small labelled sample from the target hospital (Platt / isotonic).
+- **RQ3 (mitigation):** Which inexpensive fixes recover performance? Arms, label budgets and protocol: [[decisions/0018-phase4-fix-arms]], [[decisions/0019-target-label-budgets]], [[decisions/0020-phase4-evaluation-protocol]] (all designed after the Phase 3 test results).
+  1. A new threshold, or recalibration (intercept-only; intercept + slope), on a small labelled sample from the target hospital. Isotonic recalibration was dropped on 2026-12-16 (overfits at small n; ties can shift AUROC).
   2. Training on pooled A+B data (and evaluating with leave-hospital-out logic where possible).
   3. Removing missingness indicators / measurement-frequency features.
   4. (Optional) Restricting to vital signs only, which are measured more uniformly across hospitals.
 
 ## 5. Hypotheses (to be tested, not assumed)
 - H1: AUROC drops modestly across hospitals, but **calibration degrades substantially** (predicted risks no longer match observed rates). The pre-specified rule for when H1 counts as supported (per direction; LightGBM primary, LR secondary) is in [[decisions/0017-evaluation-metrics-and-bootstrap]].
-- H2: Missingness/measurement-frequency features are among the most important features internally and contribute disproportionately to the external gap.
-- H3: Recalibration on a small target sample restores calibration but not discrimination; pooled training improves both.
+- H2: Missingness/measurement-frequency features are among the most important features internally and contribute disproportionately to the external gap. Pre-specified rule (decided on the 80% splits): [[decisions/0021-phase4-primary-measures-h2-h3]].
+- H3: Recalibration on a small target sample (n = 1,000) restores calibration; pooled training improves AUROC without worsening Brier. Pre-specified rule, with separate verdicts for each half: [[decisions/0021-phase4-primary-measures-h2-h3]].
+  - *Original H3 (2026-12-15), superseded 2026-12-16:* "Recalibration on a small target sample restores calibration but not discrimination; pooled training improves both." Reason: monotone recalibration cannot change AUROC, so "but not discrimination" is guaranteed by the math, not a testable claim. Only the calibration half was kept.
 
 ## 6. Study design
 ### 6.1 Data

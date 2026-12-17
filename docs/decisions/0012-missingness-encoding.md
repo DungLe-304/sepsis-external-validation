@@ -31,4 +31,4 @@ Option 2. `features.parquet` stores no binary indicator columns. Missingness is 
 - **Confirmed by [[decisions/0014-phase3-models]] (2026-12-15):** the Phase 3 LR pipeline is `SimpleImputer(strategy="median", add_indicator=True)` → `StandardScaler` → L2 `LogisticRegression`, fitted on training folds only.
 
 ## Links
-[[project-brief]] · [[roadmap]] · [[data]] · [[decisions/0006-exclude-iculos-time-features]] · [[decisions/0009-icu-unit-encoding]] · [[decisions/0014-phase3-models]]
+[[project-brief]] · [[roadmap]] · [[data]] · [[decisions/0006-exclude-iculos-time-features]] · [[decisions/0009-icu-unit-encoding]] · [[decisions/0014-phase3-models]] · [[decisions/0022-missingness-and-ablation-arms]] (resolves the missingness-ablation open point)

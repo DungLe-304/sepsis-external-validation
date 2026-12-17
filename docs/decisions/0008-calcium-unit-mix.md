@@ -30,4 +30,4 @@ A deployment team would map lab codes correctly before running a model. Removing
 - **Applied 2026-12-15:** the 4–20 mg/dL rule set 9,988 B values (9,974 below 4, 14 above 20) and 9 A values to NaN (`results/tables/cleaning_report.csv`).
 
 ## Links
-[[decisions/0007-cleaning-rules]] · [[roadmap]] · [[devlog/2026-12-15]]
+[[decisions/0007-cleaning-rules]] · [[roadmap]] · [[devlog/2026-12-15]] · [[decisions/0022-missingness-and-ablation-arms]] (Phase 4 Calcium sensitivity)

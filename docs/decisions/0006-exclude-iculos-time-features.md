@@ -43,4 +43,4 @@ Both hospitals' records were cut the same way, so a time shortcut would work in 
 - **Report:** describe this under Methods and Limitations; challenge entries that used ICULOS are not directly comparable.
 
 ## Links
-[[project-brief]] · [[roadmap]] · [[superpowers/plans/2026-12-15-phase2-features-splits]] · [[devlog/2026-12-15]]
+[[project-brief]] · [[roadmap]] · [[superpowers/plans/2026-12-15-phase2-features-splits]] · [[devlog/2026-12-15]] · [[decisions/0022-missingness-and-ablation-arms]] (Phase 4 ICULOS ablation)

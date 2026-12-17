@@ -2,7 +2,7 @@
 title: Roadmap
 type: plan
 tags: [plan, phases]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Roadmap (≈ 5 weeks, winter break 2026–27)
@@ -47,14 +47,18 @@ Update checkboxes as work is done. One phase at a time.
 - **Done when:** the 2×2 matrix table with CIs exists for every model.
 
 ## Phase 4 — Explanation & mitigation (Week 4)
-- [ ] SHAP for models trained on A and on B; compare rankings
-- [ ] Ablation: no missingness/measurement-frequency features (incl. `unit__unknown`, see open point in [[decisions/0009-icu-unit-encoding]])
+Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023. All Phase 4 analyses are post-Phase 3.
+- [ ] SHAP (out-of-fold on own hospital) for models trained on A and on B: A→B missed vs detected, B→A over-alerts, top-15 rankings — [[decisions/0023-shap-explanation-design]]
+- [ ] Fix / ablation: no missingness signal (measurement group + unit flags dropped, donor imputation) — [[decisions/0022-missingness-and-ablation-arms]]
+- [ ] Ablation: no unit flags — [[decisions/0022-missingness-and-ablation-arms]]
 - [ ] Ablation: default features + ICULOS — [[decisions/0006-exclude-iculos-time-features]]
 - [ ] Sensitivity: A→B with uncorrected Calcium (unit mix) — [[decisions/0008-calcium-unit-mix]]
 - [ ] ~~Sensitivity: excluding positive-at-entry patients~~ moved to Phase 3 (evaluation-only, S1/S2) — [[decisions/0016-early-septic-sensitivity-cohorts]]
-- [ ] Ablation: vital signs only
-- [ ] Recalibration on a small target-hospital sample (e.g. 5%, 10%, 20% of patients; held-out rest)
-- [ ] Pooled A+B training
+- [ ] Fix: vital signs only — [[decisions/0018-phase4-fix-arms]]
+- [ ] Fixes with target labels (new threshold; intercept / intercept + slope recalibration) at budgets 250 / 1,000 / 4,000 / all — [[decisions/0019-target-label-budgets]]
+- [ ] Pooled A+B training (plus pooled_n / local_n budget curves)
+- [ ] H2 verdict (80%) and H3 verdict (test20) — [[decisions/0021-phase4-primary-measures-h2-h3]]
+- [ ] Test20 scored once, after dev run, code review and freeze — [[decisions/0020-phase4-evaluation-protocol]]
 - [ ] *(Optional)* GRU/LSTM with PyTorch on the M4 GPU (`mps`)
 - **Done when:** a results table answers RQ2 and RQ3.
 

@@ -27,4 +27,4 @@ Whether the unit was documented is a property of hospital record-keeping, not of
 - **Open point for Phase 4:** when only `unit__unknown` is dropped, `unit__micu = unit__sicu = 0` still reveals "unknown". The ablation must either also drop the two flags or show that their effect is negligible. To decide when the Phase 4 plan is written.
 
 ## Links
-[[decisions/0006-exclude-iculos-time-features]] · [[superpowers/plans/2026-12-15-phase2-features-splits]] · [[devlog/2026-12-15]]
+[[decisions/0006-exclude-iculos-time-features]] · [[superpowers/plans/2026-12-15-phase2-features-splits]] · [[devlog/2026-12-15]] · [[decisions/0022-missingness-and-ablation-arms]] (resolves the unit-flag open point)

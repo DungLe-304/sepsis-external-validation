@@ -43,4 +43,4 @@ Approved by Tony, 2026-12-15 (plan revision 3):
 - Any later change to the grid, the bootstrap size or the protocol requires an amendment to this note before it is applied.
 
 ## Links
-[[AGENTS]] · [[evaluation]] · [[decisions/0010-patient-splits]] · [[decisions/0013-external-test-set-and-rq1-contrasts]] · [[decisions/0014-phase3-models]] · [[superpowers/plans/2026-12-15-phase3-models-evaluation]]
+[[AGENTS]] · [[evaluation]] · [[decisions/0010-patient-splits]] · [[decisions/0013-external-test-set-and-rq1-contrasts]] · [[decisions/0014-phase3-models]] · [[superpowers/plans/2026-12-15-phase3-models-evaluation]] · [[decisions/0020-phase4-evaluation-protocol]] (extends this protocol to Phase 4)
