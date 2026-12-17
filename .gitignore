@@ -16,6 +16,7 @@ __pycache__/
 *.pkl
 models/
 results/dev/
+results/phase4/dev/
 
 # obsidian
 docs/.obsidian/workspace*.json

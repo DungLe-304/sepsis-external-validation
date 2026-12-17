@@ -81,11 +81,14 @@ def feature_names(features_path: Path | None = None) -> list[str]:
 
 
 def load_design(hospital: str, which: Literal["train", "test", "all"],
-                patients: set[str] | None = None) -> tuple[np.ndarray, pd.DataFrame]:
+                patients: set[str] | None = None,
+                features: list[str] | None = None) -> tuple[np.ndarray, pd.DataFrame]:
     """Feature matrix (float32) and meta frame for one hospital.
 
-    ``which`` selects patients by ``split``; ``patients`` restricts further. Meta holds
-    the identifier/label columns plus ``split`` and ``fold``, sorted by patient and hour.
+    ``which`` selects patients by ``split``; ``patients`` restricts further. ``features``
+    chooses the columns of X (default: :func:`feature_names`; Phase 4 arms pass their
+    own list, which may include ``ICULOS``). Meta holds the identifier/label columns
+    plus ``split`` and ``fold``, sorted by patient and hour.
     """
     if which not in ("train", "test", "all"):
         raise ValueError(f"which must be train, test or all, got {which!r}")
@@ -95,7 +98,7 @@ def load_design(hospital: str, which: Literal["train", "test", "all"],
         sp = sp[sp["split"] == which]
     if patients is not None:
         sp = sp[sp["patient_id"].isin(patients)]
-    feats = feature_names()
+    feats = feature_names() if features is None else list(features)
     df = pd.read_parquet(config.FEATURES_PARQUET, columns=ID_COLUMNS + [c for c in feats if c not in ID_COLUMNS],
                          filters=[("hospital", "==", hospital)])
     df["patient_id"] = df["patient_id"].astype(str)
@@ -115,21 +118,26 @@ def dev_patients(hospital: str, splits: pd.DataFrame | None = None) -> set[str]:
 
 
 # --- CV --------------------------------------------------------------------------
-def inner_es_patients(meta: pd.DataFrame, frac: float, seed: int) -> np.ndarray:
+def inner_es_patients(meta: pd.DataFrame, frac: float, seed: int,
+                      strata: tuple[str, ...] = ("septic_patient",)) -> np.ndarray:
     """Row mask of an inner early-stopping split: ``frac`` of patients, stratified by
-    ``septic_patient`` (at least one patient per class), chosen with ``seed``."""
-    pts = meta.groupby("patient_id", sort=True)["septic_patient"].first()
+    the patient-level columns in ``strata`` (default ``septic_patient``; Phase 4 pooled
+    training adds ``hospital``), at least one patient per stratum, chosen with ``seed``.
+    Strata are visited in sorted order, so the default reproduces Phase 3 exactly."""
+    pts = meta.groupby("patient_id", sort=True)[list(strata)].first()
+    keys = pd.Series(list(zip(*(pts[c].astype(str) if c == "hospital" else pts[c] for c in strata))),
+                     index=pts.index)
     rng = np.random.default_rng(seed)
     chosen: list[str] = []
-    for _, ids in pts.groupby(pts.to_numpy()).groups.items():
-        ids = np.sort(np.asarray(ids, dtype=str))
+    for key in sorted(set(keys)):
+        ids = np.sort(np.asarray(keys.index[keys.map(lambda k: k == key).to_numpy()], dtype=str))
         k = max(1, round(frac * len(ids))) if len(ids) > 1 else 0
         chosen.extend(rng.choice(ids, size=k, replace=False))
     return meta["patient_id"].isin(set(chosen)).to_numpy()
 
 
-def cv_masks(meta: pd.DataFrame, folds: tuple[int, ...] | list[int],
-             early_stopping: bool) -> Iterator[tuple[np.ndarray, np.ndarray, np.ndarray]]:
+def cv_masks(meta: pd.DataFrame, folds: tuple[int, ...] | list[int], early_stopping: bool,
+             es_strata: tuple[str, ...] = ("septic_patient",)) -> Iterator[tuple[np.ndarray, np.ndarray, np.ndarray]]:
     """Per held-out fold: (fit rows, early-stopping rows, held-out rows).
 
     Only rows whose fold is in ``folds`` take part. The early-stopping rows are an
@@ -142,36 +150,55 @@ def cv_masks(meta: pd.DataFrame, folds: tuple[int, ...] | list[int],
         train = in_cv & ~val
         es = np.zeros(len(meta), dtype=bool)
         if early_stopping:
-            es[train] = inner_es_patients(meta[train], config.ES_INNER_FRAC, config.SEED + k)
+            es[train] = inner_es_patients(meta[train], config.ES_INNER_FRAC, config.SEED + k, es_strata)
         yield train & ~es, es, val
 
 
-def _fit_predict(model_name: str, params: dict, X: np.ndarray, y: np.ndarray,
-                 fit: np.ndarray, es: np.ndarray, val: np.ndarray) -> tuple[np.ndarray, int | None]:
+def _fit_predict(model_name: str, params: dict, X_fit: np.ndarray, y_fit: np.ndarray,
+                 X_es: np.ndarray, y_es: np.ndarray, X_val: np.ndarray):
+    """Fit on the fit rows (LightGBM early-stops on the ES rows); return
+    (held-out scores, best iteration or None, fitted model)."""
     if model_name == "logreg":
-        model = fit_logreg(make_logreg(params["C"]), X[fit], y[fit])
-        return predict_scores(model, X[val]), None
+        model = fit_logreg(make_logreg(params["C"]), X_fit, y_fit)
+        return predict_scores(model, X_val), None, model
     model = make_lgbm(params | {"n_estimators": config.MAX_TREES})
-    model.fit(X[fit], y[fit], eval_X=(X[es],), eval_y=(y[es],), eval_metric="binary_logloss",
+    model.fit(X_fit, y_fit, eval_X=(X_es,), eval_y=(y_es,), eval_metric="binary_logloss",
               callbacks=[lgb.early_stopping(config.ES_ROUNDS, verbose=False)])
-    return predict_scores(model, X[val]), int(model.best_iteration_)
+    return predict_scores(model, X_val), int(model.best_iteration_), model
 
 
 def cv_oof(model_name: str, params: dict, X: np.ndarray, meta: pd.DataFrame,
-           folds: tuple[int, ...]) -> tuple[np.ndarray, list[int], pd.DataFrame]:
+           folds: tuple[int, ...], prep=None, return_models: bool = False,
+           es_strata: tuple[str, ...] = ("septic_patient",)):
     """OOF float32 scores (NaN outside ``folds``), best iterations (LightGBM), and a
-    per-fold table with log-loss, AUROC and AUPRC."""
+    per-fold table with log-loss, AUROC and AUPRC.
+
+    ``prep`` (Phase 4): ``prep(X_fit, meta_fit) -> transform``, called once per fold on
+    the fit rows only; ``transform(X_part, meta_part)`` is then applied to the fit,
+    early-stopping and held-out rows (e.g. the no_missing donor imputer, fitted on the
+    fit rows only, constraint 5). ``return_models`` adds the list of fold models as a
+    fourth return value (used for out-of-fold SHAP, decision 0023).
+    """
     y = meta[config.LABEL_COL].to_numpy()
     oof = np.full(len(meta), np.nan, dtype=np.float32)
-    iters, rows = [], []
-    for k, (fit, es, val) in zip(folds, cv_masks(meta, folds, early_stopping=model_name == "lgbm")):
-        scores, best = _fit_predict(model_name, params, X, y, fit, es, val)
+    iters, rows, models = [], [], []
+    for k, (fit, es, val) in zip(folds, cv_masks(meta, folds, early_stopping=model_name == "lgbm",
+                                                 es_strata=es_strata)):
+        X_fit, X_es, X_val = X[fit], X[es], X[val]
+        if prep is not None:
+            transform = prep(X_fit, meta[fit])
+            X_fit, X_es, X_val = (transform(X_fit, meta[fit]), transform(X_es, meta[es]),
+                                  transform(X_val, meta[val]))
+        scores, best, model = _fit_predict(model_name, params, X_fit, y[fit], X_es, y[es], X_val)
         oof[val] = scores
         if best is not None:
             iters.append(best)
+        models.append(model)
         d = discrimination(y[val], scores)
         rows.append({"fold": k, "logloss": log_loss(y[val], scores.astype(np.float64), labels=[0, 1]),
                      "auroc": d["auroc"], "auprc": d["auprc"]})
+    if return_models:
+        return oof, iters, pd.DataFrame(rows), models
     return oof, iters, pd.DataFrame(rows)
 
 

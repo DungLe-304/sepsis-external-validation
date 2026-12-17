@@ -94,3 +94,28 @@ LR_MAX_ITER = 2000
 ES_INNER_FRAC = 0.10  # inner patient split for LightGBM early stopping
 ES_ROUNDS = 100
 MAX_TREES = 3000
+
+# --- Phase 4 (decisions 0018-0023; all designed after the Phase 3 test results) ---
+# Output folders are derived at run time by src.guards.phase4_dirs(), so tests can
+# redirect them by patching P4_RESULTS_DIR, MODELS_DIR and PREDICTIONS_DIR.
+P4_RESULTS_DIR = ROOT / "results" / "phase4"     # frozen/, tables/, figures/ (committed), dev/ (gitignored)
+PHASE3_MANIFEST_NAME = "phase3_manifest.json"     # sha256 of every Phase 3 artifact (decision 0020)
+P4_EVAL_LOG = "phase4_eval_run.json"             # run log of src/phase4_eval.py, in the Phase 4 frozen dir
+
+ARMS = ("no_missing", "vitals_only", "no_unit", "iculos")   # retrained per hospital (decisions 0018, 0022)
+POOLED = "pooled"                                            # retrained on A80 + B80
+LABEL_FIX_ARMS = ("threshold", "recal_int", "recal_int_slope")
+BUDGETS: tuple = (250, 1000, 4000, "all")         # target-label budgets (decision 0019)
+TEST20_BUDGETS: tuple = (1000, "all")
+DRAWS_PER_FOLD_CHEAP = 10    # label fixes: 5 folds x 10 = 50 repeats per budget
+DRAWS_PER_FOLD_FIT = 2       # pooled_n / local_n: 5 folds x 2 = 10 repeats
+N_DRAWS_TEST20 = 50
+IMPUTATION_SEEDS = (2027, 2028, 2029, 2030, 2031)   # no_missing scoring seeds; 2027 = primary
+LOCAL_N_MIN_SEPTIC = 10      # local_n falls back to the imported model below this
+LOCAL_N_INNER_FOLDS = 5
+DONOR_POOL_MIN = 100         # a variable with fewer complete donor rows is dropped from no_missing
+H2_TOP_K = 10
+H2_MIN_MEASUREMENT = 5
+EXPLORE_N_BOOT = 200         # paired bootstrap for exploration tables on the 80%
+H2_N_BOOT = 1000
+DETECT_PARAMS: dict[str, object] = dict(n_estimators=100, num_leaves=15)   # missingness detectability

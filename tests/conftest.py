@@ -69,6 +69,7 @@ def patch_config(mp: pytest.MonkeyPatch, root: Path) -> None:
     mp.setattr(config, "FROZEN_DIR", root / "results" / "frozen")
     mp.setattr(config, "TABLES_DIR", root / "results" / "tables")
     mp.setattr(config, "DEV_DIR", root / "results" / "dev")
+    mp.setattr(config, "P4_RESULTS_DIR", root / "results" / "phase4")
     mp.setattr(config, "LGBM_GRID", {"num_leaves": [4, 8], "min_child_samples": [5],
                                      "colsample_bytree": [1.0], "reg_lambda": [0.0]})
     mp.setattr(config, "LGBM_N_CONFIGS", 2)

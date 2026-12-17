@@ -150,3 +150,83 @@ def test_refuses_to_refreeze_after_final_eval(synthetic_project):
     with pytest.raises(RuntimeError, match="final evaluation"):
         tune_and_freeze("sirs", "A")
     tune_and_freeze("sirs", "A", dev=True)       # dev runs are separate and stay allowed
+
+
+# --- Phase 4 hooks (Task 2): no behaviour change for Phase 3 ----------------------
+from src.train import cv_oof  # noqa: E402
+
+
+def _inner_es_phase3(meta: pd.DataFrame, frac: float, seed: int) -> np.ndarray:
+    """The Phase 3 implementation, kept verbatim to prove the default is unchanged."""
+    pts = meta.groupby("patient_id", sort=True)["septic_patient"].first()
+    rng = np.random.default_rng(seed)
+    chosen: list[str] = []
+    for _, ids in pts.groupby(pts.to_numpy()).groups.items():
+        ids = np.sort(np.asarray(ids, dtype=str))
+        k = max(1, round(frac * len(ids))) if len(ids) > 1 else 0
+        chosen.extend(rng.choice(ids, size=k, replace=False))
+    return meta["patient_id"].isin(set(chosen)).to_numpy()
+
+
+def test_inner_es_default_unchanged(synthetic_project):
+    for h in ("A", "B"):
+        _, meta = load_design(h, "train")
+        for seed in (config.SEED, config.SEED + 3):
+            assert np.array_equal(inner_es_patients(meta, 0.10, seed), _inner_es_phase3(meta, 0.10, seed))
+
+
+def test_inner_es_strata_hospital(synthetic_project):
+    _, ma = load_design("A", "train")
+    _, mb = load_design("B", "train")
+    meta = pd.concat([ma, mb], ignore_index=True)
+    es = inner_es_patients(meta, 0.2, config.SEED, strata=("hospital", "septic_patient"))
+    pts = meta.assign(es=es).groupby("patient_id").agg(h=("hospital", "first"), s=("septic_patient", "first"),
+                                                         es=("es", "first"))
+    pts["h"] = pts["h"].astype(str)
+    for _, g in pts.groupby(["h", "s"]):
+        assert g["es"].sum() >= 1 and g["es"].mean() == pytest.approx(0.2, abs=0.08)
+
+
+def test_load_design_custom_features(synthetic_project):
+    X, meta = load_design("A", "train", features=["HR__last", config.TIME_COL])
+    assert X.shape[1] == 2
+    assert np.array_equal(X[:, 1], meta[config.TIME_COL].to_numpy(np.float32))
+
+
+def _lgbm_params(frozen_dir) -> dict:
+    return json.loads((frozen_dir / "lgbm_A.json").read_text())["params"]
+
+
+def test_cv_oof_identity_prep_matches_default(frozen_project):
+    X, meta = load_design("A", "train")
+    params = _lgbm_params(config.FROZEN_DIR)
+    base, it0, _ = cv_oof("lgbm", params, X, meta, (0, 1, 2, 3, 4))
+    same, it1, _ = cv_oof("lgbm", params, X, meta, (0, 1, 2, 3, 4), prep=lambda Xf, mf: (lambda Xp, mp: Xp))
+    assert np.array_equal(base, same) and it0 == it1
+
+
+def test_cv_oof_prep_fitted_on_fit_rows_only(synthetic_project):
+    X, meta = load_design("B", "train")
+    seen: list[set] = []
+
+    def spy(X_fit, meta_fit):
+        seen.append(set(meta_fit["patient_id"]))
+        return lambda Xp, mp: Xp
+
+    cv_oof("lgbm", {"num_leaves": 4, "min_child_samples": 5, "colsample_bytree": 1.0, "reg_lambda": 0.0},
+           X, meta, (0, 1, 2, 3, 4), prep=spy)
+    assert len(seen) == 5
+    for k, (fit, es, val) in enumerate(cv_masks(meta, (0, 1, 2, 3, 4), early_stopping=True)):
+        assert seen[k] == set(meta.loc[fit, "patient_id"])
+        assert not seen[k] & set(meta.loc[es | val, "patient_id"])
+
+
+def test_cv_oof_return_models_reproduces_oof(frozen_project):
+    X, meta = load_design("A", "train")
+    oof, _, _, models = cv_oof("lgbm", _lgbm_params(config.FROZEN_DIR), X, meta, (0, 1, 2, 3, 4),
+                               return_models=True)
+    saved = pd.read_parquet(config.PREDICTIONS_DIR / "oof_lgbm_A.parquet")
+    assert np.array_equal(oof, saved["score"].to_numpy(np.float32))
+    fold = meta["fold"].to_numpy()
+    for k, m in enumerate(models):
+        assert np.array_equal(m.predict_proba(X[fold == k])[:, 1].astype(np.float32), oof[fold == k])
