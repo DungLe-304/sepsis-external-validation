@@ -126,3 +126,24 @@ def test_real_data_no_leak_sample(real_sample) -> None:
                           replace=False)
         for t in cuts:
             assert_no_future_leak(build_features, patient, int(t), rng)
+
+
+# --- Phase 4 donor imputer (decision 0022) ------------------------------------------
+def test_donor_imputer_no_future_leak() -> None:
+    """Imputed values at hour t ignore the patient's rows after t (constraint 1)."""
+    from src.arms import DonorImputer, arm_features, vars_to_drop
+
+    donors = build_features(pd.concat(synthetic_patients(n=60, seed=11), ignore_index=True))
+    feats = arm_features("no_missing", list(donors.columns))
+    feats = arm_features("no_missing", list(donors.columns),
+                         drop_vars=vars_to_drop(donors[feats].to_numpy(np.float32), feats, min_pool=1))
+    imp = DonorImputer().fit(donors[feats].to_numpy(np.float32), donors, feats)
+
+    def imputed(df: pd.DataFrame) -> pd.DataFrame:
+        f = build_features(df)
+        return pd.DataFrame(imp.transform(f[feats].to_numpy(np.float32), f), index=f.index, columns=feats)
+
+    rng = np.random.default_rng(config.SEED + 2)
+    for patient in synthetic_patients(n=6, seed=12):
+        for t in patient[config.TIME_COL].to_numpy()[::3]:
+            assert_no_future_leak(imputed, patient, int(t), rng)
