@@ -77,6 +77,23 @@ def test_slope_identity_and_intercept(scored):
     assert da["cal_intercept"] == pytest.approx(np.mean([c["cal_intercept"] for c in direct]), abs=1e-6)
 
 
+def test_calibration_exact_near_clip_bounds(scored):
+    """Draws with p' near 1 (float32 rounding) or beyond the clip bounds: intercept and
+    slope equal a direct fit on the recalibrated scores."""
+    meta, s = scored
+    s_hi = s.copy()
+    s_hi[:5] = np.float32(0.9999)
+    ok = _fix(meta, s_hi, "recal_int_slope", a=0.5, b=1.1)
+    clipped = _fix(meta, s_hi, "recal_int_slope", a=0.0, b=3.0)     # 0.9999 -> beyond 1 - 1e-6
+    da = DrawAverage(meta, s_hi, [ok, clipped])
+    w = np.ones(meta["patient_id"].nunique())
+    codes = pd.factorize(meta["patient_id"].astype(str), sort=False)[0]
+    y = meta[config.LABEL_COL].to_numpy()
+    for key in ("cal_slope", "cal_intercept"):
+        direct = np.mean([calibration(y, apply_fix(f, s_hi)[0], w[codes])[key] for f in (ok, clipped)])
+        assert da(w)[key] == pytest.approx(direct, abs=1e-8)
+
+
 def test_citl_with_offsets_solves_score_equation():
     rng = np.random.default_rng(1)
     y = (rng.random(500) < 0.3).astype(float)
@@ -233,3 +250,23 @@ def test_dev_run_reads_no_test_patient(frozen_project, monkeypatch):
     tables = phase4_eval.run_phase4_eval(n_boot=5, dev=True)
     assert len(tables["p4_test20_comparisons"]) > 0
     assert (phase4_dirs(True)["tables"] / "h3_verdict.csv").exists()
+
+
+def test_batched_fits_give_nan_only_for_the_degenerate_draw():
+    rng = np.random.default_rng(2)
+    y = (rng.random(400) < 0.3).astype(float)
+    good = rng.normal(0, 1, 400)
+    flat = np.full(400, 800.0)                      # saturated: mu = 1 everywhere, Hessian 0
+    O, w = np.vstack([good, flat]), np.ones(400)
+    with np.errstate(all="raise"):
+        s = phase4_eval._slopes_with_offsets(y, O, w, np.zeros((2, 2)))
+        a = _citl_with_offsets(y, O, w, np.zeros(2))
+    assert np.isfinite(s[0]) and np.isnan(s[1])
+    assert np.isfinite(a[0]) and np.isnan(a[1])
+    ref = calibration(y, expit_(good), w)
+    assert s[0] == pytest.approx(ref["cal_slope"], abs=1e-8) and a[0] == pytest.approx(ref["cal_intercept"], abs=1e-8)
+
+
+def expit_(o):
+    from scipy.special import expit
+    return expit(o)

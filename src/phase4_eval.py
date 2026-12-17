@@ -37,7 +37,7 @@ from scipy.special import expit
 from src import config
 from src.arms import DonorImputer
 from src.bootstrap import CI_LEVEL, _patient_draws, bootstrap_metrics, paired_difference
-from src.evaluate import _calibration_fits, _logit, MetricEngine
+from src.evaluate import _logit, _newton, MetricEngine
 from src.explore import DIRECTIONS, explore_splits, p4_threshold
 from src.final_eval import _check_model_file, _score, _threshold, load_frozen, training_ids
 from src.guards import check_phase3_untouched, heldout_test_ids, phase4_dirs
@@ -91,22 +91,62 @@ def paired_logloss_difference(meta: pd.DataFrame, s1: np.ndarray, s2: np.ndarray
 
 def _citl_with_offsets(y: np.ndarray, off: np.ndarray, w: np.ndarray, start: np.ndarray) -> np.ndarray:
     """Calibration-in-the-large intercepts, one per row of ``off`` (draws x rows):
-    α_d solving Σ w (y − expit(α_d + off_d)) = 0, by vectorised 1-D Newton (concave)."""
+    α_d solving Σ w (y − expit(α_d + off_d)) = 0, by vectorised 1-D Newton (concave).
+    NaN for a draw that does not converge (e.g. a degenerate Hessian)."""
     keep = w > 0
     y, off, w = y[keep], off[:, keep], w[keep]
-    alpha = np.where(np.isfinite(start), start, 0.0).astype(np.float64)
     pos = float(np.dot(w, y))
     if pos <= 0 or pos >= w.sum():
-        return np.full(len(alpha), np.nan)
+        return np.full(len(off), np.nan)
+    alpha = np.where(np.isfinite(start), start, 0.0).astype(np.float64)
+    done = np.zeros(len(off), dtype=bool)
+    failed = np.zeros(len(off), dtype=bool)
     for _ in range(100):
         mu = expit(alpha[:, None] + off)
         g = (w * (y - mu)).sum(axis=1)
         h = (w * mu * (1 - mu)).sum(axis=1)
-        step = np.clip(g / h, -5, 5)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            step = g / h
+        failed |= ~np.isfinite(step) & ~done
+        step = np.where(done | failed, 0.0, np.clip(np.nan_to_num(step), -5, 5))
         alpha = alpha + step
-        if np.max(np.abs(step)) < 1e-10:
-            return alpha
-    return np.full(len(alpha), np.nan)
+        done |= (np.abs(step) < 1e-10) & ~failed
+        if (done | failed).all():
+            break
+    return np.where(done, alpha, np.nan)
+
+
+def _slopes_with_offsets(y: np.ndarray, O: np.ndarray, w: np.ndarray, start: np.ndarray) -> np.ndarray:
+    """Calibration slopes, one per row of ``O`` (draws x rows): s_d from the weighted
+    logistic fit logit P(y) = c_d + s_d · O_d, by batched 2-D Newton from ``start``
+    (draws x 2, columns c, s). NaN for a draw that does not converge or whose Hessian
+    is singular (as ``evaluate._newton``)."""
+    keep = w > 0
+    y, O, w = y[keep], O[:, keep], w[keep]
+    pos = float(np.dot(w, y))
+    if pos <= 0 or pos >= w.sum():
+        return np.full(len(O), np.nan)
+    beta = np.where(np.isfinite(start), start, 0.0).astype(np.float64)
+    done = np.zeros(len(O), dtype=bool)
+    failed = np.zeros(len(O), dtype=bool)
+    for _ in range(100):
+        mu = expit(beta[:, :1] + beta[:, 1:] * O)
+        r = w * (y - mu)
+        v = w * mu * (1 - mu)
+        g0, g1 = r.sum(1), (r * O).sum(1)
+        h00, h01, h11 = v.sum(1), (v * O).sum(1), (v * O * O).sum(1)
+        det = h00 * h11 - h01 ** 2
+        with np.errstate(divide="ignore", invalid="ignore"):
+            step = np.column_stack([(h11 * g0 - h01 * g1) / det, (h00 * g1 - h01 * g0) / det])
+        failed |= ~np.isfinite(step).all(1) & ~done
+        step = np.where((done | failed)[:, None], 0.0, np.nan_to_num(step))
+        big = np.abs(step).max(1, keepdims=True)
+        step = np.where(big > 5, step * 5 / np.maximum(big, 5), step)      # damp far-off steps
+        beta = beta + step
+        done |= (np.abs(step).max(1) < 1e-10) & ~failed
+        if (done | failed).all():
+            break
+    return np.where(done, beta[:, 1], np.nan)
 
 
 class DrawAverage:
@@ -116,13 +156,10 @@ class DrawAverage:
     Linear metrics (utility, Brier, log-loss, sensitivity, false alarms, alert episodes)
     use per-patient sums averaged over draws (exact: the denominators do not depend on the
     draw). Calibration: a draw that leaves the scores unchanged (threshold, fallback) has
-    the imported intercept and slope. A recalibrated draw has logit p' = a_d + b_d · logit p,
-    so its slope is β / b_d (β = the imported slope on the same replicate) wherever no p'
-    is clipped or rounded away from that line (max deviation < :data:`IDENTITY_TOL`);
-    otherwise its slope is fitted directly. Its intercept is a 1-D Newton fit on the
-    actual logit p'."""
-
-    IDENTITY_TOL = 1e-4
+    the imported intercept and slope. A recalibrated draw's intercept and slope are fitted
+    on its actual logit p' (clipped as in ``MetricEngine``) by batched Newton over draws,
+    started from the identity logit p' = a_d + b_d · logit p, so they equal what
+    ``MetricEngine`` gives for that draw's scores."""
 
     def __init__(self, meta: pd.DataFrame, s_imp: np.ndarray, fixes: list[dict]):
         if not fixes:
@@ -133,7 +170,7 @@ class DrawAverage:
         self.o = _logit(np.asarray(s_imp, dtype=np.float64))
         self.rows = np.bincount(self.codes, minlength=n).astype(np.float64)
         sq, ll, obs, det, fa, ep = (np.zeros(n) for _ in range(6))
-        o_fix, a_fix, b_fix, exact = [], [], [], []
+        o_fix, a_fix, b_fix = [], [], []
         for fix in fixes:
             s, tau = apply_fix(fix, s_imp)
             e = MetricEngine(meta, s, tau, True)
@@ -148,28 +185,40 @@ class DrawAverage:
                 o_fix.append(o_d)
                 a_fix.append(fix["a"])
                 b_fix.append(fix["b"])
-                exact.append(np.max(np.abs(o_d - (fix["a"] + fix["b"] * self.o))) < self.IDENTITY_TOL)
         k = len(fixes)
         self.sq, self.ll, self.det, self.fa, self.ep = sq / k, ll / k, det / k, fa / k, ep / k
         self.util = e.utilities.assign(observed=obs / k)
         self.septic = e.septic
         self.n_draws, self.n_unchanged = k, k - len(o_fix)
         self.o_fix = np.array(o_fix) if o_fix else np.zeros((0, len(self.o)))
-        self.a_fix, self.b_fix, self.exact = np.array(a_fix), np.array(b_fix), np.array(exact, dtype=bool)
+        self.a_fix, self.b_fix = np.array(a_fix), np.array(b_fix)
+
+    def _imported_fits(self, w_row: np.ndarray) -> tuple[float, float, float]:
+        """Imported CITL intercept α, and slope-model intercept c and slope β (as in
+        ``evaluate._calibration_fits``)."""
+        y, o = self.y, self.o
+        pos = float(np.dot(w_row, y))
+        if pos <= 0 or pos >= w_row.sum():
+            return math.nan, math.nan, math.nan
+        ones = np.ones((len(y), 1))
+        citl = _newton(ones, o, y, w_row, np.zeros(1))
+        sl = _newton(np.column_stack([ones[:, 0], o]), np.zeros_like(o), y, w_row,
+                     np.array([math.log(pos / (w_row.sum() - pos)), 0.0]))
+        return (math.nan if citl is None else float(citl[0]),
+                *((math.nan, math.nan) if sl is None else (float(sl[0]), float(sl[1]))))
 
     def __call__(self, w: np.ndarray | None = None) -> dict[str, float]:
         n = len(self.rows)
         w = np.ones(n) if w is None else np.asarray(w, dtype=np.float64)
         w_row = w[self.codes]
         tot = float(np.dot(w, self.rows))
-        alpha, beta = _calibration_fits(self.y, self.o, w_row)
+        alpha, c, beta = self._imported_fits(w_row)
         icpts = [alpha] * self.n_unchanged
         slopes = [beta] * self.n_unchanged
         if len(self.o_fix):
             icpts += list(_citl_with_offsets(self.y, self.o_fix, w_row, alpha - self.a_fix))
-            for j in range(len(self.o_fix)):
-                slopes.append(beta / self.b_fix[j] if self.exact[j]
-                              else _calibration_fits(self.y, self.o_fix[j], w_row)[1])
+            start = np.column_stack([c - beta * self.a_fix / self.b_fix, beta / self.b_fix])
+            slopes += list(_slopes_with_offsets(self.y, self.o_fix, w_row, start))
         septic_w, non_w = float(np.dot(w, self.septic)), float(np.dot(w, ~self.septic))
         return {
             "utility": normalized_utility(self.util, w),

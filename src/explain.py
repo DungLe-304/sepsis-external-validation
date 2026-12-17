@@ -271,7 +271,7 @@ def _group_dots(ax, tab: pd.DataFrame, series: list[tuple[str, str, str, bool]],
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Mean SHAP per patient (log-odds; > 0 pushes risk up)")
     ax.set_title(title, pad=10)
-    ax.legend(loc="lower right", fontsize=7)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=7)   # outside: never covers a dot
 
 
 def plot_a2b(tab: pd.DataFrame) -> plt.Figure:
