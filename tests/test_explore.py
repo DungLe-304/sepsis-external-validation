@@ -169,6 +169,17 @@ def explored(frozen_project, monkeypatch):
     return frozen_project, tables, dirs
 
 
+def test_summary_keeps_a_row_whose_repeats_are_all_undefined():
+    base = {"model": "lgbm", "direction": "A->B", "arm": "recal_int_slope", "budget": "250",
+            "fallback": False, "slope_fallback": False}
+    draws = pd.DataFrame([base | {"gain_brier": -0.01 * i, "gain_cal_slope": np.nan} for i in range(4)])
+    out = explore.summarise_curves(draws).set_index("metric")
+    r = out.loc["cal_slope"]
+    assert r["n_nan"] == r["n_repeats"] == 4
+    assert np.isnan(r["mean"]) and np.isnan(r["spread_p2_5"]) and np.isnan(r["spread_p97_5"])
+    assert out.loc["brier", "n_nan"] == 0 and np.isfinite(out.loc["brier", "spread_p2_5"])
+
+
 def test_end_to_end_budget_tables(explored):
     _, tables, dirs = explored
     draws = pd.read_csv(dirs["tables"] / "p4_explore_budget_draws.csv")

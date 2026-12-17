@@ -294,7 +294,8 @@ def summarise_curves(draws: pd.DataFrame) -> pd.DataFrame:
                        "n_slope_fallback": int(g["slope_fallback"].sum()),
                        "mean": v.mean() if v.size else np.nan, "median": np.median(v) if v.size else np.nan}
                 if arm in config.LABEL_FIX_ARMS and budget != "all":
-                    row |= {"spread_p2_5": np.percentile(v, 2.5), "spread_p97_5": np.percentile(v, 97.5)}
+                    row |= {"spread_p2_5": np.percentile(v, 2.5) if v.size else np.nan,
+                            "spread_p97_5": np.percentile(v, 97.5) if v.size else np.nan}
                 else:
                     row |= {"spread_min": v.min() if v.size else np.nan, "spread_max": v.max() if v.size else np.nan,
                             "points": json.dumps([round(float(x), 6) for x in v])}
