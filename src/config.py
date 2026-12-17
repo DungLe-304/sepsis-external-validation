@@ -20,6 +20,7 @@ FROZEN_DIR = ROOT / "results" / "frozen"          # frozen configs/thresholds (c
 DEV_DIR = ROOT / "results" / "dev"                # development-run outputs (gitignored)
 TABLES_DIR = ROOT / "results" / "tables"
 FIGURES_DIR = ROOT / "results" / "figures"
+SUMMARY_DIR = ROOT / "results" / "summary"        # README figure and table (src/summary.py)
 FIG_DPI = 300
 
 # --- Hospitals ---------------------------------------------------------------

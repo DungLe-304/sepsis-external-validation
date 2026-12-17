@@ -12,7 +12,7 @@ updated: 2026-12-17
 
 ## Facts
 - **Training set A:** 20,336 patients. **Training set B:** 20,000 patients. Total 40,336. Download ≈ 42 MB.
-- Data come from ICUs of three hospital systems; two are public (A and B), the third was hidden and used only for challenge scoring. Per the challenge paper (Reyna et al., 2020), A = Beth Israel Deaconess Medical Center, B = Emory University Hospital. *(Verify against the paper before quoting in the report.)*
+- Data come from ICUs of three hospital systems; two are public (A and B), the third was hidden and used only for challenge scoring. Per the challenge paper (Reyna et al., 2020), A = Beth Israel Deaconess Medical Center, B = Emory University Hospital. *(Checked against the paper, 2026-12-17.)*
 - **Format:** one pipe-delimited `.psv` file per patient (e.g. `p000001.psv`), identical header, **one row per hour** in the ICU. Missing values are `NaN`.
 
 ## Variables (41 columns)
@@ -140,7 +140,8 @@ All of it is post-Phase 3 ([[decisions/0020-phase4-evaluation-protocol]]). Every
 | explore80 | `p4_shap_top_features.csv`, `p4_shap_a2b.csv`, `p4_shap_b2a.csv` | SHAP ranking and the two contrasts |
 
 - `results/phase4/figures/` (committed): `p4_budget_curves.png`, `shap_top_features.png`, `shap_a2b.png`, `shap_b2a.png` (all explore80).
-- `python -m src.phase4_report` rebuilds `rq3_results.csv`, `p4_budget_curves.png` and `shap_top_features.png` from the committed tables, without patient data or models.
+- `python -m src.phase4_report` rebuilds `rq3_results.csv`, `p4_budget_curves.png` and `shap_top_features.png` from the committed tables, without patient data or models. It checks the committed Phase 3 files only, so it also runs on a fresh clone (until 2026-12-17 it needed the gitignored models and predictions and failed there).
+- `python -m src.summary` writes `results/summary/summary_results.csv` (LightGBM on test20: imported, pooled, local, their differences and patient counts) and `results/summary/auroc_by_hospital.png`, the README figure. Committed tables only. The folder is separate because a new file in `results/tables/` would trip the Phase 3 check.
 - Gitignored: `models/phase4/`, `data/processed/predictions/phase4/` and `results/phase4/dev/`.
 
 ## Related notes

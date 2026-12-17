@@ -1,0 +1,53 @@
+direction,test_hospital,metric,quantity,value,ci_low,ci_high,unit,n_group,source,stage,post_phase3
+A->B,B,auroc,imported,0.7505476642560447,0.7208021612985182,0.7783808244614709,score,,metrics_lgbm.csv,test20,False
+A->B,B,auroc,pooled,0.8384050115392654,0.8134515302510243,0.861059681045322,score,,p4_test20_metrics.csv,test20,True
+A->B,B,auroc,local,0.8461797629670365,0.8226377476244671,0.867999589304932,score,,metrics_lgbm.csv,test20,False
+A->B,B,auroc,local - imported,0.09563209871099176,0.07544542065569465,0.11950065226977111,score,,differences.csv,test20,False
+A->B,B,auroc,pooled - imported,0.0878573472832207,0.07042768285850223,0.1103091462898412,score,,p4_test20_metrics.csv,test20,True
+A->B,B,auroc,pooled - local,-0.007774751427771065,-0.014900651808792983,-0.0007741175069542655,score,,p4_test20_metrics.csv,test20,True
+A->B,B,utility,imported,0.2271979026947934,0.1741954628395638,0.27557724371391357,score,,metrics_lgbm.csv,test20,False
+A->B,B,utility,pooled,0.37063163028898916,,,score,,imported + difference,test20,True
+A->B,B,utility,local,0.37924033654432393,0.3188536544251147,0.43202436470357647,score,,metrics_lgbm.csv,test20,False
+A->B,B,utility,local - imported,0.15204243384953053,0.10094118560708894,0.2050315755115496,score,,differences.csv,test20,False
+A->B,B,utility,pooled - imported,0.14343372759419576,0.10306628185529174,0.18720178765445786,score,,p4_test20_metrics.csv,test20,True
+A->B,B,utility,pooled - local,-0.008608706255334775,-0.03587667310529094,0.018464010877365555,score,,p4_test20_metrics.csv,test20,True
+A->B,B,patient_sensitivity,imported,0.5833333333333334,0.5220843901923484,0.6453238719068414,fraction,,metrics_lgbm.csv,test20,False
+A->B,B,patient_sensitivity,pooled,0.8201754385964912,,,fraction,,imported + difference,test20,True
+A->B,B,patient_sensitivity,local,0.8596491228070176,0.8115912330719887,0.9021515605961196,fraction,,metrics_lgbm.csv,test20,False
+A->B,B,patient_sensitivity,local - imported,0.2763157894736842,0.21666474654377882,0.3377192982456141,fraction,,differences.csv,test20,False
+A->B,B,patient_sensitivity,pooled - imported,0.23684210526315785,0.18259955302722466,0.2920489237546856,fraction,,p4_test20_metrics.csv,test20,True
+A->B,B,patient_sensitivity,pooled - local,-0.03947368421052633,-0.0826618457300275,0.0,fraction,,p4_test20_metrics.csv,test20,True
+A->B,B,false_alarm_patient_pct,imported,24.973488865323436,23.720592658124655,26.354863698249936,percent,,metrics_lgbm.csv,test20,False
+A->B,B,false_alarm_patient_pct,pooled,26.45811240721103,,,percent,,imported + difference,test20,True
+A->B,B,false_alarm_patient_pct,local,34.4644750795334,32.890050713560974,36.02289091690583,percent,,metrics_lgbm.csv,test20,False
+A->B,B,false_alarm_patient_pct,local - imported,9.490986214209965,8.004866681394875,11.052511937871627,percent,,differences.csv,test20,False
+A->B,B,false_alarm_patient_pct,pooled - imported,1.4846235418875935,0.26218568232253997,2.825717607301218,percent,,p4_test20_metrics.csv,test20,True
+A->B,B,false_alarm_patient_pct,pooled - local,-8.006362672322371,-9.163046841398247,-6.891884400624655,percent,,p4_test20_metrics.csv,test20,True
+A->B,B,septic_patients_detected,pooled - imported,53.99999999999999,,,patients,228.0,p4_test20_metrics.csv,test20,True
+A->B,B,nonseptic_patients_alerted,pooled - imported,56.00000000000003,,,patients,3772.0,p4_test20_metrics.csv,test20,True
+B->A,A,auroc,imported,0.7439849751827672,0.7238974898672028,0.7639910055562226,score,,metrics_lgbm.csv,test20,False
+B->A,A,auroc,pooled,0.8132373379273656,0.7946362865921175,0.8320752577398658,score,,p4_test20_metrics.csv,test20,True
+B->A,A,auroc,local,0.8195521192180864,0.8012653526466048,0.8379166869477707,score,,metrics_lgbm.csv,test20,False
+B->A,A,auroc,local - imported,0.07556714403531917,0.05975315100747829,0.09206798977490832,score,,differences.csv,test20,False
+B->A,A,auroc,pooled - imported,0.06925236274459845,0.05557694013796883,0.08299522218128394,score,,p4_test20_metrics.csv,test20,True
+B->A,A,auroc,pooled - local,-0.006314781290720717,-0.013030297865075341,0.0001273306162351677,score,,p4_test20_metrics.csv,test20,True
+B->A,A,utility,imported,0.26735946914804365,0.21399133510493823,0.3161389840864348,score,,metrics_lgbm.csv,test20,False
+B->A,A,utility,pooled,0.3990656700480513,,,score,,imported + difference,test20,True
+B->A,A,utility,local,0.40472122645107167,0.3607520911439173,0.44836720285849263,score,,metrics_lgbm.csv,test20,False
+B->A,A,utility,local - imported,0.13736175730302802,0.10097325562856153,0.17521641263742804,score,,differences.csv,test20,False
+B->A,A,utility,pooled - imported,0.13170620090000767,0.10161339722283674,0.16452784230665893,score,,p4_test20_metrics.csv,test20,True
+B->A,A,utility,pooled - local,-0.005655556403020345,-0.0237587579008565,0.011869066502166513,score,,p4_test20_metrics.csv,test20,True
+B->A,A,patient_sensitivity,imported,0.8910614525139665,0.8586666666666667,0.9221304360406238,fraction,,metrics_lgbm.csv,test20,False
+B->A,A,patient_sensitivity,pooled,0.8854748603351955,,,fraction,,imported + difference,test20,True
+B->A,A,patient_sensitivity,local,0.8463687150837989,0.8050603352343858,0.8807636469221836,fraction,,metrics_lgbm.csv,test20,False
+B->A,A,patient_sensitivity,local - imported,-0.04469273743016766,-0.07849466672770547,-0.012415752610017209,fraction,,differences.csv,test20,False
+B->A,A,patient_sensitivity,pooled - imported,-0.005586592178770999,-0.03868120829446797,0.023061476546155677,fraction,,p4_test20_metrics.csv,test20,True
+B->A,A,patient_sensitivity,pooled - local,0.03910614525139666,0.011594202898550732,0.06775182582334302,fraction,,p4_test20_metrics.csv,test20,True
+B->A,A,false_alarm_patient_pct,imported,71.40161725067385,70.02417010326852,72.87441101817109,percent,,metrics_lgbm.csv,test20,False
+B->A,A,false_alarm_patient_pct,pooled,47.897574123989216,,,percent,,imported + difference,test20,True
+B->A,A,false_alarm_patient_pct,local,39.94609164420485,38.440369143761,41.495206211842536,percent,,metrics_lgbm.csv,test20,False
+B->A,A,false_alarm_patient_pct,local - imported,-31.455525606469003,-33.09943332975698,-29.714206009637614,percent,,differences.csv,test20,False
+B->A,A,false_alarm_patient_pct,pooled - imported,-23.504043126684635,-25.150003391275696,-21.853902847945196,percent,,p4_test20_metrics.csv,test20,True
+B->A,A,false_alarm_patient_pct,pooled - local,7.951482479784367,6.872457721376135,9.032449988630756,percent,,p4_test20_metrics.csv,test20,True
+B->A,A,septic_patients_detected,pooled - imported,-2.0000000000000178,,,patients,358.0,p4_test20_metrics.csv,test20,True
+B->A,A,nonseptic_patients_alerted,pooled - imported,-871.9999999999999,,,patients,3710.0,p4_test20_metrics.csv,test20,True

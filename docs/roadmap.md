@@ -66,7 +66,7 @@ Plan: [[superpowers/plans/2026-12-16-phase4-mitigation]]. Decisions 0018–0023.
 ## Phase 5 — README summary & polish (Week 5)
 Scope reduced on 2026-12-17: [[decisions/0024-phase5-scope]]. Plan: [[superpowers/plans/2026-12-17-phase5-summary]]. Committed results only; no new experiments and no test20 rerun.
 - [x] Scope update: brief, roadmap, AGENTS
-- [ ] `src/summary.py`: main figure and summary table from the committed CSVs; `src.phase4_report` works on a fresh clone
+- [x] `src/summary.py`: main figure and summary table from the committed CSVs; `src.phase4_report` works on a fresh clone
 - [ ] README as a project summary; MIT `LICENSE` for the code
 - [ ] Tony writes the one-line answer, the plain-words lines and the AI note
 - [ ] Light fresh-clone check: install, tests that need no patient data, rebuild the summary from the committed CSVs

@@ -103,3 +103,23 @@ def test_shap_title_says_union(tabs):
     assert n == 24 and "nion" in title and "top 15" in title and "24" in title
     assert "ost-Phase 3" in _texts(fig) and "explore80" in _texts(fig)
     plt.close(fig)
+
+
+def test_brier_axis_says_change_not_gain(tabs):
+    """Lower Brier is better, so a negative "gain" would be confusing."""
+    fig = rep.plot_budget_curves(tabs["curves"])
+    txt = _texts(fig)
+    assert "Brier change" in txt and "Brier gain" not in txt
+    plt.close(fig)
+
+
+def test_run_works_on_a_fresh_clone(tmp_path, monkeypatch):
+    """No models and no predictions: the committed tables are enough."""
+    import shutil
+    shutil.copytree(config.P4_RESULTS_DIR, tmp_path / "phase4", ignore=shutil.ignore_patterns("dev"))
+    monkeypatch.setattr(config, "P4_RESULTS_DIR", tmp_path / "phase4")
+    monkeypatch.setattr(config, "MODELS_DIR", tmp_path / "no_models")
+    monkeypatch.setattr(config, "PREDICTIONS_DIR", tmp_path / "no_predictions")
+    want = (TABLES / "rq3_results.csv").read_bytes()
+    rep.run()
+    assert (tmp_path / "phase4" / "tables" / "rq3_results.csv").read_bytes() == want

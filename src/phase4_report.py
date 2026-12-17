@@ -44,7 +44,7 @@ ARM_STYLE = {"pooled_n": ("#6a4ce2", "o", "pooled_n: source 80% + n target patie
              "recal_int_slope": ("#8a6d00", "s", "recal_int_slope: intercept + slope")}
 ROWS = (("auroc", ("pooled_n", "local_n"), "AUROC gain\n(higher is better)", 1.0, None),
         ("utility", ("threshold",), "Utility gain\n(higher is better)", 1.0, None),
-        ("brier", ("recal_int", "recal_int_slope"), "Brier gain × 1,000\n(lower is better)", 1e3, (-0.65, 0.85)))
+        ("brier", ("recal_int", "recal_int_slope"), "Brier change × 1,000\n(lower is better)", 1e3, (-0.65, 0.85)))
 
 
 def load_tables(tables_dir: Path) -> dict[str, pd.DataFrame]:
@@ -186,7 +186,7 @@ def plot_budget_curves(curves: pd.DataFrame) -> plt.Figure:
 
 
 def run() -> pd.DataFrame:
-    check_phase3_untouched()
+    check_phase3_untouched(committed_only=True)
     dirs = phase4_dirs(dev=False)
     tabs = load_tables(dirs["tables"])
     table = rq3_table(tabs)
@@ -195,7 +195,7 @@ def run() -> pd.DataFrame:
                       ("shap_top_features", plot_top_features(tabs["shap_top"]))):
         fig.savefig(dirs["figures"] / f"{name}.png", dpi=config.FIG_DPI, bbox_inches="tight")
         plt.close(fig)
-    check_phase3_untouched()
+    check_phase3_untouched(committed_only=True)
     print(f"Wrote rq3_results.csv ({len(table)} rows) and 2 figures under {dirs['tables'].parent}")
     return table
 

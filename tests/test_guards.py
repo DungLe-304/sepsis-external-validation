@@ -57,3 +57,17 @@ def test_assert_no_test_patients_raises(synthetic_project):
     assert_no_test_patients(pd.DataFrame({"patient_id": [train_id]}))
     with pytest.raises(RuntimeError, match="test20"):
         assert_no_test_patients(pd.DataFrame({"patient_id": [train_id, test_id]}))
+
+
+def test_committed_only_ignores_gitignored_files_but_not_tables(frozen_project):
+    """A fresh clone has the committed results but no models and no predictions."""
+    path = write_manifest()
+    for p in [*config.MODELS_DIR.glob("lgbm_*"), *config.PREDICTIONS_DIR.glob("*.parquet")]:
+        p.unlink()
+    with pytest.raises(RuntimeError, match="missing"):
+        check_phase3_untouched(path)                  # the full check stays strict
+    check_phase3_untouched(path, committed_only=True)
+    target = config.TABLES_DIR / "cv_summary.csv"
+    target.write_text(target.read_text() + "\n")
+    with pytest.raises(RuntimeError, match="cv_summary.csv"):
+        check_phase3_untouched(path, committed_only=True)

@@ -69,14 +69,22 @@ def write_manifest(path: Path | None = None) -> Path:
     return path
 
 
-def check_phase3_untouched(path: Path | None = None) -> None:
+def check_phase3_untouched(path: Path | None = None, committed_only: bool = False) -> None:
     """Raise ``RuntimeError`` naming every Phase 3 artifact that changed, disappeared or
-    was added since the manifest was written."""
+    was added since the manifest was written.
+
+    ``committed_only``: check the frozen records and tables but not the gitignored model
+    files and predictions, which a fresh clone does not have. Only for scripts that read
+    nothing but committed tables; training and evaluation runners use the full check.
+    """
     path = path or manifest_path()
     if not path.exists():
         raise RuntimeError(f"Phase 3 manifest missing: {path} (run python -m src.guards --write)")
     saved = json.loads(path.read_text())
     now = phase3_manifest()
+    if committed_only:
+        keep = tuple(f"{_key(d)}/" for d in (config.FROZEN_DIR, config.TABLES_DIR))
+        saved, now = ({k: v for k, v in m.items() if k.startswith(keep)} for m in (saved, now))
     changed = sorted(k for k in saved.keys() & now.keys() if saved[k] != now[k])
     missing = sorted(saved.keys() - now.keys())
     added = sorted(now.keys() - saved.keys())
