@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a Sepsis Early-Warning Model Survive a Change of Hospital?</title>
+<!-- One source for the web page and the PDF. Numbers: results/summary/summary_results.csv, checked by
+     tests/test_site.py. After any edit run scripts/print_summary.sh, which reprints reports/summary.pdf. -->
+<meta name="description" content="Independent project: how much a sepsis early-warning model loses when it moves to another hospital, and which fixes recover the loss.">
+<meta name="author" content="Dung C. (Tony) Le">
+<link rel="canonical" href="https://dungle-304.github.io/sepsis-external-validation/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Does a Sepsis Early-Warning Model Survive a Change of Hospital?">
+<meta property="og:description" content="Short answer: not well. Training on both hospitals' data helped most, but it needed labelled records from about 16,000 patients at the new hospital.">
+<meta property="og:url" content="https://dungle-304.github.io/sepsis-external-validation/">
+<meta property="og:image" content="https://dungle-304.github.io/sepsis-external-validation/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Top of the project page: the title and the short answer, not well.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='4' cy='8' r='3.5' fill='%230072B2'/%3E%3Ccircle cx='12' cy='8' r='3.5' fill='%23D55E00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Does a Sepsis <span class="n">Early-Warning</span> Model Survive a Change of Hospital?</h1>
+  <p class="answer"><strong>Short answer: not well.</strong> At both hospitals, a model brought in from the other one ranked sepsis risk clearly worse than a model trained locally. Of the fixes I tested, training on both hospitals' data helped most and recovered most of the loss, but it needed labelled records from about 16,000 patients at the new hospital.</p>
+  <p class="by">Independent project by <b>Dung C. (Tony) Le</b>, Data Science, Truman State University</p>
+  <ul class="links screen">
+    <li><a class="button" href="summary.pdf">Download PDF</a></li>
+    <li><a href="https://github.com/DungLe-304/sepsis-external-validation">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/dung-le430/">LinkedIn</a></li>
+  </ul>
+  <p class="contact print"><span>lechidung204@gmail.com</span> <span>github.com/DungLe-304/sepsis-external-validation</span></p>
+</header>
+
+<main>
+<section>
+  <h2>Main result</h2>
+  <div>
+    <p><span class="screen">AUROC measures how well a model ranks the hourly risk of sepsis: 0.5 is chance and 1.0 is perfect. </span><span class="screen"><b>Imported</b> models were trained at the other hospital, <b>pooled</b> models on both hospitals, and <b>local</b> models at the same hospital.</span><span class="print"><b>Imported:</b> trained at the other hospital. <b>Pooled:</b> on both hospitals. <b>Local:</b> at the same hospital.</span></p>
+    <figure>
+      <div class="panels">
+        <svg class="hospital-a" role="img" aria-labelledby="tA dA" width="100%" height="190">
+          <title id="tA">AUROC on Hospital A patients</title>
+          <desc id="dA">Imported 0.744, pooled 0.813, local 0.820. The table below gives the 95% confidence intervals.</desc>
+          <text class="panel-title" x="0" y="15">AUROC on Hospital A patients</text>
+          <g class="grid"><line x1="6.00%" x2="6.00%" y1="30" y2="166"/><line x1="28.00%" x2="28.00%" y1="30" y2="166"/><line x1="50.00%" x2="50.00%" y1="30" y2="166"/><line x1="72.00%" x2="72.00%" y1="30" y2="166"/><line x1="94.00%" x2="94.00%" y1="30" y2="166"/></g>
+          <g data-key="A.auroc.imported">
+            <text class="label" x="0" y="45">Imported</text>
+            <text class="value" x="100%" y="45">0.744 [0.724, 0.764]</text>
+            <line class="interval" x1="16.51%" x2="34.16%" y1="60" y2="60"/>
+            <circle cx="25.35%" cy="60" r="6"/>
+          </g>
+          <g data-key="A.auroc.pooled">
+            <text class="label" x="0" y="91">Pooled</text>
+            <text class="value" x="100%" y="91">0.813 [0.795, 0.832]</text>
+            <line class="interval" x1="47.64%" x2="64.11%" y1="106" y2="106"/>
+            <circle cx="55.82%" cy="106" r="6"/>
+          </g>
+          <g data-key="A.auroc.local">
+            <text class="label" x="0" y="137">Local</text>
+            <text class="value" x="100%" y="137">0.820 [0.801, 0.838]</text>
+            <line class="interval" x1="50.56%" x2="66.68%" y1="152" y2="152"/>
+            <circle cx="58.60%" cy="152" r="6"/>
+          </g>
+          <g class="ticks"><text x="6.00%" y="184">0.70</text><text x="28.00%" y="184">0.75</text><text x="50.00%" y="184">0.80</text><text x="72.00%" y="184">0.85</text><text x="94.00%" y="184">0.90</text></g>
+        </svg>
+        <svg class="hospital-b" role="img" aria-labelledby="tB dB" width="100%" height="190">
+          <title id="tB">AUROC on Hospital B patients</title>
+          <desc id="dB">Imported 0.751, pooled 0.838, local 0.846. The table below gives the 95% confidence intervals.</desc>
+          <text class="panel-title" x="0" y="15">AUROC on Hospital B patients</text>
+          <g class="grid"><line x1="6.00%" x2="6.00%" y1="30" y2="166"/><line x1="28.00%" x2="28.00%" y1="30" y2="166"/><line x1="50.00%" x2="50.00%" y1="30" y2="166"/><line x1="72.00%" x2="72.00%" y1="30" y2="166"/><line x1="94.00%" x2="94.00%" y1="30" y2="166"/></g>
+          <g data-key="B.auroc.imported">
+            <text class="label" x="0" y="45">Imported</text>
+            <text class="value" x="100%" y="45">0.751 [0.721, 0.778]</text>
+            <line class="interval" x1="15.15%" x2="40.49%" y1="60" y2="60"/>
+            <circle cx="28.24%" cy="60" r="6"/>
+          </g>
+          <g data-key="B.auroc.pooled">
+            <text class="label" x="0" y="91">Pooled</text>
+            <text class="value" x="100%" y="91">0.838 [0.813, 0.861]</text>
+            <line class="interval" x1="55.92%" x2="76.87%" y1="106" y2="106"/>
+            <circle cx="66.90%" cy="106" r="6"/>
+          </g>
+          <g data-key="B.auroc.local">
+            <text class="label" x="0" y="137">Local</text>
+            <text class="value" x="100%" y="137">0.846 [0.823, 0.868]</text>
+            <line class="interval" x1="59.96%" x2="79.92%" y1="152" y2="152"/>
+            <circle cx="70.32%" cy="152" r="6"/>
+          </g>
+          <g class="ticks"><text x="6.00%" y="184">0.70</text><text x="28.00%" y="184">0.75</text><text x="50.00%" y="184">0.80</text><text x="72.00%" y="184">0.85</text><text x="94.00%" y="184">0.90</text></g>
+        </svg>
+      </div>
+      <figcaption><span class="print">AUROC measures how well a model ranks the hourly risk of sepsis: 0.5 is chance and 1.0 is perfect. </span>Dots are estimates and lines are 95% confidence intervals. The axis starts at <span class="axis-start">0.70</span>.</figcaption>
+    </figure>
+    <details class="screen">
+      <summary>Show these numbers as a table</summary>
+      <table>
+        <caption>AUROC [95% confidence interval]</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Hospital A patients</th><th scope="col">Hospital B patients</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Imported</th><td data-key="A.auroc.imported">0.744 <span class="ci">[0.724, 0.764]</span></td><td data-key="B.auroc.imported">0.751 <span class="ci">[0.721, 0.778]</span></td></tr>
+          <tr><th scope="row">Pooled</th><td data-key="A.auroc.pooled">0.813 <span class="ci">[0.795, 0.832]</span></td><td data-key="B.auroc.pooled">0.838 <span class="ci">[0.813, 0.861]</span></td></tr>
+          <tr><th scope="row">Local</th><td data-key="A.auroc.local">0.820 <span class="ci">[0.801, 0.838]</span></td><td data-key="B.auroc.local">0.846 <span class="ci">[0.823, 0.868]</span></td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<section>
+  <h2>What changes for patients</h2>
+  <div>
+    <p class="screen">This compares the pooled model with the imported one it would replace, on the same test patients.</p>
+    <table class="patients">
+      <thead><tr><th scope="col">Share of patients</th><th scope="col">Imported</th><th scope="col">Pooled</th><th scope="col">Change in points <span class="ci">[95% CI]</span></th></tr></thead>
+      <tbody>
+        <tr class="group"><th scope="rowgroup" colspan="4">Hospital A patients</th></tr>
+        <tr><th scope="row"><span class="screen">Septic patients caught</span><span class="print">Hospital A: septic patients caught</span></th><td data-key="A.patient_sensitivity.imported">89.1%</td><td data-key="A.patient_sensitivity.pooled">88.5%</td><td data-key="A.patient_sensitivity.change">−0.6 <span class="ci">[−3.9, 2.3]</span></td></tr>
+        <tr><th scope="row"><span class="screen">Non-septic patients alerted</span><span class="print">Hospital A: non-septic patients alerted</span></th><td data-key="A.false_alarm_patient_pct.imported">71.4%</td><td data-key="A.false_alarm_patient_pct.pooled">47.9%</td><td data-key="A.false_alarm_patient_pct.change">−23.5 <span class="ci">[−25.2, −21.9]</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr class="group"><th scope="rowgroup" colspan="4">Hospital B patients</th></tr>
+        <tr><th scope="row"><span class="screen">Septic patients caught</span><span class="print">Hospital B: septic patients caught</span></th><td data-key="B.patient_sensitivity.imported">58.3%</td><td data-key="B.patient_sensitivity.pooled">82.0%</td><td data-key="B.patient_sensitivity.change">+23.7 <span class="ci">[18.3, 29.2]</span></td></tr>
+        <tr><th scope="row"><span class="screen">Non-septic patients alerted</span><span class="print">Hospital B: non-septic patients alerted</span></th><td data-key="B.false_alarm_patient_pct.imported">25.0%</td><td data-key="B.false_alarm_patient_pct.pooled">26.5%</td><td data-key="B.false_alarm_patient_pct.change">+1.5 <span class="ci">[0.3, 2.8]</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note print"><em>Caught</em>: an alert between 12 hours before and 3 hours after sepsis onset. <em>Alerted</em>: any alert during the stay.</p>
+    <p class="note screen"><em>Caught</em> means at least one alert between 12 hours before and 3 hours after sepsis onset. <em>Alerted</em> means at least one alert during the stay.</p>
+    <ul class="plain screen">
+      <li><b>Hospital A gains by raising fewer false alarms:</b> the pooled model alerts on 872 fewer of the 3,710 non-septic patients. The trade-off is small: it catches 2 fewer of the 358 septic patients, a difference too small to tell apart from chance.</li>
+      <li><b>Hospital B gains by missing fewer cases:</b> the pooled model catches 54 more of the 228 septic patients. The trade-off is a few more false alarms: it alerts on 56 more of the 3,772 non-septic patients.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>How it was done</h2>
+  <div>
+    <p class="print">Hourly intensive-care records of 40,336 patients from two US hospital systems. Features use only the past. Each hospital's 20% test set was kept out of all training and tuning. The main model is LightGBM.</p>
+    <ul class="screen">
+      <li><b>Data.</b> Hourly intensive-care records of 40,336 patients from two US hospital systems. Sepsis occurs in 8.8% of patients at A and 5.7% at B.</li>
+      <li><b>Predict every hour, using only the past.</b> Automated tests check that no feature uses later data.</li>
+      <li><b>Split by patient and compare on the same patients.</b> Each hospital's test set (20% of its patients) was kept out of all training and tuning. The main model is LightGBM, a gradient-boosted tree model.</li>
+      <li><b>Decide the rules first.</b> Metrics and hypothesis tests were written down before each scoring run. Confidence intervals come from resampling patients 1,000 times.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>What did not work</h2>
+  <ul>
+    <li><b>Pooling is not a cheap fix.</b> It used labels from about 16,000 patients at the new hospital<span class="screen">, which also set its alert threshold</span>. A model trained locally on those same patients did at least as well on AUROC.</li>
+    <li><b>A new alert threshold from 1,000 labelled patients did not help.</b> <span class="screen">The change in utility, a score that rewards timely alerts and penalises missed and false ones, was <span class="n" data-key="A.threshold.utility">+0.002 [−0.012, 0.017]</span> at A and <span class="n" data-key="B.threshold.utility">−0.006 [−0.019, 0.006]</span> at B.</span></li>
+    <li class="screen"><b>Recalibrating the risks on 1,000 labelled patients</b> improved calibration at A but not at B, where there was little to correct.</li>
+    <li class="screen"><b>Removing the features that record when and how often tests were done</b> made the imported model worse at both hospitals.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Limitations</h2>
+  <ul>
+    <li class="print">There are only two hospitals, and the evaluation is retrospective.</li>
+    <li class="screen">There are only two hospitals, so the results may not carry over to a third.</li>
+    <li class="screen">The evaluation is retrospective. Nobody used these alerts in patient care.</li>
+    <li class="screen">Sepsis labels come from an algorithm applied to health records, not from clinicians reviewing each case.</li>
+    <li>The fixes, including pooling, were designed after the first test results were known, and were scored on the same test patients. They need confirmation on new data.</li>
+    <li class="screen">The confidence intervals are not adjusted for the number of comparisons.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p><b>Independent project. Not a medical device<span class="screen"> and not for clinical use</span>.</b><span class="print"> Data: PhysioNet Challenge 2019 (Reyna et al.), CC BY 4.0.</span></p>
+  <div class="screen">
+    <p>Data: <a href="https://physionet.org/content/challenge-2019/1.0.0/">PhysioNet/Computing in Cardiology Challenge 2019</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The data is not included in the repo. The code is under the <a href="https://github.com/DungLe-304/sepsis-external-validation/blob/main/LICENSE">MIT Licence</a>. Built with Claude Code as a coding assistant.</p>
+    <ul class="refs">
+      <li>Reyna MA, Josef CS, Jeter R, et al. Early Prediction of Sepsis From Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019. <cite>Critical Care Medicine</cite>. 2020;48(2):210–217. <a href="https://doi.org/10.1097/CCM.0000000000004145">doi:10.1097/CCM.0000000000004145</a></li>
+      <li>Goldberger AL, Amaral LAN, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals. <cite>Circulation</cite>. 2000;101(23):e215–e220.</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

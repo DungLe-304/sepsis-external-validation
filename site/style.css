@@ -1,0 +1,107 @@
+/* Screen first, then one print block that turns the same page into reports/summary.pdf. */
+:root {
+  --ink: #17202a;
+  --ink-2: #4a5561;
+  --rule: #cdd4da;
+  --tint: #eef2f5;
+  --hospital-a: #0072b2; /* same two colours as the figures in the repo */
+  --hospital-b: #d55e00;
+  --text: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --data: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.0625rem/1.6 var(--text); }
+.print { display: none; }
+
+/* Layout: headings in a left column on wide screens, above the text on narrow ones */
+header, main, footer { padding-inline: max(1.25rem, calc((100% - 58rem) / 2)); }
+header { background: var(--tint); padding-block: 3rem 2.25rem; }
+main > section { padding-block: 2.5rem; border-bottom: 1px solid var(--rule); }
+main > section:last-child { border-bottom: 0; }
+footer { background: var(--tint); padding-block: 2rem 3rem; font-size: 0.9375rem; }
+@media (min-width: 56rem) {
+  main > section { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 3rem; }
+}
+
+/* Text */
+h1 { margin: 0 0 1.25rem; max-width: 30ch; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); line-height: 1.15; text-wrap: balance; }
+h2 { margin: 0 0 0.75rem; font-size: 1.3125rem; line-height: 1.3; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+ul { margin: 0; padding-left: 1.15rem; }
+li + li { margin-top: 0.6rem; }
+li.print + li { margin-top: 0; } /* the first item is hidden on screen */
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--hospital-a); outline-offset: 3px; }
+.answer { max-width: 42rem; font-size: 1.1875rem; line-height: 1.55; }
+.by { margin-bottom: 1.25rem; color: var(--ink-2); }
+.by b { color: var(--ink); }
+.note { color: var(--ink-2); font-size: 0.9375rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0; list-style: none; }
+.links li { margin: 0; }
+.links a { display: inline-block; padding-block: 0.5rem; }
+.links .button { padding-inline: 1.1rem; border-radius: 4px; background: var(--ink); color: #fff; text-decoration: none; }
+.links .button:hover { background: #33414f; }
+.refs { padding: 0; list-style: none; overflow-wrap: anywhere; }
+
+/* Chart: x positions are percentages, so text and dots keep their size at every width */
+figure { margin: 1.5rem 0 1.25rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 2.5rem; }
+svg { display: block; overflow: visible; font-family: var(--data); font-size: 14px; }
+svg text { fill: var(--ink); }
+svg .panel-title { font-size: 15px; font-weight: 600; }
+svg .label, svg .value { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+svg .value { text-anchor: end; font-variant-numeric: tabular-nums; }
+svg .grid line { stroke: #e1e5e9; stroke-width: 1; }
+svg .ticks text { fill: var(--ink-2); font-size: 13px; text-anchor: middle; }
+svg .interval { stroke-width: 3; stroke-linecap: round; }
+svg circle { stroke: #fff; stroke-width: 2; }
+.hospital-a .interval { stroke: var(--hospital-a); }
+.hospital-a circle { fill: var(--hospital-a); }
+.hospital-b .interval { stroke: var(--hospital-b); }
+.hospital-b circle { fill: var(--hospital-b); }
+figcaption { margin-top: 1rem; color: var(--ink-2); font-size: 0.9375rem; }
+summary { padding-block: 0.5rem; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font: 0.9375rem/1.4 var(--data); font-variant-numeric: tabular-nums; }
+caption { padding-block: 0.5rem; text-align: left; color: var(--ink-2); }
+th, td { padding: 0.55rem 0 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: baseline; }
+th:first-child { padding-left: 0; text-align: left; }
+thead th { color: var(--ink-2); font-weight: 400; vertical-align: bottom; }
+tbody th { font-weight: 400; }
+.group th { padding-top: 1.1rem; border-bottom-color: var(--ink-2); font-weight: 600; }
+.ci, .n { white-space: nowrap; }
+@media (max-width: 36rem) {
+  td .ci, thead .ci { display: block; }
+  th, td { padding-left: 0.5rem; }
+}
+
+/* Print: exactly one US Letter page, text at least 10.5 pt; words are cut, not shrunk */
+@page { size: 8.5in 11in; margin: 0.6in 0.75in; }
+@media print {
+  .screen { display: none !important; }
+  .print { display: block; }
+  span.print { display: inline; }
+  body, .answer, .note, figcaption, footer { font-size: 10.5pt; line-height: 1.3; color: var(--ink); }
+  header, main, footer { padding: 0; background: none; }
+  li.print { display: list-item; }
+  .contact { display: flex; justify-content: space-between; }
+  h1 { max-width: none; margin-bottom: 5pt; font-size: 16pt; white-space: nowrap; }
+  h2 { margin: 0 0 3pt; font-size: 12pt; }
+  p, ul { margin: 0 0 5pt; }
+  li + li { margin-top: 2pt; }
+  main > section { display: block; padding-block: 6pt 2pt; border: 0; border-top: 1px solid var(--rule); }
+  .by { margin-bottom: 0; color: var(--ink); }
+  figure { margin: 6pt 0 4pt; }
+  .panels { grid-template-columns: 1fr 1fr; gap: 0.4in; }
+  figcaption { margin-top: 4pt; }
+  svg, svg .panel-title, svg .ticks text, table { font-size: 10.5pt; }
+  table { margin-bottom: 4pt; }
+  th, td { padding-block: 2pt; }
+  .group { display: none; }
+  footer { padding-top: 6pt; border-top: 1px solid var(--rule); }
+  footer p { margin: 0; }
+}

@@ -26,9 +26,16 @@ Set by Tony, 2026-12-17:
 - **Licence:** MIT for the code. The PhysioNet data is not included and stays under CC BY 4.0.
 - **Pre-publication check:** the full git history is searched for patient-level data, secrets, credentials and local paths. Tony changes the repo's visibility himself.
 
+**Addition, set by Tony on 2026-12-17: a project page on GitHub Pages.**
+- **One source, two outputs:** `site/index.html` is the web page, and `reports/summary.pdf` is the same page printed with its print CSS (`scripts/print_summary.sh`). This replaces `reports/summary.html`.
+- **Numbers:** `tests/test_site.py` compares the page with `summary_results.csv`, and fails if the page was edited without printing the PDF again.
+- **Plain HTML and CSS:** no framework, build step, tracking or requests to other sites.
+- **Publishing:** `.github/workflows/pages.yml` copies only `site/` and the PDF into the published folder. `/docs` is not used as the Pages source, because it holds the devlogs and notes. Tony changes the GitHub settings himself.
+
 ## Reasoning
 - The questions, methods and results do not change; only the way they are presented does.
 - The light check cannot rebuild the models or the tables that need patient data. The README says so.
+- A professor or recruiter can read a web page in 2 minutes without opening the repo. Printing the PDF from the same page means the two cannot show different numbers.
 
 ## Consequences
 - [[project-brief]] §8–9, [[roadmap]] Phase 5 and AGENTS.md are updated. The hypotheses and pre-specified rules stay as they are.

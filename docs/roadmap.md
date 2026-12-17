@@ -71,7 +71,9 @@ Scope reduced on 2026-12-17: [[decisions/0024-phase5-scope]]. Plan: [[superpower
 - [x] Tony wrote the short answer and the plain-words lines (2026-12-17); he decided against a separate section on AI-agent use; the README has one line under Approach instead: "Built with Claude Code as a coding assistant."
 - [x] Light fresh-clone check: install, tests that need no patient data, rebuild the summary from the committed CSVs
 - [x] Pre-publication check of the full git history: patient-level data, secrets, credentials, local paths
-- [x] *(Optional)* 1-page PDF summary with the same figure: `reports/summary.pdf`
+- [x] Project page in `site/` and the 1-page PDF printed from it (`reports/summary.pdf`); numbers checked by `tests/test_site.py`
+- [x] GitHub Actions workflow that publishes only `site/` and the PDF (`.github/workflows/pages.yml`)
+- [ ] Tony: push, and set Pages → Source to "GitHub Actions"
 - **Done when:** the README is approved by Tony and the fresh-clone and pre-publication checks pass.
 
 ## Related notes

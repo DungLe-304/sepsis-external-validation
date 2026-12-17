@@ -7,7 +7,7 @@ Static rules only. Session state lives in `docs/handoff.md`, never here.
 Independent project by Tony Le (Data Science, Truman State University).
 Using the open PhysioNet/CinC Challenge 2019 ICU dataset (hospitals A and B), we build sepsis early-warning models and ask:
 **how much does a model degrade when moved to another hospital, and which inexpensive fixes recover the loss?**
-Deliverables: a reproducible repo, a README that summarises the project in 3 minutes, and an optional 1-page PDF summary.
+Deliverables: a reproducible repo, a README that summarises the project in 3 minutes, and a project page with a 1-page PDF printed from it.
 Full brief: `docs/project-brief.md`. Plan: `docs/roadmap.md`.
 
 ## Language
@@ -46,7 +46,8 @@ data/raw/            original .psv files (gitignored)
 data/processed/      parquet outputs (gitignored)
 results/tables/      metric CSVs
 results/figures/     PNG figures, 300 dpi
-reports/             optional 1-page PDF summary
+site/                project page for GitHub Pages (plain HTML/CSS); source of the PDF summary
+reports/             1-page PDF summary, printed from site/ with scripts/print_summary.sh
 docs/                Obsidian vault: brief, roadmap, data, evaluation, references,
                      handoff, devlog/, decisions/, ideas, personal-notes
 ```
