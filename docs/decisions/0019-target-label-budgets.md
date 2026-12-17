@@ -3,6 +3,7 @@ title: 0019 — Target-label budgets and repeated draws
 type: decision
 id: 0019
 date: 2026-12-16
+updated: 2026-12-17
 status: accepted
 agent: claude-code
 tags: [decision, phase4, mitigation, sampling]
@@ -37,6 +38,7 @@ Approved by Tony, 2026-12-16.
 - **Repeats:**
   - Label fixes: d = 0..9, so 5 folds × 10 draws = 50 repeats per budget.
   - `pooled_n` and `local_n`: d = 0..1 of the same permutations, so 10 repeats.
+  - **At n = 'all' (amended 2026-12-17, before any Phase 4 metric was seen; Tony):** every permutation of fold k holds the same patients, so the draws are not distinct repeats. One draw per fold (d = 0) is used at 'all' for the label fixes, `pooled_n` and `local_n`: **5 repeats**. `n_repeats` is reported per budget.
 
 **Fallback rule** (applies to every mean, median and count)
 - **Rule:** a fix that cannot be fitted on a draw falls back to the **imported model unchanged, with its original threshold τ_S (gain 0)**. That is what the hospital would actually deploy.
@@ -57,8 +59,9 @@ Approved by Tony, 2026-12-16.
 - Training-based arms below 'all' are reported on AUROC only, because their threshold could only be chosen on their own training patients.
 
 **Spread reporting** (never called a confidence interval)
-- Label fixes (50 repeats): mean, median and 2.5–97.5 percentile range, labelled "spread across draws".
-- `pooled_n` and `local_n` (10 repeats): every point, the median, and the min–max range.
+- Label fixes below 'all' (50 repeats): mean, median and 2.5–97.5 percentile range, labelled "spread across draws".
+- `pooled_n` and `local_n` below 'all' (10 repeats), and **every arm at 'all' (5 repeats, one per fold)**: every point, the median, and the min–max range (no percentiles).
+- `n_nan` counts repeats whose gain is undefined (for example a calibration fit that did not converge); they are left out of that row's summary and counted, never dropped silently.
 - The spread mixes draw noise with evaluation-fold noise; the report says so.
 
 ## Reasoning

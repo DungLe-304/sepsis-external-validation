@@ -111,7 +111,11 @@ def test_h2_ii_false_without_gaps(default_feats):
 def test_budget_rows_never_evaluated_on_their_own_draw(synthetic_project):
     sp = explore.explore_splits(dev=False)
     assert set(sp["split"]) == {"train"}
-    for k, d, n, ids in explore.budget_cases(sp, "B", (0, 1, 2, 3, 4), 3, (10, 30, "all")):
+    cases = list(explore.budget_cases(sp, "B", (0, 1, 2, 3, 4), 3, (10, 30, "all")))
+    all_cases = [(k, d) for k, d, n, _ in cases if n == "all"]
+    assert sorted(all_cases) == [(k, 0) for k in range(5)]        # one repeat per fold at "all"
+    assert sum(n == 10 for _, _, n, _ in cases) == 15
+    for k, d, n, ids in cases:
         fold_k = set(sp.loc[(sp.hospital.astype(str) == "B") & (sp.fold == k), "patient_id"].astype(str))
         assert not set(ids) & fold_k
         assert len(ids) == (n if n != "all" else len(nested_draws(sp, "B", k, 1)[0]))
@@ -177,12 +181,24 @@ def test_end_to_end_budget_tables(explored):
     sized = draws[draws.budget != "all"]
     assert (sized["n_patients_draw"] == sized["budget"].astype(int)).all()
     assert draws["stage"].eq("explore80").all() and draws["post_phase3"].all()
-    # label fixes: 5 folds x 2 draws per budget; fitted arms: 5 folds x 1 draw
+    # label fixes: 5 folds x 2 draws per budget, 1 per fold at "all"; fitted arms: 5 folds x 1 draw
     n = draws.groupby(["model", "direction", "arm", "budget"]).size()
-    assert (n.xs("threshold", level="arm") == 10).all() and (n.xs("local_n", level="arm") == 5).all()
+    thr = n.xs("threshold", level="arm")
+    assert (thr.xs("all", level="budget") == 5).all() and (thr.drop("all", level="budget") == 10).all()
+    assert (n.xs("local_n", level="arm") == 5).all()
 
     curves = tables["p4_explore_budget_curves"]
     assert not any("ci" in c for c in curves.columns)
+    lf = curves[curves.arm.isin(config.LABEL_FIX_ARMS)]
+    at_all, below = lf[lf.budget == "all"], lf[lf.budget != "all"]
+    assert at_all["spread_p2_5"].isna().all() and at_all["spread_min"].notna().all()
+    assert at_all["points"].map(lambda p: len(json.loads(p))).le(5).all()
+    assert below["spread_p2_5"].notna().all() and below["spread_min"].isna().all()
+    assert (at_all["n_repeats"] == 5).all() and (below["n_repeats"] == 10).all()
+    assert "n_nan" in curves.columns
+    assert set(curves.loc[curves.arm.isin(["pooled_n", "local_n"]), "metric"]) == {"auroc"}
+    assert (curves.loc[curves.arm.isin(config.LABEL_FIX_ARMS)].groupby(["model", "direction", "arm", "budget"])
+            .size() == len(explore.GAIN_KEYS)).all()                   # every recorded metric kept
     assert {"spread_p2_5", "spread_p97_5", "spread_min", "spread_max"} <= set(curves.columns)
     loc = curves[curves.arm == "local_n"]
     assert set(loc["variant"]) == {"fallback_included", "fitted_only"}

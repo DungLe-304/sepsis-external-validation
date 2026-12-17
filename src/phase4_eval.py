@@ -207,11 +207,11 @@ class DrawAverage:
         return (math.nan if citl is None else float(citl[0]),
                 *((math.nan, math.nan) if sl is None else (float(sl[0]), float(sl[1]))))
 
-    def __call__(self, w: np.ndarray | None = None) -> dict[str, float]:
-        n = len(self.rows)
-        w = np.ones(n) if w is None else np.asarray(w, dtype=np.float64)
+    def per_draw_calibration(self, w: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+        """(intercepts, slopes), one per draw (unchanged draws first), under patient
+        weights ``w``; NaN where a fit did not converge."""
+        w = np.ones(len(self.rows)) if w is None else np.asarray(w, dtype=np.float64)
         w_row = w[self.codes]
-        tot = float(np.dot(w, self.rows))
         alpha, c, beta = self._imported_fits(w_row)
         icpts = [alpha] * self.n_unchanged
         slopes = [beta] * self.n_unchanged
@@ -219,6 +219,15 @@ class DrawAverage:
             icpts += list(_citl_with_offsets(self.y, self.o_fix, w_row, alpha - self.a_fix))
             start = np.column_stack([c - beta * self.a_fix / self.b_fix, beta / self.b_fix])
             slopes += list(_slopes_with_offsets(self.y, self.o_fix, w_row, start))
+        return np.array(icpts, dtype=float), np.array(slopes, dtype=float)
+
+    def __call__(self, w: np.ndarray | None = None) -> dict[str, float]:
+        """Draw-averaged metrics. Intercept and slope are plain means over all draws: one
+        non-converged draw makes them NaN (never a mean of the remaining draws)."""
+        n = len(self.rows)
+        w = np.ones(n) if w is None else np.asarray(w, dtype=np.float64)
+        tot = float(np.dot(w, self.rows))
+        icpts, slopes = self.per_draw_calibration(w)
         septic_w, non_w = float(np.dot(w, self.septic)), float(np.dot(w, ~self.septic))
         return {
             "utility": normalized_utility(self.util, w),
@@ -237,7 +246,16 @@ def draw_averaged_difference(meta: pd.DataFrame, s_imp: np.ndarray, tau_s: float
     """(differences, levels). Differences: draw-averaged metric − imported metric for
     :data:`DRAW_METRICS`, with the patient-bootstrap CI (same draws as
     ``paired_difference``). Levels: the draw-averaged recalibrated and the imported
-    intercept and slope, with CIs (for ``h3_verdict``)."""
+    intercept and slope, with CIs (for ``h3_verdict``).
+
+    Non-converged calibration fits are never dropped silently (decision 0021, 2026-12-17):
+    - point estimate: a mean over all draws, so NaN if any draw fails on the test sample;
+      ``n_nonconverged`` counts those draws;
+    - CI: a bootstrap replicate in which any draw fails is NaN and excluded from the
+      percentiles; ``n_boot_excluded`` = n_boot − n_valid counts them;
+    - ``spread_p2_5`` / ``spread_p97_5``: descriptive 2.5–97.5 percentile range of the
+      per-draw recalibrated intercept and slope on the original test sample (not a CI),
+      over the converged draws, with ``n_nonconverged`` next to it."""
     arm = DrawAverage(meta, s_imp, fixes)
     imp = MetricEngine(meta, s_imp, tau_s, True)
     imp_ll = _patient_logloss(meta, s_imp)
@@ -254,10 +272,21 @@ def draw_averaged_difference(meta: pd.DataFrame, s_imp: np.ndarray, tau_s: float
     for m in DRAW_METRICS:
         lo, hi, nv = _ci(np.array([a[m] - b[m] for a, b in reps]))
         diffs.append({"metric": m, "diff": pa[m] - pb[m], "ci_low": lo, "ci_high": hi, "n_valid": nv})
+    per_draw = dict(zip(LEVEL_METRICS, arm.per_draw_calibration(None)))
     for m in LEVEL_METRICS:
+        v = per_draw[m]
+        ok = v[np.isfinite(v)]
+        spread = np.percentile(ok, [2.5, 97.5]) if ok.size else (math.nan, math.nan)
         for who, point, j in (("fixed", pa[m], 0), ("imported", pb[m], 1)):
             lo, hi, nv = _ci(np.array([r[j][m] for r in reps]))
-            levels.append({"metric": m, "model": who, "value": point, "ci_low": lo, "ci_high": hi, "n_valid": nv})
+            row = {"metric": m, "model": who, "value": point, "ci_low": lo, "ci_high": hi, "n_valid": nv,
+                   "n_boot_excluded": n_boot - nv}
+            if who == "fixed":
+                row |= {"n_draws": len(v), "n_nonconverged": int(len(v) - ok.size),
+                        "spread_p2_5": float(spread[0]), "spread_p97_5": float(spread[1])}
+            else:
+                row |= {"n_nonconverged": int(not math.isfinite(point))}
+            levels.append(row)
     return pd.DataFrame(diffs), pd.DataFrame(levels)
 
 
@@ -389,20 +418,36 @@ def h3_verdict(comparisons: pd.DataFrame, metrics: pd.DataFrame, levels: pd.Data
 
         ri, rsl = level("cal_intercept", "fixed"), level("cal_slope", "fixed")
         ii, isl = level("cal_intercept", "imported"), level("cal_slope", "imported")
-        v_i = (len(rs) == 1 and ri is not None and rsl is not None
-               and rs["ci_high"].iloc[0] < 0 and ri["ci_low"] <= 0 <= ri["ci_high"]
-               and rsl["ci_low"] <= 1 <= rsl["ci_high"])
-        v_ii = (len(pa) == 1 and len(pb) == 1 and pa["ci_low"].iloc[0] > 0 and pb["gain"].iloc[0] <= 0)
-        row = {"direction": d, "verdict_i": bool(v_i), "verdict_ii": bool(v_ii), "verdict_combined": bool(v_i and v_ii)}
+        n_nc = {name: int(r["n_nonconverged"]) if r is not None and pd.notna(r.get("n_nonconverged")) else 0
+                for name, r in (("intercept", ri), ("slope", rsl))}
+        flagged = any(n_nc.values())
+        v_ii = bool(len(pa) == 1 and len(pb) == 1 and pa["ci_low"].iloc[0] > 0 and pb["gain"].iloc[0] <= 0)
+        if flagged:                    # never decide (i) from the remaining draws (0021, 2026-12-17)
+            v_i, combined = pd.NA, (pd.NA if v_ii else False)
+            flag = (f"flagged: {n_nc['intercept']} intercept / {n_nc['slope']} slope fit(s) of the "
+                    f"{int(ri['n_draws'])} draws did not converge on the test sample; verdict (i) not computed")
+        else:
+            v_i = bool(len(rs) == 1 and ri is not None and rsl is not None
+                       and rs["ci_high"].iloc[0] < 0 and ri["ci_low"] <= 0 <= ri["ci_high"]
+                       and rsl["ci_low"] <= 1 <= rsl["ci_high"])
+            combined, flag = v_i and v_ii, ""
+        row = {"direction": d, "verdict_i": v_i, "verdict_ii": v_ii, "verdict_combined": combined,
+               "verdict_i_flag": flag, "recal_n_nonconverged_intercept": n_nc["intercept"],
+               "recal_n_nonconverged_slope": n_nc["slope"]}
         for name, frame in (("recal_brier", rs), ("pooled_auroc", pa), ("pooled_brier", pb)):
             for k in ("gain", "ci_low", "ci_high"):
                 row[f"{name}_{k}"] = frame[k].iloc[0] if len(frame) else math.nan
         for name, r in (("recal_intercept", ri), ("recal_slope", rsl),
                         ("imported_intercept", ii), ("imported_slope", isl)):
-            for k in ("value", "ci_low", "ci_high"):
+            for k in ("value", "ci_low", "ci_high", "n_boot_excluded"):
+                row[f"{name}_{k}"] = r[k] if r is not None and k in r else math.nan
+        for name, r in (("recal_intercept", ri), ("recal_slope", rsl)):   # descriptive, not a CI
+            for k in ("spread_p2_5", "spread_p97_5", "n_draws"):
                 row[f"{name}_{k}"] = r[k] if r is not None else math.nan
         rows.append(row)
     out = pd.DataFrame(rows)
+    for col in ("verdict_i", "verdict_ii", "verdict_combined"):
+        out[col] = out[col].astype("boolean")
     out["wording"] = "a CI covering 0 (intercept) or 1 (slope) is compatible with good calibration, not proof of it"
     return out.assign(stage="test20", post_phase3=True)
 
@@ -500,9 +545,12 @@ def run_phase4_eval(n_boot: int = 1000, dev: bool = False, force: bool = False, 
                             r = lv[lv["metric"] == m].iloc[0]
                             level_rows.append({"model_type": model, "direction": d, "arm": arm, "budget": budget,
                                                "metric": m, "model": "fixed", "value": r["value"],
-                                               "ci_low": r["ci_low"], "ci_high": r["ci_high"], "n_valid": r["n_valid"]})
+                                               "ci_low": r["ci_low"], "ci_high": r["ci_high"], "n_valid": r["n_valid"],
+                                               "n_boot_excluded": n_boot - int(r["n_valid"]), "n_draws": 1,
+                                               "n_nonconverged": int(not np.isfinite(r["value"]))})
                     else:
                         table, lv = draw_averaged_difference(meta, s_imp, tau_s, fx, n_boot, seed)
+                        info["n_nonconverged_cal"] = int(lv.loc[lv["model"] == "fixed", "n_nonconverged"].max())
                         for r in lv.to_dict("records"):
                             level_rows.append({"model_type": model, "direction": d, "arm": arm,
                                                "budget": budget} | r)

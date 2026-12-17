@@ -106,7 +106,7 @@ def test_citl_with_offsets_solves_score_equation():
 
 
 # --- H3 ----------------------------------------------------------------------------------
-def _h3_inputs(rs_ci_high=-0.001, icpt=(-0.1, 0.1), slope=(0.9, 1.1), auc_lo=0.01, pooled_brier=-0.001):
+def _h3_inputs(rs_ci_high=-0.001, icpt=(-0.1, 0.1), slope=(0.9, 1.1), auc_lo=0.01, pooled_brier=-0.001, nc=0):
     comps, levels, metrics = [], [], []
     for d in ("A->B", "B->A"):
         comps += [
@@ -119,10 +119,14 @@ def _h3_inputs(rs_ci_high=-0.001, icpt=(-0.1, 0.1), slope=(0.9, 1.1), auc_lo=0.0
                         "comparison": "vs_imported", "metric": "brier", "diff": pooled_brier,
                         "ci_low": -0.01, "ci_high": 0.01})
         for who, ic, sl in (("fixed", icpt, slope), ("imported", (0.05, 0.2), (0.7, 0.8))):
+            extra = ({"n_draws": 50, "n_nonconverged": nc, "spread_p2_5": -1.0, "spread_p97_5": 1.0,
+                      "n_boot_excluded": 0} if who == "fixed" else {"n_nonconverged": 0, "n_boot_excluded": 0})
             levels += [{"model_type": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000",
-                        "metric": "cal_intercept", "model": who, "value": sum(ic) / 2, "ci_low": ic[0], "ci_high": ic[1]},
+                        "metric": "cal_intercept", "model": who, "value": sum(ic) / 2, "ci_low": ic[0],
+                        "ci_high": ic[1]} | extra,
                        {"model_type": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000",
-                        "metric": "cal_slope", "model": who, "value": sum(sl) / 2, "ci_low": sl[0], "ci_high": sl[1]}]
+                        "metric": "cal_slope", "model": who, "value": sum(sl) / 2, "ci_low": sl[0],
+                        "ci_high": sl[1]} | extra]
     return pd.DataFrame(comps).rename(columns={"diff": "gain"}), pd.DataFrame(metrics), pd.DataFrame(levels)
 
 
@@ -139,6 +143,53 @@ def test_h3_verdicts(kw, v_i, v_ii):
     assert (v["verdict_i"] == v_i).all() and (v["verdict_ii"] == v_ii).all()
     assert (v["verdict_combined"] == (v_i and v_ii)).all()
     assert {"imported_intercept_value", "imported_slope_ci_low", "recal_slope_ci_high"} <= set(v.columns)
+
+
+def test_h3_i_flagged_when_a_draw_does_not_converge():
+    v = h3_verdict(*_h3_inputs(nc=1))
+    assert v["verdict_i"].isna().all() and (v["verdict_ii"] == True).all()  # noqa: E712
+    assert v["verdict_combined"].isna().all()
+    assert v["verdict_i_flag"].str.startswith("flagged").all()
+    assert (v["recal_n_nonconverged_slope"] == 1).all()
+    v = h3_verdict(*_h3_inputs(nc=1, auc_lo=-0.01))
+    assert (v["verdict_combined"] == False).all()                         # noqa: E712  (ii) fails anyway
+    v = h3_verdict(*_h3_inputs())
+    assert (v["verdict_i_flag"] == "").all()
+    assert {"recal_intercept_spread_p2_5", "recal_slope_spread_p97_5", "recal_slope_n_draws"} <= set(v.columns)
+
+
+def test_calibration_spread_across_draws(scored):
+    meta, s = scored
+    fixes = [_fix(meta, s, "recal_int_slope", a=a, b=b) for a, b in ((-0.3, 0.6), (0.2, 1.4), (0.1, 0.9), (0, 1.2))]
+    _, lv = draw_averaged_difference(meta, s, 0.4, fixes, n_boot=5, seed=1)
+    y = meta[config.LABEL_COL].to_numpy()
+    for m in ("cal_intercept", "cal_slope"):
+        direct = [calibration(y, apply_fix(f, s)[0])[m] for f in fixes]
+        r = lv[(lv.metric == m) & (lv.model == "fixed")].iloc[0]
+        assert r["spread_p2_5"] == pytest.approx(np.percentile(direct, 2.5), abs=1e-7)
+        assert r["spread_p97_5"] == pytest.approx(np.percentile(direct, 97.5), abs=1e-7)
+        assert r["n_draws"] == 4 and r["n_nonconverged"] == 0
+        assert r["value"] == pytest.approx(np.mean(direct), abs=1e-7)
+
+
+def test_nonconverged_draw_never_dropped_silently(scored, monkeypatch):
+    meta, s = scored
+    fixes = [_fix(meta, s, "recal_int_slope", a=a, b=b) for a, b in ((-0.3, 0.6), (0.2, 1.4), (0.1, 0.9))]
+    orig = phase4_eval._slopes_with_offsets
+
+    def one_fails(*a, **k):
+        out = orig(*a, **k)
+        out[1] = np.nan
+        return out
+    monkeypatch.setattr(phase4_eval, "_slopes_with_offsets", one_fails)
+    diff, lv = draw_averaged_difference(meta, s, 0.4, fixes, n_boot=8, seed=1)
+    r = lv[(lv.metric == "cal_slope") & (lv.model == "fixed")].iloc[0]
+    assert np.isnan(r["value"])                          # not the mean of the 2 remaining draws
+    assert r["n_nonconverged"] == 1 and r["n_valid"] == 0 and r["n_boot_excluded"] == 8
+    assert np.isfinite(r["spread_p2_5"])                 # descriptive, over converged draws, count beside it
+    d = diff.set_index("metric")
+    assert np.isnan(d.loc["cal_slope", "diff"]) and d.loc["cal_slope", "n_valid"] == 0
+    assert np.isfinite(d.loc["brier", "diff"])           # other metrics unaffected
 
 
 def test_overlap_guard():
@@ -202,6 +253,8 @@ def test_end_to_end_matches_plan_and_logs(evaluated):
     assert h3[["pooled_auroc_gain", "pooled_brier_gain"]].notna().all().all()   # both inputs of (ii) found
     met = tables["p4_test20_metrics"]
     assert {"vs_imported", "vs_local", "internal_test20"} <= set(met["comparison"])
+    lv = tables["p4_test20_levels"]
+    assert lv[["n_nonconverged", "n_boot_excluded"]].notna().all().all()      # every level row counts failures
     log = json.loads((dirs["frozen"] / config.P4_EVAL_LOG).read_text())
     assert [r["status"] for r in log["runs"]] == ["completed"]
 

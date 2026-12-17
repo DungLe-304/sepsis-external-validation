@@ -46,12 +46,18 @@ Approved by Tony, 2026-12-16.
   - **Combined:** (i) and (ii).
 
   Each of the three is reported separately.
-- **Sign clarification (2026-12-17, before any test20 run; to be confirmed by Tony):** gain = arm − imported, so a better Brier is a *negative* Brier difference. Read literally, "(ii) Brier-gain ≥ 0" would require Brier to get worse, which contradicts "without worsening Brier". The rules are therefore implemented as the hypothesis text says:
+- **Sign clarification (2026-12-17; confirmed by Tony, 2026-12-17, before any Phase 4 metric was seen):** gain = arm − imported, so a better Brier is a *negative* Brier difference. Read literally, "(ii) Brier-gain ≥ 0" would require Brier to get worse, which contradicts "without worsening Brier". The rules are therefore implemented as the hypothesis text says:
   - (i) the Brier difference (arm − imported) has a CI **entirely below 0** (Brier improves);
   - (ii) the Brier difference (arm − imported) point estimate is **≤ 0** (Brier does not get worse); the AUROC difference CI is entirely above 0.
 - **Stated in advance:** A→B has little miscalibration to fix (imported intercept 0.10 [−0.05, 0.24], slope 0.87 [0.78, 0.98]). So (i) may fail for A→B for lack of room, not because recalibration does not work.
 - **Wording:** a CI that covers 0 or 1 is reported as *compatible with* good calibration, not as proof of it.
 - **Output:** `h3_verdict.csv` shows the imported intercept and slope (with CIs) next to the recalibrated ones, plus `verdict_i`, `verdict_ii` and `verdict_combined`.
+- **Changes made 2026-12-17, before any Phase 4 metric was seen (Tony):**
+  - **Calibration spread across draws (descriptive only):** `h3_verdict.csv` adds `recal_intercept_spread_p2_5/_p97_5` and `recal_slope_spread_p2_5/_p97_5`: the 2.5–97.5 percentile range, across the 50 test20 draws at n = 1,000, of the recalibrated intercept and slope computed on the original test sample. It is not a CI and does not enter the verdict rule.
+  - **Non-converged calibration fits are never dropped silently:**
+    - Point estimate: the draw-averaged intercept and slope are plain means over all 50 draws, so a draw that does not converge on the test sample makes them NaN; they are never computed from the remaining draws. `n_nonconverged` is reported.
+    - CI: a bootstrap replicate in which any draw fails is NaN and excluded from the percentiles; `n_boot_excluded` (= B − `n_valid`) is reported.
+    - Verdict: if any of the 50 draws fails on the original test sample, H3 (i) is **flagged** (`verdict_i` empty, `verdict_i_flag` explains) instead of being computed; `verdict_combined` is then empty too, unless (ii) fails, in which case it is False.
 
 **H2** (decided on the 80% only)
 - **Measurement features** = the 69 `measurement` columns (`__hours_since`, `__count24h`, `unit__unknown`) plus `unit__micu` and `unit__sicu`: 71 features.

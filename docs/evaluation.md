@@ -2,7 +2,7 @@
 title: Evaluation Protocol
 type: reference
 tags: [evaluation, metrics]
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Evaluation Protocol
@@ -50,6 +50,7 @@ Per direction (A→B, B→A), LightGBM primary and LR secondary: H1 is supported
 ## 5c. Phase 4 (post-Phase 3) protocol and measures
 - Designed after the Phase 3 test results; every Phase 4 table has `stage` (`explore80` / `test20`) and `post_phase3 = True`. Outputs live in `results/phase4/`; Phase 3 artifacts are protected by a checksum manifest — [[decisions/0020-phase4-evaluation-protocol]].
 - Exploration uses the 80% splits only (fold-anchored, nested label-budget draws; spread across draws is never called a CI) — [[decisions/0019-target-label-budgets]].
+- **Gain** (`gain`, `gain_*`, `diff` columns of the Phase 4 tables) = arm − Phase 3 imported model on the same patients. **Sign convention:** for AUROC and utility a positive gain is better; for **Brier and log-loss a negative gain is better** (lower loss). Confirmed by Tony, 2026-12-17 — [[decisions/0021-phase4-primary-measures-h2-h3]].
 - Primary measure per fix: AUROC (pooled, no_missing, vitals_only), utility (threshold), Brier with log-loss alongside (recalibration). Test20 headline: pooled vs imported (AUROC) and threshold at n = 1,000 vs imported (utility), per direction. H2 and H3 rules: [[decisions/0021-phase4-primary-measures-h2-h3]].
 
 ## 6. Baselines to beat / compare

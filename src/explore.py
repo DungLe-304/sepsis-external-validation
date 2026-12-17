@@ -176,10 +176,15 @@ def _sub(meta: pd.DataFrame, mask: np.ndarray) -> pd.DataFrame:
 def budget_cases(splits: pd.DataFrame, tgt: str, folds: tuple[int, ...], n_draws: int,
                  budgets: tuple) -> Iterator[tuple[int, int, object, np.ndarray]]:
     """(eval fold k, draw d, budget n, drawn patient IDs); budgets above the eligible
-    pool are skipped (dev only). Drawn IDs never include fold k."""
+    pool are skipped (dev only). Drawn IDs never include fold k.
+
+    At n = "all" every permutation of fold k holds the same patients, so only d = 0 is
+    used: one repeat per fold (decision 0019, amended 2026-12-17)."""
     for k in folds:
         for d, perm in enumerate(nested_draws(splits, tgt, k, n_draws)):
             for n in budgets:
+                if n == "all" and d > 0:
+                    continue
                 if n != "all" and n > len(perm):
                     continue
                 yield k, d, n, budget_ids(perm, n)
@@ -265,26 +270,30 @@ def budget_curves(model: str, src: str, tgt: str, dev: bool,
 
 
 def summarise_curves(draws: pd.DataFrame) -> pd.DataFrame:
-    """Spread across draws (never called a CI). 50-repeat arms: mean, median, 2.5/97.5
-    percentiles. 10-repeat arms: median, min, max and every point. local_n twice:
-    fallback included and fitted draws only (with n_fitted)."""
+    """Spread across repeats (never called a CI). Label fixes below "all" (50 repeats):
+    mean, median, 2.5/97.5 percentiles. pooled_n / local_n (10 repeats) and every arm at
+    "all" (5 repeats, one per fold): mean, median, min, max and every point. local_n
+    twice: fallback included and fitted draws only (with n_fitted). ``n_nan`` counts
+    repeats whose gain is undefined (e.g. a non-converged calibration fit); they are
+    left out of that row's summary and counted, never dropped silently."""
     out = []
     gain_cols = [c for c in draws.columns if c.startswith("gain_")]
     for (model, direction, arm, budget), g in draws.groupby(["model", "direction", "arm", "budget"], sort=False):
         variants = [("fallback_included", g)]
         if arm == "local_n":
             variants.append(("fitted_only", g[~g["fallback"]]))
+        recorded = gain_cols if arm in config.LABEL_FIX_ARMS else ["gain_auroc"]   # fitted arms: AUROC only
         for variant, gg in variants:
-            for col in gain_cols:
-                v = gg[col].dropna().to_numpy(float)
-                if v.size == 0 and variant == "fallback_included":
-                    continue
+            for col in recorded:
+                v_all = gg[col].to_numpy(float)
+                v = v_all[np.isfinite(v_all)]
                 row = {"model": model, "direction": direction, "arm": arm, "budget": budget, "variant": variant,
-                       "metric": col[5:], "primary": PRIMARY.get(arm) == col[5:], "n_draws": len(g),
+                       "metric": col[5:], "primary": PRIMARY.get(arm) == col[5:], "n_repeats": len(gg),
+                       "n_nan": int(len(v_all) - len(v)),
                        "n_fitted": int((~g["fallback"]).sum()), "n_fallback": int(g["fallback"].sum()),
                        "n_slope_fallback": int(g["slope_fallback"].sum()),
                        "mean": v.mean() if v.size else np.nan, "median": np.median(v) if v.size else np.nan}
-                if arm in config.LABEL_FIX_ARMS:
+                if arm in config.LABEL_FIX_ARMS and budget != "all":
                     row |= {"spread_p2_5": np.percentile(v, 2.5), "spread_p97_5": np.percentile(v, 97.5)}
                 else:
                     row |= {"spread_min": v.min() if v.size else np.nan, "spread_max": v.max() if v.size else np.nan,
