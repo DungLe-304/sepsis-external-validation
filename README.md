@@ -4,6 +4,8 @@
 
 Independent project. Not a medical device and not for clinical use.
 
+**[Project page](https://dungle-304.github.io/sepsis-external-validation/)** · **[1-page PDF](reports/summary.pdf)**
+
 ## Key results
 
 ![AUROC of the imported, pooled and local models at each hospital](results/summary/auroc_by_hospital.png)
