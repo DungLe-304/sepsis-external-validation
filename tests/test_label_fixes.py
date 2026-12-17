@@ -126,6 +126,14 @@ def test_nested_draws_properties():
         budget_ids(perms[0], 10_000)
 
 
+def test_test20_draw_seeds_are_2027_plus_d():
+    """Decision 0020: test20 permutations of the full target 80% use seeds 2027 + d."""
+    sp = _splits()
+    ids = eligible_patients(sp, "B", None)
+    for d, perm in enumerate(nested_draws(sp, "B", eval_fold=None, n_draws=3)):
+        assert np.array_equal(perm, np.random.default_rng(config.SEED + d).permutation(ids))
+
+
 def test_draws_are_not_stratified():
     sp = _splits(20_000)
     sept = set(sp.loc[sp.septic_patient, "patient_id"])

@@ -88,11 +88,14 @@ def eligible_patients(splits: pd.DataFrame, hospital: str, eval_fold: int | None
 def nested_draws(splits: pd.DataFrame, hospital: str, eval_fold: int | None, n_draws: int,
                  seed: int = config.SEED) -> list[np.ndarray]:
     """One random permutation per draw d of the eligible patients (simple random, not
-    stratified; seed from (seed, eval_fold, d)). Budget n is the prefix ``[:n]``, so
-    draws are nested across budgets and shared across fixes."""
+    stratified). Fold-anchored draws (80% exploration) are seeded with (seed, k + 1, d);
+    test20 draws (``eval_fold=None``, the full target 80%) with ``seed + d``, as written
+    in decision 0020. Budget n is the prefix ``[:n]``, so draws are nested across budgets
+    and shared across fixes."""
     ids = eligible_patients(splits, hospital, eval_fold)
-    k = -1 if eval_fold is None else int(eval_fold)
-    return [np.random.default_rng([seed, k + 1, d]).permutation(ids) for d in range(n_draws)]
+    if eval_fold is None:
+        return [np.random.default_rng(seed + d).permutation(ids) for d in range(n_draws)]
+    return [np.random.default_rng([seed, int(eval_fold) + 1, d]).permutation(ids) for d in range(n_draws)]
 
 
 def budget_ids(perm: np.ndarray, n: Budget) -> np.ndarray:

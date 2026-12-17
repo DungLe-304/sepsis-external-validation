@@ -476,7 +476,7 @@ def freeze_label_fixes(model: str, src: str, tgt: str, dev: bool) -> dict:
                 fixes.append(f | {"budget": str(n), "draw": d, "n_patients": len(ids), "ids_sha256": ids_sha256(ids)})
     out = {"model": model, "direction": _d(src, tgt), "dev": dev, "post_phase3": True, "tau_s": tau_s,
            "imported_model_sha256": rec_s.get("model_sha256"), "seed": config.SEED,
-           "draw_rule": "nested_draws(eval_fold=None, d) on target split=='train'; budget = prefix",
+           "draw_rule": "permutation of target split=='train' with default_rng(2027 + d); budget = prefix",
            "n_draws_test20": config.N_DRAWS_TEST20, "fixes": fixes,
            "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     path = phase4_dirs(dev)["frozen"] / f"label_fixes_{model}_{src}2{tgt}.json"

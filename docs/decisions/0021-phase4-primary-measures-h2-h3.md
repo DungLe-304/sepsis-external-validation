@@ -3,6 +3,7 @@ title: 0021 — Phase 4 primary measures and the H2/H3 rules
 type: decision
 id: 0021
 date: 2026-12-16
+updated: 2026-12-17
 status: accepted
 agent: claude-code
 tags: [decision, phase4, hypotheses, metrics]
@@ -45,6 +46,9 @@ Approved by Tony, 2026-12-16.
   - **Combined:** (i) and (ii).
 
   Each of the three is reported separately.
+- **Sign clarification (2026-12-17, before any test20 run; to be confirmed by Tony):** gain = arm − imported, so a better Brier is a *negative* Brier difference. Read literally, "(ii) Brier-gain ≥ 0" would require Brier to get worse, which contradicts "without worsening Brier". The rules are therefore implemented as the hypothesis text says:
+  - (i) the Brier difference (arm − imported) has a CI **entirely below 0** (Brier improves);
+  - (ii) the Brier difference (arm − imported) point estimate is **≤ 0** (Brier does not get worse); the AUROC difference CI is entirely above 0.
 - **Stated in advance:** A→B has little miscalibration to fix (imported intercept 0.10 [−0.05, 0.24], slope 0.87 [0.78, 0.98]). So (i) may fail for A→B for lack of room, not because recalibration does not work.
 - **Wording:** a CI that covers 0 or 1 is reported as *compatible with* good calibration, not as proof of it.
 - **Output:** `h3_verdict.csv` shows the imported intercept and slope (with CIs) next to the recalibrated ones, plus `verdict_i`, `verdict_ii` and `verdict_combined`.

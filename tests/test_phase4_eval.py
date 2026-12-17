@@ -1,0 +1,235 @@
+"""Tests for src/phase4_eval.py: draw-averaged differences, H3, guards, the test20 run
+(decisions 0020, 0021). End-to-end on the synthetic project."""
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src import config, explore, phase4_eval
+from src.bootstrap import paired_difference
+from src.evaluate import calibration
+from src.guards import phase4_dirs, write_manifest
+from src.label_fixes import apply_fix, fit_fix
+from src.phase4_eval import (DRAW_METRICS, DrawAverage, _citl_with_offsets, _no_overlap,
+                             draw_averaged_difference, h3_verdict, paired_logloss_difference)
+from src.phase4_train import tune_and_freeze_arm
+from src.train import load_design
+
+
+# --- Draw averaging -----------------------------------------------------------------------
+@pytest.fixture
+def scored(synthetic_project):
+    """Target meta (hospital B, training patients) and a miscalibrated probability score."""
+    _, meta = load_design("B", "train", features=["HR__last"])
+    rng = np.random.default_rng(3)
+    y = meta[config.LABEL_COL].to_numpy()
+    s = np.clip(0.15 + 0.35 * y + rng.normal(0, 0.15, len(y)), 0.01, 0.99).astype(np.float32)
+    return meta, s
+
+
+def _fix(meta, s, arm, tau=0.4, a=None, b=None):
+    f = fit_fix(arm, meta, s, tau)
+    if a is not None:
+        f |= {"a": a, "b": b}
+    return f
+
+
+@pytest.mark.parametrize("arm", ["threshold", "recal_int", "recal_int_slope"])
+def test_one_draw_equals_paired_difference(scored, arm):
+    meta, s = scored
+    fix = _fix(meta, s, arm)
+    assert not fix["fallback"]
+    diff, _ = draw_averaged_difference(meta, s, 0.4, [fix], n_boot=20, seed=5)
+    s2, tau2 = apply_fix(fix, s)
+    ref = paired_difference(meta, s2, tau2, True, meta, s, 0.4, True, 20, 5).set_index("metric")
+    ref.loc["logloss"] = pd.Series(paired_logloss_difference(meta, s2, s, 20, 5)).drop("metric")
+    got = diff.set_index("metric")
+    for m in DRAW_METRICS:
+        tol = 1e-5 if m.startswith("cal_") else 1e-10
+        for k in ("diff", "ci_low", "ci_high"):
+            assert got.loc[m, k] == pytest.approx(ref.loc[m, k], abs=tol), (m, k)
+
+
+def test_fallback_draw_enters_as_zero_gain(scored):
+    meta, s = scored
+    good = _fix(meta, s, "recal_int")
+    fallback = {**good, "fallback": True, "a": 0.0, "b": 1.0, "tau": 0.4}
+    one, _ = draw_averaged_difference(meta, s, 0.4, [good], n_boot=10, seed=1)
+    two, _ = draw_averaged_difference(meta, s, 0.4, [good, fallback], n_boot=10, seed=1)
+    for m in ("brier", "logloss", "utility", "patient_sensitivity"):
+        assert two.set_index("metric").loc[m, "diff"] == pytest.approx(
+            one.set_index("metric").loc[m, "diff"] / 2, abs=1e-12)
+
+
+def test_slope_identity_and_intercept(scored):
+    meta, s = scored
+    rng = np.random.default_rng(0)
+    w = rng.integers(0, 3, meta["patient_id"].nunique()).astype(float)
+    fixes = [_fix(meta, s, "recal_int_slope", a=a, b=b) for a, b in ((-0.3, 0.6), (0.2, 1.4), (0.1, 1.0))]
+    da = DrawAverage(meta, s, fixes)(w)
+    codes = pd.factorize(meta["patient_id"].astype(str), sort=False)[0]
+    y = meta[config.LABEL_COL].to_numpy()
+    direct = [calibration(y, apply_fix(f, s)[0], w[codes]) for f in fixes]
+    assert da["cal_slope"] == pytest.approx(np.mean([c["cal_slope"] for c in direct]), abs=1e-6)
+    assert da["cal_intercept"] == pytest.approx(np.mean([c["cal_intercept"] for c in direct]), abs=1e-6)
+
+
+def test_citl_with_offsets_solves_score_equation():
+    rng = np.random.default_rng(1)
+    y = (rng.random(500) < 0.3).astype(float)
+    off = rng.normal(0, 1, (3, 500))
+    w = rng.integers(0, 3, 500).astype(float)
+    alpha = _citl_with_offsets(y, off, w, np.zeros(3))
+    from scipy.special import expit
+    for d in range(3):
+        assert abs(np.dot(w, y - expit(alpha[d] + off[d]))) < 1e-8
+
+
+# --- H3 ----------------------------------------------------------------------------------
+def _h3_inputs(rs_ci_high=-0.001, icpt=(-0.1, 0.1), slope=(0.9, 1.1), auc_lo=0.01, pooled_brier=-0.001):
+    comps, levels = [], []
+    for d in ("A->B", "B->A"):
+        comps += [
+            {"model": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000", "metric": "brier",
+             "diff": -0.002, "ci_low": -0.004, "ci_high": rs_ci_high},
+            {"model": "lgbm", "direction": d, "arm": "pooled", "budget": "all", "metric": "auroc",
+             "diff": 0.03, "ci_low": auc_lo, "ci_high": 0.05},
+            {"model": "lgbm", "direction": d, "arm": "pooled", "budget": "all", "metric": "brier",
+             "diff": pooled_brier, "ci_low": -0.01, "ci_high": 0.01}]
+        for who, ic, sl in (("fixed", icpt, slope), ("imported", (0.05, 0.2), (0.7, 0.8))):
+            levels += [{"model_type": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000",
+                        "metric": "cal_intercept", "model": who, "value": sum(ic) / 2, "ci_low": ic[0], "ci_high": ic[1]},
+                       {"model_type": "lgbm", "direction": d, "arm": "recal_int_slope", "budget": "1000",
+                        "metric": "cal_slope", "model": who, "value": sum(sl) / 2, "ci_low": sl[0], "ci_high": sl[1]}]
+    return pd.DataFrame(comps).rename(columns={"diff": "gain"}), pd.DataFrame(levels)
+
+
+@pytest.mark.parametrize("kw,v_i,v_ii", [
+    ({}, True, True),
+    ({"rs_ci_high": 0.001}, False, True),            # Brier CI crosses 0
+    ({"icpt": (0.01, 0.2)}, False, True),            # intercept CI excludes 0
+    ({"slope": (1.01, 1.2)}, False, True),           # slope CI excludes 1
+    ({"auc_lo": -0.001}, True, False),               # AUROC CI crosses 0
+    ({"pooled_brier": 0.0005}, True, False),         # pooled worsens Brier
+])
+def test_h3_verdicts(kw, v_i, v_ii):
+    v = h3_verdict(*_h3_inputs(**kw))
+    assert (v["verdict_i"] == v_i).all() and (v["verdict_ii"] == v_ii).all()
+    assert (v["verdict_combined"] == (v_i and v_ii)).all()
+    assert {"imported_intercept_value", "imported_slope_ci_low", "recal_slope_ci_high"} <= set(v.columns)
+
+
+def test_overlap_guard():
+    _no_overlap({"a", "b"}, {"c"}, "x")
+    with pytest.raises(RuntimeError, match="test20"):
+        _no_overlap({"a", "b"}, {"b"}, "x")
+
+
+# --- End to end --------------------------------------------------------------------------
+SMALL = dict(TEST20_BUDGETS=(10, "all"), N_DRAWS_TEST20=3, IMPUTATION_SEEDS=(2027, 2028))
+
+
+def _small_plan(monkeypatch):
+    orig = explore.test20_plan
+
+    def plan():
+        p = orig()
+        for c in p["comparisons"]:
+            if c["budget"] == "1000":
+                c["budget"] = "10"
+        return p
+    monkeypatch.setattr(explore, "test20_plan", plan)
+
+
+def _prepare(dev: bool, monkeypatch):
+    for k, v in SMALL.items():
+        monkeypatch.setattr(config, k, v)
+    _small_plan(monkeypatch)
+    for arm in ("no_missing", "vitals_only"):
+        for h in ("A", "B"):
+            tune_and_freeze_arm(arm, h, "lgbm", dev=dev)
+    for model in ("lgbm", "logreg"):
+        tune_and_freeze_arm(config.POOLED, "AB", model, dev=dev)
+    explore.run(dev=dev, parts=("freeze",))
+
+
+@pytest.fixture
+def evaluated(frozen_project, monkeypatch):
+    from src.final_eval import run_final_eval
+
+    run_final_eval(n_boot=5)                       # Phase 3 test20 scores for the rescore check
+    write_manifest()
+    _prepare(False, monkeypatch)
+    tables = phase4_eval.run_phase4_eval(n_boot=5)
+    return frozen_project, tables
+
+
+def test_end_to_end_matches_plan_and_logs(evaluated):
+    _, tables = evaluated
+    dirs = phase4_dirs(False)
+    plan = pd.DataFrame(json.loads((dirs["frozen"] / "test20_plan.json").read_text())["comparisons"])
+    comps = pd.read_csv(dirs["tables"] / "p4_test20_comparisons.csv", dtype={"budget": str})
+    assert sorted(comps["comparison_id"]) == sorted(plan["comparison_id"])
+    assert comps["stage"].eq("test20").all() and comps["post_phase3"].all()
+    lf = comps[comps.arm.isin(config.LABEL_FIX_ARMS) & (comps.budget == "10")]
+    assert (lf["n_draws"] == 3).all()
+    nm = comps[comps.arm == "no_missing"]
+    assert (nm["n_seeds"] == 2).all() and (nm["seed_range_min"] <= nm["seed_range_max"]).all()
+    assert list(tables["h3_verdict"]["direction"]) == ["A->B", "B->A"]
+    met = tables["p4_test20_metrics"]
+    assert {"vs_imported", "vs_local", "internal_test20"} <= set(met["comparison"])
+    log = json.loads((dirs["frozen"] / config.P4_EVAL_LOG).read_text())
+    assert [r["status"] for r in log["runs"]] == ["completed"]
+
+
+def test_rerun_refused_and_force_needs_reason(evaluated):
+    with pytest.raises(RuntimeError, match="already been run"):
+        phase4_eval.run_phase4_eval(n_boot=5)
+    with pytest.raises(ValueError, match="reason"):
+        phase4_eval.run_phase4_eval(n_boot=5, force=True, reason=" ")
+    with pytest.raises(RuntimeError, match="already been run"):
+        tune_and_freeze_arm("vitals_only", "A", "lgbm")            # no refreeze after test20
+
+
+def test_rescore_mismatch_raises(frozen_project, monkeypatch):
+    from src.final_eval import run_final_eval
+
+    run_final_eval(n_boot=5)
+    write_manifest()
+    _prepare(False, monkeypatch)
+    orig = phase4_eval._score
+    monkeypatch.setattr(phase4_eval, "_score", lambda *a: orig(*a) * np.float32(0.999))
+    with pytest.raises(RuntimeError, match="differs from the saved Phase 3"):
+        phase4_eval.run_phase4_eval(n_boot=5)
+
+
+def test_tampered_label_fix_draw_raises(frozen_project, monkeypatch):
+    from src.final_eval import run_final_eval
+
+    run_final_eval(n_boot=5)
+    write_manifest()
+    _prepare(False, monkeypatch)
+    path = phase4_dirs(False)["frozen"] / "label_fixes_lgbm_A2B.json"
+    rec = json.loads(path.read_text())
+    rec["fixes"][-1]["ids_sha256"] = "0" * 64
+    path.write_text(json.dumps(rec))
+    with pytest.raises(RuntimeError, match="does not match its hash"):
+        phase4_eval.run_phase4_eval(n_boot=5)
+
+
+def test_dev_run_reads_no_test_patient(frozen_project, monkeypatch):
+    write_manifest()
+    _prepare(True, monkeypatch)
+    orig = phase4_eval.load_design
+
+    def guarded(h, which, patients=None, features=None):
+        assert which != "test", "dev run asked for test patients"
+        return orig(h, which, patients=patients, features=features)
+
+    monkeypatch.setattr(phase4_eval, "load_design", guarded)
+    tables = phase4_eval.run_phase4_eval(n_boot=5, dev=True)
+    assert len(tables["p4_test20_comparisons"]) > 0
+    assert (phase4_dirs(True)["tables"] / "h3_verdict.csv").exists()
