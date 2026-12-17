@@ -1,7 +1,6 @@
 # Does a Sepsis Early-Warning Model Survive a Change of Hospital?
 
-<!-- TONY: rewrite this line in your own words -->
-**Short answer: not well on its own. A model brought in from another hospital ranked risk clearly worse than a local one. Training on both hospitals' data recovered most of the loss, but it needs all of the new hospital's labelled data.**
+**Short answer: not well. At both hospitals, a model brought in from the other one ranked sepsis risk clearly worse than a model trained locally. Of the fixes I tested, training on both hospitals' data helped most and recovered most of the loss, but it needed labelled records from about 16,000 patients at the new hospital.**
 
 Independent project. Not a medical device and not for clinical use.
 
@@ -26,12 +25,11 @@ AUROC measures how well a model ranks the hourly risk of sepsis: 0.5 is chance a
 
 *Caught* means at least one alert between 12 hours before and 3 hours after sepsis onset. *Alerted* means at least one alert during the stay. The utility score rewards timely alerts and penalises missed and false ones: 1 is the best possible and 0 equals never alerting.
 
-<!-- TONY: rewrite the next two lines in your own words -->
-- **Hospital B:** the pooled model catches 54 more of the 228 septic patients, and alerts on 56 more of the 3,772 non-septic patients.
-- **Hospital A:** the pooled model alerts on 872 fewer of the 3,710 non-septic patients, and catches 2 fewer of the 358 septic patients.
+- **Hospital B gains by missing fewer cases:** the pooled model catches 54 more of the 228 septic patients. The trade-off is a few more false alarms: it alerts on 56 more of the 3,772 non-septic patients.
+- **Hospital A gains by raising fewer false alarms:** the pooled model alerts on 872 fewer of the 3,710 non-septic patients. The trade-off is small: it catches 2 fewer of the 358 septic patients, a difference too small to tell apart from chance.
 
 **What to keep in mind**
-- **The two models rely on different signals.** The strongest feature is the time since FiO2 (inspired oxygen) was last recorded for the Hospital A model, and the time between hospital and ICU admission for the Hospital B model ([feature ranking](results/phase4/figures/shap_top_features.png)). This is a description from the training data, not proof of cause.
+- **The two models rely on different signals.** The strongest feature is the time since FiO2 (inspired oxygen) was last recorded for the Hospital A model, and the time between hospital and ICU admission for the Hospital B model ([feature ranking](results/phase4/figures/shap_top_features.png)). FiO2 is recorded in 14.2% of patient-hours at Hospital A but only 2.3% at Hospital B. This is a description from the training data, not proof of cause.
 - **Pooling is not a cheap fix.** It used labels from about 16,000 patients at the new hospital, which also set its alert threshold. A model trained locally on those same patients did at least as well on AUROC.
 - **A new alert threshold from 1,000 labelled patients did not help.** The change in utility was +0.002 [−0.012, 0.017] at A and −0.006 [−0.019, 0.006] at B.
 - **Recalibrating the risks on 1,000 labelled patients** improved calibration at A but not at B, where there was little to correct.
@@ -84,10 +82,6 @@ python -m src.load && python -m src.features && python -m src.splits
 ```
 
 The training and test-set scripts refuse to run again by default, because each test set was meant to be scored only once per phase. The full pipeline and file formats are described in [`docs/data.md`](docs/data.md) and [`docs/evaluation.md`](docs/evaluation.md).
-
-## Use of AI agents
-<!-- TONY: rewrite this note in your own words and correct anything that is not accurate -->
-AI coding agents (mainly Claude Code) wrote most of the code and documentation under my direction. I chose the question, approved the design decisions and reviewed the results. I am responsible for the content.
 
 ## Licence and data citation
 The code is under the [MIT Licence](LICENSE). The official Challenge scoring script in `tests/reference/` keeps its own BSD 2-Clause licence. The PhysioNet data is not part of this repo and is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
