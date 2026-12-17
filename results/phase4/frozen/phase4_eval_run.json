@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "timestamp_utc": "2026-12-17T18:01:04+00:00",
+      "git_commit": "82e7a32d1cd57ca6c79b536a1842e94c83bffdc0",
+      "n_boot": 1000,
+      "dev": false,
+      "reason": null,
+      "status": "completed"
+    }
+  ]
+}
